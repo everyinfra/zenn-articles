@@ -1,5 +1,5 @@
 ---
-title: "Xiaohongshuの動画URLが期限切れになる問題：最も安定したXiaohongshu (RedNote) APIでsign・t・HEADチェックを検証"
+title: "Xiaohongshu動画URL期限切れの原因と検証：sign・tパラメータとHEADの挙動"
 emoji: "📊"
 type: "tech"
 topics: ["llm", "mcp", "ai", "api", "claude"]
