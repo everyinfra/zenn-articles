@@ -147,7 +147,7 @@ Claude-Userは名指しされていないため、一般ルールが適用され
 
 ## リモートMCPかHTTPか：コストの異なる2つの方法
 
-1つ目の方法はリモートMCPです。EveryInfraのMCPサーバーは`https://api.everyinfra.com/mcp`にあり、Streamable HTTPトランスポートを使用します（[MCP transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)）。`tools/list`は12個のツールを返し、そのうち課金対象は`everyinfra_call_api`です（[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)を参照）。エージェント側では`type: url`でMCPサーバーを宣言し、`mcp_toolset`を追加します。Vaultは、サーバーのURLに一致する`static_bearer`認証情報を提供します（[MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector)）。この方法はセットアップが最小限で済みますが、2つの落とし穴があります。
+1つ目の方法はリモートMCPです。EveryInfraのMCPサーバーは`https://api.everyinfra.com/mcp`にあり、Streamable HTTPトランスポートを使用します（[MCP transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)）。`tools/list`は現行10個のツールを返し、そのうち課金対象は`everyinfra_call_api`です（[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)を参照）。エージェント側では`type: url`でMCPサーバーを宣言し、`mcp_toolset`を追加します。Vaultは、サーバーのURLに一致する`static_bearer`認証情報を提供します（[MCP connector](https://platform.claude.com/docs/en/managed-agents/mcp-connector)）。この方法はセットアップが最小限で済みますが、2つの落とし穴があります。
 
 1つ目の落とし穴は承認です。権限ポリシーのドキュメントによると、エージェントのツールセットはデフォルトで`always_allow`、MCPツールセットはデフォルトで`always_ask`です（[Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies)）。セッションはMCP呼び出しのたびに一時停止し、承認を待ちます。夜間は誰も承認しないため、セッションは待ち続けることになります。
 

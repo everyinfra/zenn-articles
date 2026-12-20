@@ -118,7 +118,7 @@ Managed Agentsの課金は2026-08-17 09:00に開始されました。セッシ�
 
 ![9秒ループのアニメーションによるフロー図。「あなたの質問」から「Qwenモデル」、「EveryInfraリモートMCP」へと進みます。続いてティール色の点が6つの機能のボックスを順に回ります。taobao/search（20件、$0.0135）、taobao/reviews（0件、無料）、taobao/questions（20件、$0.0014）。次にjd/search（5件、$0.0025）、jd/product_detail（在庫切れ、$0.0014）、xianyu/search（50件、$0.0056）です。点はQwenに戻り、「1ページの結論」が点灯します。jd/reviewsは一時停止中で課金されないという注記があります。](https://everyinfra.com/articles/qwen-agent-mcp-ecommerce-review-analyst/fig-02-agent-flow.ja.light.svg)
 
-このフローの主経路は1本です。第1に、ユーザーが質問をQwenに送ります。システムプロンプトでは、アナリストに呼び出しの順序と出力形式を指示します。第2に、QwenがMCP経由でツール一覧を取得します。EveryInfraのリモートMCPは12個のツールを公開していますが、アナリストに必要なのは2つだけです。
+このフローの主経路は1本です。第1に、ユーザーが質問をQwenに送ります。システムプロンプトでは、アナリストに呼び出しの順序と出力形式を指示します。第2に、QwenがMCP経由でツール一覧を取得します。EveryInfraのリモートMCPは10個のツールを公開していますが、アナリストに必要なのは2つだけです。
 
 `everyinfra_list_capabilities`はプラットフォーム、機能、パラメータを表示します。`everyinfra_call_api`は機能を実行します。第3に、Qwenは`platform`、`action`、`params`の値を変えて`everyinfra_call_api`を6回呼び出します。第4に、6つの結果がモデルに戻り、モデルが結論を書きます。
 

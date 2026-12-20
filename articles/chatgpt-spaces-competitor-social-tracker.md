@@ -164,7 +164,7 @@ curl -s https://api.everyinfra.com/api/v1/social \
 
 Proに関する記述は、ヘルプセンターの記事12584461にあるFAQ「Are apps and full MCP beta available to Pro users?」に基づいています。ProユーザーはApps SDKでアプリを構築できます。フルMCPは現時点でBusinessとEnterprise/Eduのみで利用できます。Proユーザーは、読み取り（read）と取得（fetch）の権限でカスタムMCPサーバーに接続できます。これは、データツールに設定されたアノテーションと矛盾します。
 
-シンガポール時間00:16に、`https://api.everyinfra.com/mcp`へ無料の`tools/list`リクエストを1回送信しました。12個のツールのうち、データツール`everyinfra_call_api`は`readOnlyHint: false`、`destructiveHint: true`、`openWorldHint: true`となっています。MCP仕様では、`readOnlyHint`はツールが環境を変更しないことを意味します（[MCP spec, ToolAnnotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations)）。データを取得しても、TikTok上では何も変わりません。
+シンガポール時間00:16に、`https://api.everyinfra.com/mcp`へ無料の`tools/list`リクエストを1回送信しました。現行エンドポイントの10個のツールのうち、データツール`everyinfra_call_api`は`readOnlyHint: false`、`destructiveHint: true`、`openWorldHint: true`となっています。MCP仕様では、`readOnlyHint`はツールが環境を変更しないことを意味します（[MCP spec, ToolAnnotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations)）。データを取得しても、TikTok上では何も変わりません。
 
 ただし、呼び出すたびに残高から料金が差し引かれるため、当社のサーバーはこのツールを読み取り専用として指定していません。OpenAIの記述から、Proではデータを呼び出すたびに承認を求められる可能性が高いと推測しています。スケジュールされたタスクがこの確認で止まるかどうかはドキュメントに記載がなく、ChatGPT上でも検証していません。
 

@@ -199,7 +199,7 @@ Web検索とWebリーダーの両ページには、Claude CodeでCoding Planを�
 
 Weiboでは、`comments/show`エンドポイントは認可されたユーザーのコメントを返します（[Weibo API：comments/show](https://open.weibo.com/wiki/2/comments/show)）。`search/topics`エンドポイントは高度なAPIで、最新200件を返します（[Weibo API：search/topics](https://open.weibo.com/wiki/2/search/topics)）。
 
-つまり、2つのMCPツール群で役割を分担します。Zhipuの組み込みツールは、ドキュメント、ニュース、公開ページをカバーし、呼び出し1回あたり1.2クレジットかかります。EveryInfraのMCPサーバーまたはAPIはプラットフォーム内の構造化データを扱い、リクエストごとに米ドル建ての料金が設定されています。どちらも1つのClaude Codeセッションで接続したままにでき、モデルはツールの説明をもとに使い分けます。EveryInfraのリモートMCPサーバーは次のように追加します。実際に`initialize`と`tools/list`を実行したところ、12個のツールが表示されました。
+つまり、2つのMCPツール群で役割を分担します。Zhipuの組み込みツールは、ドキュメント、ニュース、公開ページをカバーし、呼び出し1回あたり1.2クレジットかかります。EveryInfraのMCPサーバーまたはAPIはプラットフォーム内の構造化データを扱い、リクエストごとに米ドル建ての料金が設定されています。どちらも1つのClaude Codeセッションで接続したままにでき、モデルはツールの説明をもとに使い分けます。EveryInfraのリモートMCPサーバーは次のように追加します。現行エンドポイントで`initialize`と`tools/list`を実行すると、10個のツールが表示されます。
 
 ```bash
 claude mcp add --transport http everyinfra https://api.everyinfra.com/mcp \
@@ -209,7 +209,7 @@ claude mcp add --transport http everyinfra https://api.everyinfra.com/mcp \
 claude mcp list
 ```
 
-トピック分析のスクリプトに必要なのは、12個のツールのうち2つだけです。`everyinfra_list_capabilities`は、プラットフォーム、機能、パラメータを一覧表示します。`everyinfra_call_api`は機能を実行します。SGT 00:23に、MCPの`tools/call`経由で、「Zhipu Coding Plan」を意味する中国語のキーワードを指定して`weibo/search`を呼び出しました。20件の投稿が返され、費用は$0.000806で、直接呼び出した場合と同じでした。テキスト結果は15,103文字でした。
+トピック分析のスクリプトに必要なのは、10個のツールのうち2つだけです。`everyinfra_list_capabilities`は、プラットフォーム、機能、パラメータを一覧表示します。`everyinfra_call_api`は機能を実行します。SGT 00:23に、MCPの`tools/call`経由で、「Zhipu Coding Plan」を意味する中国語のキーワードを指定して`weibo/search`を呼び出しました。20件の投稿が返され、費用は$0.000806で、直接呼び出した場合と同じでした。テキスト結果は15,103文字でした。
 
 このサイズが重要です。Claude Codeは、1つのMCP結果が10,000トークンを超えると警告を出します。デフォルトの上限は25,000トークンで、`MAX_MCP_OUTPUT_TOKENS`で変更できます。50,000文字を超えるテキスト結果は、コンテキストではなくファイルに書き出されます（[Claude Code MCPドキュメント](https://code.claude.com/docs/en/mcp)）。
 

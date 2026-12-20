@@ -83,14 +83,14 @@ EveryInfraのMCPエンドポイントは`https://api.everyinfra.com/mcp`で公�
 }
 ```
 
-なぜツールを2つだけにするのでしょうか。2026年11月1日15:45（SGT）に、EveryInfraのMCPサーバーへ`tools/list`を送信しました。返ってきたツールは12個で、JSON形式の説明は合計16,669バイトでした。`everyinfra_call_api`と`everyinfra_get_job`の説明は合わせて2,505バイトです。英語のテキストは1トークンあたり約4文字なので、12個すべてでは約4,167トークン、2つだけなら約626トークンになります（[OpenAIヘルプセンター：トークン](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)）。
+なぜツールを2つだけにするのでしょうか。現行のEveryInfra MCPサーバーへ`tools/list`を送信すると、返ってくるツールは10個で、JSON配列の定義は合計14,334バイトです。`everyinfra_call_api`と`everyinfra_get_job`の説明は合わせて2,563バイトです。英語のテキストは1トークンあたり約4文字なので、10個すべてでは約3,584トークン、2つだけなら約641トークンになります（[OpenAIヘルプセンター：トークン](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)）。
 
-ツールの説明はターンごとにコンテキストに入り、5つのサブエージェントがそれぞれそのコピーを持ちます。その差は1回の実行あたり約18kトークンです。また、ツール一覧はサービス側でツールが追加・削除されると変わります。同じ日の早い時間に取得したときは、ツールの数が異なっていました。許可リストを使えば、このコストを一定に保てます。ドキュメントでは、`allowed_tools`はエージェントが検出・呼び出しできるツールを制限する手段として定義されています（[MCP接続のドキュメント](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp)）。
+ツールの説明はターンごとにコンテキストに入り、5つのサブエージェントがそれぞれそのコピーを持ちます。その差は1回の実行あたり約14.7kトークンです。また、ツール一覧はサービス側でツールが追加・削除されると変わります。同じ日の早い時間に取得したときは、ツールの数が異なっていました。許可リストを使えば、このコストを一定に保てます。ドキュメントでは、`allowed_tools`はエージェントが検出・呼び出しできるツールを制限する手段として定義されています（[MCP接続のドキュメント](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp)）。
 
 | ツール一覧 | ツール | 説明のJSON（バイト） | おおよそのトークン数（÷4） | サブエージェント5つ |
 | --- | --- | --- | --- | --- |
-| `allowed_tools`なし | 12 | 16,669 | 4,167 | 約20,835 |
-| `everyinfra_call_api`と`everyinfra_get_job`のみ | 2 | 2,505 | 626 | 約3,130 |
+| `allowed_tools`なし | 10 | 14,334 | 3,584 | 約17,920 |
+| `everyinfra_call_api`と`everyinfra_get_job`のみ | 2 | 2,563 | 641 | 約3,205 |
 
 ローンチ記事によると、Agents APIにはツール検索もあり、エージェントが必要とするときだけツール定義を読み込みます（[OpenAIのローンチ記事](https://openai.com/index/introducing-the-agents-api/)、[ツール検索のドキュメント](https://developers.openai.com/api/docs/guides/tools-tool-search)）。これは、ツール一覧が大きく、タスクの範囲が決まっていない場合に役立ちます。今回のタスクに必要なツールは2つなので、許可リストのほうがシンプルで、コストも予測しやすくなります。
 

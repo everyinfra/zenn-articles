@@ -144,7 +144,7 @@ v2.1.284より前は、`/effort ultracode`でセッションのeffortが`xhigh`�
 
 ワークフローからデータAPIを使う方法は2つあります。エージェントはEveryInfraをリモートMCPサーバーとして呼び出すか、`POST https://api.everyinfra.com/api/v1/social`に対してcurlを実行できます。Claude CodeのMCPドキュメントでは、`claude mcp add --transport http <name> <url>`でリモートHTTPサーバーを追加します。Bearer認証の場合は`--header`を追加します（[MCPドキュメント](https://code.claude.com/docs/en/mcp)）。
 
-当社のリモートMCPサーバーは、MCP仕様のStreamable HTTPトランスポートを使用しています（[MCP仕様 2025-11-25、トランスポート](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)）。仕様では、ツール呼び出しは`tools/call`リクエストであり、結果は`content`配列に格納されます（[MCP仕様 2025-11-25、ツール](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)）。`tools/list`を呼び出したところ、12個のツールが返されました。ここで重要なのは`everyinfra_list_capabilities`、`everyinfra_call_api`、`everyinfra_get_job`の3つです。
+当社のリモートMCPサーバーは、MCP仕様のStreamable HTTPトランスポートを使用しています（[MCP仕様 2025-11-25、トランスポート](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)）。仕様では、ツール呼び出しは`tools/call`リクエストであり、結果は`content`配列に格納されます（[MCP仕様 2025-11-25、ツール](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)）。`tools/list`を呼び出すと、現行エンドポイントでは10個のツールが返されます。ここで重要なのは`everyinfra_list_capabilities`、`everyinfra_call_api`、`everyinfra_get_job`の3つです。
 
 ```bash
 # Configuration example. Keep the key in an environment variable, never in a file.

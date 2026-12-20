@@ -145,7 +145,7 @@ Anthropicはリクエストヘッダー名も審査しています。承認さ�
 
 「Manually approve」は各ステップで確認を求めます（[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)）。同じ記事では、要約のような低リスクのタスクから始めるよう勧めています。また、メッセージの送信や購入を行うタスクはスケジュールしないよう求めています。読み取り専用の競合比較表は、まさに推奨されている種類のタスクです。
 
-EveryInfraの12個のMCPツールにはすべて、MCP仕様のツールアノテーションが付いています。11月3日に`tools/list`を確認しました。カタログツール`everyinfra_list_capabilities`とジョブ取得ツール`everyinfra_get_job`は`readOnlyHint: true`です。データツール`everyinfra_call_api`は費用が発生するため、`readOnlyHint: false`と`destructiveHint: true`が設定されています。
+EveryInfraの10個のMCPツールにはすべて、MCP仕様のツールアノテーションが付いています。11月3日に`tools/list`を確認しました。カタログツール`everyinfra_list_capabilities`とジョブ取得ツール`everyinfra_get_job`は`readOnlyHint: true`です。データツール`everyinfra_call_api`は費用が発生するため、`readOnlyHint: false`と`destructiveHint: true`が設定されています。
 
 MCP仕様では、これらの値をヒントと呼んでいます。クライアントはこれを使って、先に人に確認するかどうかを判断できます。アノテーションのないツールは、破壊的な操作を行う可能性があるものとして扱われます（[MCP仕様：Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)、[ツールアノテーションに関するMCPブログ](https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/)）。
 
