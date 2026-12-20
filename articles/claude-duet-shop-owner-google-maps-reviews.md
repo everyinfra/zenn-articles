@@ -405,7 +405,7 @@ Claude Duet、Meta Muse、ChatGPT dotsは、いずれも2026年9月から10月�
 1. 自店舗に対して、`since`を1週間前に設定して`google_maps_reviews/reviews`を一度呼び出します（[MCPサーバーのページ](https://everyinfra.com/mcp-server)）。[Google Maps ReviewsスクレイピングAPI](https://everyinfra.com/google-maps-reviews-api)と[reviews機能](https://everyinfra.com/google-maps-reviews-api/reviews)のページを読みます。あわせて[search機能](https://everyinfra.com/google-maps-reviews-api/search)、[YelpスクレイピングAPI](https://everyinfra.com/yelp-api)、[Yelpのreviews機能](https://everyinfra.com/yelp-api/reviews)のページも読みます。
 1. Duet専用のAPIキーを別に作成します。`google_maps_reviews/*`と`yelp/*`のみを許可し、合計上限を$2に設定します。
 1. 上記の設定例をもとに、Claudeでカスタムコネクタを追加します。`everyinfra_call_api`を「常に許可」に、使わないツールを「ブロック」に設定します。
-1. 招待が届いたら、上記のタスクをDuetに送ります。最初の1週間は、毎日EveryInfraのコンソールで呼び出しログを確認します。呼び出しが1日1回であること、空の結果に課金されていないことを確認してください（[料金ページ](https://everyinfra.com/pricing)）。
+1. 招待が届いたら、上記のタスクをDuetに送ります。最初の1週間は、毎日EveryInfraのコンソールで呼び出しログを確認します。呼び出しが1日1回であること、空の結果に課金されていないことを確認してください（[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）。
 
 ## 参考文献
 
@@ -465,5 +465,5 @@ Claude Duet、Meta Muse、ChatGPT dotsは、いずれも2026年9月から10月�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[店舗オーナー向けClaude Duet：新着の低評価レビューを毎朝まとめて受け取る](https://everyinfra.com/ja/blog/claude-duet-shop-owner-google-maps-reviews)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

@@ -723,7 +723,7 @@ MCPコネクタではSnowflakeがクライアントになり、Cortex AgentsとC
 1. 数日分のデータを読み込んだら、週次ビューとセマンティックビューを構築します。コメントと返品メモには同じ`AI_CLASSIFY`のテーマでラベルを付けます。
 1. Cortex Agentを作成し、CoWorkでいくつか質問します。欠けている週を正しく報告できたら、週次のオートメーションを設定します。
 
-データ収集の全機能は[EveryInfraカタログ](https://api.everyinfra.com/api/v1/social/catalog)に掲載しています。リモートMCPの設定は[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)、呼び出しごとの料金は[料金ページ](https://everyinfra.com/ja/pricing)をご覧ください。
+データ収集の全機能は[EveryInfraカタログ](https://api.everyinfra.com/api/v1/social/catalog)に掲載しています。リモートMCPの設定は[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)、呼び出しごとの料金は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)をご覧ください。
 
 ## 参考文献
 
@@ -788,5 +788,5 @@ MCPコネクタではSnowflakeがクライアントになり、Cortex AgentsとC
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Snowflake Cortex Agents MCP：SNS上の不満の声を返品データの横に取り込む方法](https://everyinfra.com/ja/blog/snowflake-cortex-agents-mcp-social-reviews)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

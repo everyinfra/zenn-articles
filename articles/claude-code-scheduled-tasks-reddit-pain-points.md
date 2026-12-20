@@ -571,7 +571,7 @@ Coworkのタスクは、Coworkのコネクタ、スキル、プラグインを�
 1. ダイジェスト用のプライベートリポジトリを作成します。`claude.ai/code/routines`でタスクを作成してリポジトリを紐付け、コネクタはEveryInfraだけを残して、プロンプトを貼り付けます。実行時刻は正時を避けて選んでください。
 1. Run nowを1回クリックします。セッション内で各呼び出しとダイジェストファイルを確認します。その後はスケジュールに任せます。
 
-各機能のページには、パラメータ、レスポンスフィールド、プレイグラウンドが用意されています（[`reddit/subreddit_posts`](https://everyinfra.com/ja/reddit-api/subreddit_posts)、[`reddit/search`](https://everyinfra.com/ja/reddit-api/search)、[`reddit/comments`](https://everyinfra.com/ja/reddit-api/comments)、[`reddit/painpoint`](https://everyinfra.com/ja/reddit-api/painpoint)、[`quora/questions`](https://everyinfra.com/ja/quora-api/questions)）。プラットフォームの概要は、[RedditスクレイピングAPI](https://everyinfra.com/ja/reddit-api)と[QuoraスクレイピングAPI](https://everyinfra.com/ja/quora-api)をご覧ください。料金は[料金ページ](https://everyinfra.com/ja/pricing)に掲載しています。別の製品での同様のスケジュールジョブについては、[ChatGPTのスケジュールタスクを需要レーダーとして使う](https://everyinfra.com/ja/blog/chatgpt-scheduled-tasks-demand-radar)を参照してください。並列での取得については、[TikTokのブランドアカウント向けClaude Codeサブエージェント](https://everyinfra.com/ja/blog/claude-code-subagents-tiktok-accounts)を参照してください。RedditのRSS変更後のフィードについては、[RedditのRSS終了](https://everyinfra.com/ja/blog/reddit-rss-shutdown)を参照してください。
+各機能のページには、パラメータ、レスポンスフィールド、プレイグラウンドが用意されています（[`reddit/subreddit_posts`](https://everyinfra.com/ja/reddit-api/subreddit_posts)、[`reddit/search`](https://everyinfra.com/ja/reddit-api/search)、[`reddit/comments`](https://everyinfra.com/ja/reddit-api/comments)、[`reddit/painpoint`](https://everyinfra.com/ja/reddit-api/painpoint)、[`quora/questions`](https://everyinfra.com/ja/quora-api/questions)）。プラットフォームの概要は、[RedditスクレイピングAPI](https://everyinfra.com/ja/reddit-api)と[QuoraスクレイピングAPI](https://everyinfra.com/ja/quora-api)をご覧ください。料金は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)に掲載しています。別の製品での同様のスケジュールジョブについては、[ChatGPTのスケジュールタスクを需要レーダーとして使う](https://everyinfra.com/ja/blog/chatgpt-scheduled-tasks-demand-radar)を参照してください。並列での取得については、[TikTokのブランドアカウント向けClaude Codeサブエージェント](https://everyinfra.com/ja/blog/claude-code-subagents-tiktok-accounts)を参照してください。RedditのRSS変更後のフィードについては、[RedditのRSS終了](https://everyinfra.com/ja/blog/reddit-rss-shutdown)を参照してください。
 
 ## 参考文献
 
@@ -629,5 +629,5 @@ Coworkのタスクは、Coworkのコネクタ、スキル、プラグインを�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claude Codeのスケジュールタスクで、Redditの課題を毎晩ダイジェストにまとめる](https://everyinfra.com/ja/blog/claude-code-scheduled-tasks-reddit-pain-points)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

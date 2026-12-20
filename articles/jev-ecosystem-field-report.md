@@ -56,7 +56,7 @@ published: true
 
 4日間で500のリポジトリが実証したスイートスポットは明確です。狭い問いを高頻度で呼び出し、アクション空間が限定され、コストが重視される用途、すなわち、エージェントループ内でのステップごとの監督、大規模な分類・リランキング・スコアリング、ミリ秒単位の選択です。避けるべき領域も同様に明確です。生成タスク、広い選択肢空間、そして単一のしきい値がすべてのデータセットに通用すると期待することです。
 
-また、多くのデモが見落としている事実もあります。判断プリミティブは状態を入力として受け取り、その状態をどこから得るかがパイプライン全体の上限を決めるということです。Noulが「このコメントは本物の購入者らしいか」を判定できるのは、誰かが数万件のコメントを確実に収集していることが前提です。Scoreがレビュー、商品、ランキングを評価できるのも、クリーンなフィールドと検証可能なソースが前提です。ここがまさに私たちの役割です。[EveryInfra](https://everyinfra.com?utm_source=zenn&utm_medium=syndication)は、多数のプラットフォームの公開データ（レビュー、評判、価格、コンテンツ）を単一のAPIで提供し、利用量に応じて課金されます。失敗した場合や結果が空だった場合、最終的な課金は発生しません。判断モデルは「どう判断するか」を担い、私たちは「判断の材料をどこから得るか」を担います。このようなパイプラインを構築する場合は、[統合データAPIガイド](https://everyinfra.com/build/unified-data-api-guide?utm_source=zenn&utm_medium=syndication)から始められます。
+また、多くのデモが見落としている事実もあります。判断プリミティブは状態を入力として受け取り、その状態をどこから得るかがパイプライン全体の上限を決めるということです。Noulが「このコメントは本物の購入者らしいか」を判定できるのは、誰かが数万件のコメントを確実に収集していることが前提です。Scoreがレビュー、商品、ランキングを評価できるのも、クリーンなフィールドと検証可能なソースが前提です。ここがまさに私たちの役割です。[EveryInfra](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)は、多数のプラットフォームの公開データ（レビュー、評判、価格、コンテンツ）を単一のAPIで提供し、利用量に応じて課金されます。失敗した場合や結果が空だった場合、最終的な課金は発生しません。判断モデルは「どう判断するか」を担い、私たちは「判断の材料をどこから得るか」を担います。このようなパイプラインを構築する場合は、[統合データAPIガイド](https://everyinfra.com/build/unified-data-api-guide?utm_source=zenn&utm_medium=syndication)から始められます。
 
 [シリーズの次の記事](https://everyinfra.com/blog/jev-agent-safety-guardrails?utm_source=zenn&utm_medium=syndication)では、主要なシナリオである、エージェントを保護する安全レイヤーが実際に何を遮断し、何を通すのかを深掘りします。[jev-radar](https://github.com/everyinfra/jev-radar)は3時間ごとに自動で再スキャンしており、事例集は今後も増えていきます。ご自身のプロジェクトについても、ぜひIssueを作成してください。
 
@@ -65,5 +65,5 @@ published: true
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Jevエコシステム観察（第1回）：4日間の220事例から見える判断プリミティブ](https://everyinfra.com/ja/blog/jev-ecosystem-field-report)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

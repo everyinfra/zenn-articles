@@ -422,7 +422,7 @@ Use only the EveryInfra connector and the Google Sheets connector.
 
 ## 週間・月間のAPIコスト
 
-カタログ価格でのコストは次のとおりです。`amazon/search`は1回あたり$0.002236（1,000回あたり$2.236）です。`walmart/search`、`walmart/product_detail`、`walmart/reviews`は1回あたり$0.001389（1,000回あたり$1.389）です。これらの`price_usd`の値は、2026年11月3日のシンガポール時間00:15に[無料のカタログ](https://api.everyinfra.com/api/v1/social/catalog)から取得しました。失敗した呼び出しと空の結果には課金されず、非同期ジョブの結果の取得は無料です。以下の数値はすべて、これらの価格からスクリプトで算出しました（[料金](https://everyinfra.com/ja/pricing)）。
+カタログ価格でのコストは次のとおりです。`amazon/search`は1回あたり$0.002236（1,000回あたり$2.236）です。`walmart/search`、`walmart/product_detail`、`walmart/reviews`は1回あたり$0.001389（1,000回あたり$1.389）です。これらの`price_usd`の値は、2026年11月3日のシンガポール時間00:15に[無料のカタログ](https://api.everyinfra.com/api/v1/social/catalog)から取得しました。失敗した呼び出しと空の結果には課金されず、非同期ジョブの結果の取得は無料です。以下の数値はすべて、これらの価格からスクリプトで算出しました（[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）。
 
 | 方式 | 週あたりの呼び出し回数 | 週あたり | 月あたり（52週 ÷ 12） | 年あたり |
 | --- | --- | --- | --- | --- |
@@ -565,5 +565,5 @@ Use only the EveryInfra connector and the Google Sheets connector.
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claude Coworkのスケジュールタスクで、毎週月曜に競合の価格とレビューの一覧表を自動作成する](https://everyinfra.com/ja/blog/claude-cowork-scheduled-tasks-competitor-price-reviews)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

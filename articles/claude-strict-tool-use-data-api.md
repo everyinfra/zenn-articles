@@ -625,5 +625,5 @@ EveryInfraでは、カタログの`allowed_values`を`Literal[...]`として書�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claudeのstrict tool useをデータAPIで使う：呼び出しを正しく保つ2つの層](https://everyinfra.com/ja/blog/claude-strict-tool-use-data-api)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

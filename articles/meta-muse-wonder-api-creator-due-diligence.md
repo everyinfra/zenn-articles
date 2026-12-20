@@ -433,7 +433,7 @@ NASAのTikTokコメントには質問が16件あり、そのほとんどは動�
 | YouTubeコメント、`youtube/comments` | 1 | $0.000556 | $0.000556 |
 | 合計 | 10〜11 |  | $0.00556〜$0.00612 |
 
-クリエイター10人では呼び出しが100〜110回となり、データ料金は$0.0556〜$0.0612です。失敗、タイムアウト、空の結果は課金されないため、これは上限値です。今回の実行では、36件のリクエストのうち30件が課金されました。料金は当日のカタログ（[料金ページ](https://everyinfra.com/ja/pricing)）に基づきます。カタログはAPIキーなしで無料で参照できます。
+クリエイター10人では呼び出しが100〜110回となり、データ料金は$0.0556〜$0.0612です。失敗、タイムアウト、空の結果は課金されないため、これは上限値です。今回の実行では、36件のリクエストのうち30件が課金されました。料金は当日のカタログ（[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）に基づきます。カタログはAPIキーなしで無料で参照できます。
 
 モデル料金の推定は、4つの前提に基づいています。1つ目は、クリエイターごとに3ターンの独立した会話を行うことです。ターン1で4回のデータ呼び出しを行い、ターン2でコメント取得の呼び出しを行い、ターン3でレポートを書きます。2つ目は、固定のプレフィックス（システムプロンプトと5つのツール定義）が1,500トークンであることです。
 
@@ -558,5 +558,5 @@ Meta側の手順は4つです。APIキーのセクションで説明したとお
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[クリエイターの審査にMuse Wonder APIを使う：実データでの検証とコスト試算](https://everyinfra.com/ja/blog/meta-muse-wonder-api-creator-due-diligence)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

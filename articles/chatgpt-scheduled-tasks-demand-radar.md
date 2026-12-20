@@ -451,7 +451,7 @@ SGTの17:35:46に、このリクエストはその週の投稿20件を30.2秒で
 - [Redditのコメントが不完全に見える理由](https://everyinfra.com/ja/blog/reddit-comments-morecomments-completeness)
 - [複数プラットフォームにまたがる評判モニタリング](https://everyinfra.com/ja/build/multiplatform-reputation-monitoring)
 - [Redditのペインポイント調査：reddit/painpoint](https://everyinfra.com/ja/reddit-api/painpoint)
-- [料金](https://everyinfra.com/ja/pricing)
+- [料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 
 ## 参考文献
 
@@ -504,5 +504,5 @@ SGTの17:35:46に、このリクエストはその週の投稿20件を30.2秒で
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[ChatGPTのスケジュールタスクとMCPで週次の需要レーダーを作る](https://everyinfra.com/ja/blog/chatgpt-scheduled-tasks-demand-radar)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

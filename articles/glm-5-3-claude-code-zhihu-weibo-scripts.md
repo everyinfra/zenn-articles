@@ -479,7 +479,7 @@ GLM-5.3は13のシナリオのいずれも拒否せず、評価者は、より�
 1. セクション7のプロンプトをClaude Codeに渡します。まずは`--weibo-posts 2 --zhihu-questions 2`と`--zhihu-title`を指定して小規模に実行します。
 1. GLMにJSONを読ませて要約を書かせたら、タイトルのフィルターを追加して再度実行します。
 
-各機能のパラメータとフィールドは、[Zhihu APIのページ](https://everyinfra.com/ja/zhihu-api)と[Weibo APIのページ](https://everyinfra.com/ja/weibo-api)に掲載されています。[Zhihuの検索](https://everyinfra.com/ja/zhihu-api/search)、[Zhihuのコメント](https://everyinfra.com/ja/zhihu-api/content_comments)、任意で[Zhihuのコンテンツ詳細](https://everyinfra.com/ja/zhihu-api/content_detail)を参照してください。Weiboについては[Weiboの検索](https://everyinfra.com/ja/weibo-api/search)と[Weiboのコメント](https://everyinfra.com/ja/weibo-api/comments)を参照してください。リモートMCPのツール一覧は[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)に、カタログ価格は[料金ページ](https://everyinfra.com/ja/pricing)にあります。
+各機能のパラメータとフィールドは、[Zhihu APIのページ](https://everyinfra.com/ja/zhihu-api)と[Weibo APIのページ](https://everyinfra.com/ja/weibo-api)に掲載されています。[Zhihuの検索](https://everyinfra.com/ja/zhihu-api/search)、[Zhihuのコメント](https://everyinfra.com/ja/zhihu-api/content_comments)、任意で[Zhihuのコンテンツ詳細](https://everyinfra.com/ja/zhihu-api/content_detail)を参照してください。Weiboについては[Weiboの検索](https://everyinfra.com/ja/weibo-api/search)と[Weiboのコメント](https://everyinfra.com/ja/weibo-api/comments)を参照してください。リモートMCPのツール一覧は[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)に、カタログ価格は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)にあります。
 
 関連記事：クリーニングの工程でのモデルの性能とコストについては、[Claude CodeでDeepSeek V4を使ったコメントのクリーニング](https://everyinfra.com/ja/blog/deepseek-v4-claude-code-comment-cleaning)をご覧ください。`topic_pulse.py`が出力するJSONは、そのフローにそのまま渡せます。Claude Codeを使った別のデータ処理パターンについては、[Xiaohongshuコメント向けのClaude Code動的ワークフロー](https://everyinfra.com/ja/blog/claude-code-dynamic-workflows-xiaohongshu-comments)をご覧ください。「いいね数で選ぶ」ことで生じるバイアスについては[ソーシャルメディア調査におけるサンプルの完全性](https://everyinfra.com/ja/blog/social-media-research-sample-integrity)を、失敗した呼び出しの返金については[失敗時の返金照合](https://everyinfra.com/ja/build/failure-refund-reconciliation)をご覧ください。
 
@@ -574,5 +574,5 @@ Zhipuのドキュメントによると、Web検索はタイトル、URL、要約
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claude CodeでGLM 5.3を使い、ZhihuとWeiboのトピック分析スクリプトを作る](https://everyinfra.com/ja/blog/glm-5-3-claude-code-zhihu-weibo-scripts)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

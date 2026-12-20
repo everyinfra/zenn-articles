@@ -428,7 +428,7 @@ Claudeのページランタイムには、独自の呼び出しキャッシュ�
 
 ![横棒グラフ。10人が同じ1分間にページを開くと仮定。各自が自分のアカウントでサインインする場合、最も負荷の高いアカウントへの呼び出しはその1分間で9回（ティール）。1つの共有キーでキャッシュなしの場合、1つのアカウントへの呼び出しは90回（ダークグレー）で、1分あたり60回を示す破線を超える。1つの共有キーで共有キャッシュありの場合は9回（ティール）。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/fig-08-peak-minute-bar.ja.light.svg)
 
-1分あたりの上限が問題になるのは、共有キーを使う場合だけです。EveryInfraでは、デフォルトで1アカウントあたり1分間に60回まで呼び出せます。これはすべてのキーの合計です（[料金ページ](https://everyinfra.com/ja/pricing)）。たとえば、スタンドアップの前に、10人が同じ1分間にキャッシュなしのページを開いたとします。1つのアカウントに90回の呼び出しが発生し、最後の30回は429になります。これらは課金されませんが、該当するセルは空のままです。
+1分あたりの上限が問題になるのは、共有キーを使う場合だけです。EveryInfraでは、デフォルトで1アカウントあたり1分間に60回まで呼び出せます。これはすべてのキーの合計です（[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）。たとえば、スタンドアップの前に、10人が同じ1分間にキャッシュなしのページを開いたとします。1つのアカウントに90回の呼び出しが発生し、最後の30回は429になります。これらは課金されませんが、該当するセルは空のままです。
 
 この記事で使ったテスト用キーには、キー独自に1分あたり10回の上限が設定されていました。1回目ではこの上限に4回達し、うち3回は00:19:51でした。メッセージには、キー自体の上限を使い切ったため、9秒後に再試行するよう記載されていました。そこで、ダッシュボードには、アカウントの上限より低い1分あたりの上限を設定した専用のキーを用意しましょう。そうすれば、同じアカウント上のほかのプログラムが必要とする呼び出し枠を、ダッシュボードが使い切ってしまうことはありません。
 
@@ -553,5 +553,5 @@ OAuthの場合、費用を払うのは各閲覧者です。共有キーの場合
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claude Artifacts MCP：閲覧者が開くたびに更新されるライブ競合ダッシュボード](https://everyinfra.com/ja/blog/claude-artifacts-mcp-live-competitor-dashboard)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

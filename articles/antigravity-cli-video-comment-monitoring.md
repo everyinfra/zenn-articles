@@ -500,7 +500,7 @@ Proのクォータは5時間ごとにリセットされ、週ごとの上限も�
 
 YouTubeには無料の方法もあります。`commentThreads.list`は1回の呼び出しで1クォータユニットを消費し、デフォルトのクォータは1日あたり10,000ユニットです（[commentThreads.list](https://developers.google.com/youtube/v3/docs/commentThreads/list)、[クォータ計算ツール、2026-10-15更新](https://developers.google.com/youtube/v3/determine_quota_cost)）。公開動画のコメントはAPIキーで読み取れます。保留中のコメントやスパムの可能性があるコメントだけは、動画の所有者によるOAuth認証が必要です。
 
-その代わり、Google Cloudプロジェクトが必要になり、クォータとページング処理を自分で管理しなければならず、Bilibiliには対応できません。2つの連携を作らずに両方のプラットフォームを1つのレポートにまとめたい場合は、呼び出しごとの従量課金のほうがシンプルです。一覧は[料金](https://everyinfra.com/ja/pricing)をご覧ください。
+その代わり、Google Cloudプロジェクトが必要になり、クォータとページング処理を自分で管理しなければならず、Bilibiliには対応できません。2つの連携を作らずに両方のプラットフォームを1つのレポートにまとめたい場合は、呼び出しごとの従量課金のほうがシンプルです。一覧は[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)をご覧ください。
 
 ## Antigravity CLIとGemini CLIの比較：移行時に変更すべき点
 
@@ -657,5 +657,5 @@ YouTube Studioのモデレーションは、疑わしいコメントを保留し
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Antigravity CLIでコメントを監視する：セットアップと実データ](https://everyinfra.com/ja/blog/antigravity-cli-video-comment-monitoring)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

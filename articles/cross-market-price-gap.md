@@ -383,7 +383,7 @@ claude mcp add --transport http everyinfra https://api.everyinfra.com/mcp \
 | 空の結果（ドイツ向け表示、評価サマリー） | 200、`results`が空、`billing.reason`が`empty_result_refunded` | 自動で返金 |
 | 国が切り替わらなかった | 200だが、`ship_to`がリクエストした国と異なる | 通常どおり課金されるため、ご自身で確認してください |
 
-各課金の照合方法は[失敗時の返金と照合](https://everyinfra.com/ja/build/failure-refund-reconciliation)をご覧ください。料金の一覧は[料金ページ](https://everyinfra.com/ja/pricing)に掲載しています。
+各課金の照合方法は[失敗時の返金と照合](https://everyinfra.com/ja/build/failure-refund-reconciliation)をご覧ください。料金の一覧は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)に掲載しています。
 
 ## このデータを取得するその他の方法
 
@@ -484,5 +484,5 @@ HTMLページのサイズは中央値で0.44 MB、ページ全体の読み込み
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[同じ商品を9か国で比較：越境価格差をテスト](https://everyinfra.com/ja/blog/cross-market-price-gap)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

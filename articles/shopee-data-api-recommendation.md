@@ -122,7 +122,7 @@ GitHubには公開リポジトリがありますが、2026年12月14日に4つ�
 
 ### EveryInfra：呼び出しごとの料金を公開した利用可能なShopee機能10種
 
-シンガポール時間2026年12月14日に確認したEveryInfraの[完全カタログ](https://api.everyinfra.com/api/v1/social/catalog)と[簡易カタログ](https://api.everyinfra.com/api/v1/social/catalog?compact=1)では、Shopeeに`available=true`の機能が10種掲載されています。パラメータの詳細な仕様は、[Shopee Scraper API](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[料金](https://everyinfra.com/ja/pricing?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)のページに記載されています。
+シンガポール時間2026年12月14日に確認したEveryInfraの[完全カタログ](https://api.everyinfra.com/api/v1/social/catalog)と[簡易カタログ](https://api.everyinfra.com/api/v1/social/catalog?compact=1)では、Shopeeに`available=true`の機能が10種掲載されています。パラメータの詳細な仕様は、[Shopee Scraper API](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)のページに記載されています。
 
 | 機能 | 用途 | 主なパラメータ | 呼び出しあたり（USD） | 1,000呼び出しあたり（USD） | 課金単位と備考 | 実地テスト結果（12月14日） |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -449,7 +449,7 @@ Shopee Open Platformの場合は、`open.shopee.com`でアカウントを作成�
 1. `shopee/product_detail`を毎日呼び出して価格と`review_count`を追跡し、`shopee/shop_info`は毎週実行します。レビュー数が増えたら`shopee/reviews`を呼び出します。
 1. Pythonスクリプトをcronで毎日実行するか、MCPのJSONブロックをお使いのAIツールに追加します。HTTP 422は再試行不可として扱い、バックオフはHTTP 429の場合のみ行います。
 
-完全なスキーマは[ShopeeスクレイピングAPI](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で確認でき、料金は[料金](https://everyinfra.com/ja/pricing?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で比較できます。[APIマーケット](https://everyinfra.com/ja/market?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)では121のプラットフォームを一覧でき、AIでの構成は[MCPサーバー](https://everyinfra.com/ja/mcp-server?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で確認できます。越境ECの販売者は[1688スクレイピングAPI](https://everyinfra.com/ja/alibaba1688-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)、[TaobaoスクレイピングAPI](https://everyinfra.com/ja/taobao-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)、[JDスクレイピングAPI](https://everyinfra.com/ja/jd-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)もあわせてご覧ください。エンドツーエンドのワークフローについては、[ChatGPTによるShopeeの週次商品リサーチ](https://everyinfra.com/ja/blog/chatgpt-agent-shopee-weekly-product-research?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[マーケット間の価格差検証](https://everyinfra.com/ja/blog/cross-market-price-gap?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)をご覧ください。
+完全なスキーマは[ShopeeスクレイピングAPI](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で確認でき、料金は[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)で比較できます。[APIマーケット](https://everyinfra.com/ja/market?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)では126のプラットフォームを一覧でき、AIでの構成は[MCPサーバー](https://everyinfra.com/ja/mcp-server?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で確認できます。越境ECの販売者は[1688スクレイピングAPI](https://everyinfra.com/ja/alibaba1688-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)、[TaobaoスクレイピングAPI](https://everyinfra.com/ja/taobao-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)、[JDスクレイピングAPI](https://everyinfra.com/ja/jd-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)もあわせてご覧ください。エンドツーエンドのワークフローについては、[ChatGPTによるShopeeの週次商品リサーチ](https://everyinfra.com/ja/blog/chatgpt-agent-shopee-weekly-product-research?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[マーケット間の価格差検証](https://everyinfra.com/ja/blog/cross-market-price-gap?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)をご覧ください。
 
 検証について：Shopee Open Platformのガイド（4、12、16、20、229、718）、APIドキュメント、ポリシーに関するお知らせ、Seller Education Hub、Affiliateポータルを確認しました。あわせて、Seaの2026年第3四半期の開示資料、4つのGitHubリポジトリ、GitHubのライセンス関連ドキュメント、MCPおよびIETFの仕様、シンガポールのPDPA、中国の法令、EveryInfraのカタログも確認しています。Shopeeへの実際の呼び出し7件とYouTubeの調査用呼び出し8件は、すべて2026年12月14日（00:20〜00:26 SGT）に実行しました。本記事はAIの支援を受けて執筆し、一次情報と生のペイロードをもとに当社チームがファクトチェックを行っています。
 
@@ -519,5 +519,5 @@ Shopee Open Platformの場合は、`open.shopee.com`でアカウントを作成�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Shopee APIの選択肢（2026年）：3つのルートと6件の実地テスト](https://everyinfra.com/ja/blog/shopee-data-api-recommendation)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

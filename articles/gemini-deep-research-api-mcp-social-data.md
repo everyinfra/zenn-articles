@@ -441,7 +441,7 @@ Googleがこの点を明確にするまでは、`file_search`と`google_search`�
 
 第五に、コストは`usage`で確認します。どれだけ読み、検索するかはエージェントが決めるため、事前には見積もりしかできません。Googleは、プロンプトで範囲を限定することを推奨しています。
 
-Google開発者フォーラムでは、この機能のプロダクトマネージャーがユーザーに回答しています。最終的な使用量はInteractionオブジェクトの`usage`フィールドに表示され、`countTokens`はエージェントでは使えません（[開発者フォーラムのスレッド、2025-12-21](https://discuss.ai.google.dev/t/google-gemini-deep-research-costs/112804)）。EveryInfraでは、各レスポンスの`billing.charged_usd`にコストが表示されます。[料金ページ](https://everyinfra.com/ja/pricing)にあるとおり、結果が空の場合や失敗した場合は無料です。
+Google開発者フォーラムでは、この機能のプロダクトマネージャーがユーザーに回答しています。最終的な使用量はInteractionオブジェクトの`usage`フィールドに表示され、`countTokens`はエージェントでは使えません（[開発者フォーラムのスレッド、2025-12-21](https://discuss.ai.google.dev/t/google-gemini-deep-research-costs/112804)）。EveryInfraでは、各レスポンスの`billing.charged_usd`にコストが表示されます。[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)にあるとおり、結果が空の場合や失敗した場合は無料です。
 
 6つ目に、URL Contextには制限があります。ドキュメントによると、1リクエストあたり最大20個のURLを処理でき、1URLあたりの上限は34MBです。ペイウォールでアクセスが制限されたコンテンツやYouTube動画には対応していません（[URL Contextのドキュメント](https://ai.google.dev/gemini-api/docs/url-context)）。そのため、Deep ResearchはYouTube動画のページを読んでもコメントを取得できません。先に`youtube/comments`でコメントを取得するのはこのためです。
 
@@ -550,5 +550,5 @@ GeminiのAPIキーは`x-goog-api-key`ヘッダーに設定するか、SDKに環�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Gemini Deep Research APIとリモートMCPサーバーで、検証できるソーシャルデータを使う](https://everyinfra.com/ja/blog/gemini-deep-research-api-mcp-social-data)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

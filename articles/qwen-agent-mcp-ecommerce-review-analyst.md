@@ -387,7 +387,7 @@ Pocket 3では、Xianyuの50件すべてが関連していました。Labubuで�
 
 まず、データ呼び出しから見ていきます。EveryInfraでは、呼び出しごとにカタログ価格で課金されます。`taobao/search`は1回あたり$0.0135、`xianyu/search`は$0.005556、`jd/search`は$0.002472です。`jd/product_detail`、`taobao/reviews`、`taobao/questions`はいずれも$0.001389です。
 
-空の結果は返金されます。Taobaoレビューが空でQ&Aにフォールバックする場合、このフローの1回の実行コストは$0.024306です。Taobaoレビューが行を返した場合は$0.001389が加わり、合計$0.025695になります。最新の価格は[料金ページ](https://everyinfra.com/ja/pricing)と各機能のページでご確認ください。たとえば[Taobao検索API](https://everyinfra.com/ja/taobao-api/search)、[JD検索API](https://everyinfra.com/ja/jd-api/search)、[JD商品詳細API](https://everyinfra.com/ja/jd-api/product_detail)、[Xianyu検索API](https://everyinfra.com/ja/xianyu-api/search)です。
+空の結果は返金されます。Taobaoレビューが空でQ&Aにフォールバックする場合、このフローの1回の実行コストは$0.024306です。Taobaoレビューが行を返した場合は$0.001389が加わり、合計$0.025695になります。最新の価格は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)と各機能のページでご確認ください。たとえば[Taobao検索API](https://everyinfra.com/ja/taobao-api/search)、[JD検索API](https://everyinfra.com/ja/jd-api/search)、[JD商品詳細API](https://everyinfra.com/ja/jd-api/product_detail)、[Xianyu検索API](https://everyinfra.com/ja/xianyu-api/search)です。
 
 | 機能 | 1回あたりの料金 | 実行あたりの呼び出し回数 | 小計 |
 | --- | --- | --- | --- |
@@ -542,5 +542,5 @@ Model StudioのManaged Agentsでは、まずコンソールでサーバーを登
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Qwen Agent MCPで、Taobao、JD、Xianyuのレビューを分析するアナリストを作る](https://everyinfra.com/ja/blog/qwen-agent-mcp-ecommerce-review-analyst)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

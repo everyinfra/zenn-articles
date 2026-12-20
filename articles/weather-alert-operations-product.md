@@ -76,5 +76,5 @@ MVPは、1つの警報ソース、10か所の固定拠点、3種類の業務ア�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[気象警報データを運用プロダクトにする方法：地域の警報から休業・日程変更まで](https://everyinfra.com/ja/blog/weather-alert-operations-product)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

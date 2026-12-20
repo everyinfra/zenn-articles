@@ -521,7 +521,7 @@ ChatGPT内でレポートを作成する方法は、[GPT-6のIntelligent UIで�
 1. 本記事の9フィールドのスキーマを、自社のカテゴリに合わせて変更します。[Structured Outputsガイド](https://developers.openai.com/api/docs/guides/structured-outputs)にあるstrictモードのルールを満たしているか、スクリプトで確認します。
 1. OpenAIで、20件のレビューを使った同期のパイロットを実行します。`usage`で入力、出力、推論のトークン数を読み、コスト表を更新します。そのうえで、Sol、Terra、Lunaのいずれかを選びます。
 1. 1リクエストあたり25件のレビューでJSONLファイルを作成し、[Batch API](https://developers.openai.com/api/docs/guides/batch)を使います。結果が返ってきたら、整合性チェックを実行します。`evidence`を元のテキストと照らし合わせて抜き取り確認します。
-1. コードを書かずにClaude、Cursor、ChatGPTでその都度レビューを調べるには、[EveryInfraのリモートMCPサーバー](https://everyinfra.com/ja/mcp-server)に接続します。各プラットフォームの概要は、[Google PlayデータAPI](https://everyinfra.com/ja/google-play-api)、[TikTokデータAPI](https://everyinfra.com/ja/tiktok-api)、[AmazonデータAPI](https://everyinfra.com/ja/amazon-api)を参照してください。Amazonのレビューについては[AmazonレビューAPI](https://everyinfra.com/ja/amazon-api/reviews)を、料金については[料金ページ](https://everyinfra.com/ja/pricing)を参照してください。
+1. コードを書かずにClaude、Cursor、ChatGPTでその都度レビューを調べるには、[EveryInfraのリモートMCPサーバー](https://everyinfra.com/ja/mcp-server)に接続します。各プラットフォームの概要は、[Google PlayデータAPI](https://everyinfra.com/ja/google-play-api)、[TikTokデータAPI](https://everyinfra.com/ja/tiktok-api)、[AmazonデータAPI](https://everyinfra.com/ja/amazon-api)を参照してください。Amazonのレビューについては[AmazonレビューAPI](https://everyinfra.com/ja/amazon-api/reviews)を、料金については[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)を参照してください。
 
 ## 参考文献
 
@@ -581,5 +581,5 @@ ChatGPT内でレポートを作成する方法は、[GPT-6のIntelligent UIで�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[GPT-6.1 Sol APIの構造化出力でレビューにタグ付けすると、コストはいくらになるか](https://everyinfra.com/ja/blog/gpt-6-1-sol-structured-outputs-review-tagging)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

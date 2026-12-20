@@ -52,12 +52,12 @@ Jevが良いコンテンツを決めるわけではありません。ルーブ�
 
 ## EveryInfraとの連携
 
-コンテンツスコアリングの入力は、評価対象となる投稿、コメント、レビュー、商品説明です。これらの素材をまずまとめて収集する必要がある場合は、[EveryInfra](https://everyinfra.com?utm_source=zenn&utm_medium=syndication)が構造化された入力データを提供できます。[統合データAPI連携ガイド](https://everyinfra.com/build/unified-data-api-guide?utm_source=zenn&utm_medium=syndication)から始めてください。
+コンテンツスコアリングの入力は、評価対象となる投稿、コメント、レビュー、商品説明です。これらの素材をまずまとめて収集する必要がある場合は、[EveryInfra](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)が構造化された入力データを提供できます。[統合データAPI連携ガイド](https://everyinfra.com/build/unified-data-api-guide?utm_source=zenn&utm_medium=syndication)から始めてください。
 
 ---
 
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Jevエコシステム観察（第7回）：スタートアップのアイデアからペルソナテストまで、コンテンツのスコアリングと情報フィルタリング](https://everyinfra.com/ja/blog/jev-content-scoring)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

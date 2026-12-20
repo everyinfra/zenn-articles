@@ -391,7 +391,7 @@ Capterraの名前検索の結果は、一般的な教訓を示しています。
 
 ## 請求額：OpenAI Agents APIの料金とデータ料金
 
-まずはデータ側です。EveryInfraのレビューエンドポイントは呼び出しごとに課金され、行数によって料金は変わりません。5つの機能はすべて`price_usd`が0.001389です（[カタログ](https://api.everyinfra.com/api/v1/social/catalog)、[料金ページ](https://everyinfra.com/ja/pricing)）。1ブランドで週5回呼び出すと、週$0.006945、年$0.3611です。自社と競合9社の計10ブランドなら年$3.61です。
+まずはデータ側です。EveryInfraのレビューエンドポイントは呼び出しごとに課金され、行数によって料金は変わりません。5つの機能はすべて`price_usd`が0.001389です（[カタログ](https://api.everyinfra.com/api/v1/social/catalog)、[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）。1ブランドで週5回呼び出すと、週$0.006945、年$0.3611です。自社と競合9社の計10ブランドなら年$3.61です。
 
 これらの数値は見積もりではありません。この記事では課金対象の呼び出しを21回行い、そのうち6回は改訂中のものです。いずれも`charged_usd`は0.001389で、合計$0.029169でした。失敗した6回の呼び出し（503が3回、422が1回、429が2回）は課金されていません。夕方の修正後には再テストを4回（Trustpilotで3回、Capterraで1回）行いました。各回$0.001389が課金され、合計$0.005556でした。
 
@@ -580,5 +580,5 @@ Agents APIは2026年9月29日にcomputer useに対応しました。エージェ
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[OpenAI Agents APIでレビューを監視する：5つのレビューサイトから低評価の週次レポートを作る](https://everyinfra.com/ja/blog/openai-agents-api-review-monitoring-agent)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

@@ -476,7 +476,7 @@ APIの対象外となる点もあります。第1に、APIは再生URLを返す�
 
 第3に、ノートが削除または非公開になった後も保存済みのURLが使えるかどうかはテストしていません。第4に、URLはXiaohongshuの動画サーバーを指しており、解像度とコーデックはそのサーバー側で決まります。形式を統一する必要がある場合は、ダウンロード後にトランスコードしてください。
 
-Xiaohongshuのその他の機能の料金は[Xiaohongshu APIの料金に関する記事](https://everyinfra.com/blog/xiaohongshu-api-pricing?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)に、全料金は[料金ページ](https://everyinfra.com/pricing?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)に掲載しています。検索、ノート、コメントの一連の流れと各ステップのコストについては、[Xiaohongshuのデータ収集：全フローとコストの検証](https://everyinfra.com/blog/xiaohongshu-data-collection-search-notes-comments?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)をご覧ください。
+Xiaohongshuのその他の機能の料金は[Xiaohongshu APIの料金に関する記事](https://everyinfra.com/blog/xiaohongshu-api-pricing?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)に、全料金は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)に掲載しています。検索、ノート、コメントの一連の流れと各ステップのコストについては、[Xiaohongshuのデータ収集：全フローとコストの検証](https://everyinfra.com/blog/xiaohongshu-data-collection-search-notes-comments?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)をご覧ください。
 
 ## XiaohongshuはビデオURLの有効期間を公表していますか？
 
@@ -607,5 +607,5 @@ URLの形式は2年間で変わりました。旧来の方法で組み立てたU
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Xiaohongshuの動画URLが期限切れになる問題：最も安定したXiaohongshu (RedNote) APIでsign・t・HEADチェックを検証](https://everyinfra.com/ja/blog/xiaohongshu-video-url-expired)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

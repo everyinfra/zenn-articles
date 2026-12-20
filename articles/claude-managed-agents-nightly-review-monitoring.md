@@ -394,7 +394,7 @@ Tripadvisorの10件のうち、料理が7件、価格や過大評価に関する
 
 費用は2つに分かれます。EveryInfra側はシンプルです。1店舗あたり1晩に4回の呼び出しが必要で、1回$0.001389なので、1晩で$0.005556、30晩で$0.1667です。10店舗なら月額$1.6668、50店舗なら$8.334です。
 
-月額料金はありません。結果が空の場合は返金されます。3回のルックアップ呼び出しは初期設定時にのみ発生します（[料金ページ](https://everyinfra.com/ja/pricing)を参照）。
+月額料金はありません。結果が空の場合は返金されます。3回のルックアップ呼び出しは初期設定時にのみ発生します（[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)を参照）。
 
 Anthropic側については、2026年11月4日に確認した料金ページによると、Managed Agentsには2種類の課金があります。トークンはモデルの定価で課金されます。セッション実行料金は1時間あたり$0.08で、実行時間はミリ秒単位で計測され、セッションのステータスが`running`の間のみ課金されます。アイドル時間は無料です。
 
@@ -566,5 +566,5 @@ Claude Codeのドキュメントによると、ルーティンの実行は最大
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[claude managed agentsで、星1〜2の新着飲食店レビューを毎晩パトロールする](https://everyinfra.com/ja/blog/claude-managed-agents-nightly-review-monitoring)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

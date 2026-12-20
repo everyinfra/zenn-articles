@@ -79,5 +79,5 @@ FedExのドキュメントでは、業務上必要な頻度でのみ照会し、
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[配送追跡の例外管理を作る方法：荷物のステータスからチケットの解決まで](https://everyinfra.com/ja/blog/shipment-tracking-exception-management)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

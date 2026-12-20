@@ -392,5 +392,5 @@ ZillowのWeb検索クエリでは、地図ビューポートごとにページ�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Apify Zillow代替API比較：820件上限と16回実測（2026年）](https://everyinfra.com/ja/blog/apify-zillow-scraper-alternative)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja?ref=c1-zenn-a-b2&utm_source=zenn&utm_medium=syndication&utm_campaign=c1-a-b2)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-a-b2&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-a-b2&utm_source=zenn&utm_medium=syndication)
 :::

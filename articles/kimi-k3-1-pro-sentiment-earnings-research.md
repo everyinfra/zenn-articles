@@ -497,7 +497,7 @@ Kimi側の費用は、Kimiを実際には実行していないため推定値で
 
 リアルタイムでは、データ呼び出しは合計の約4.7%です。Batchではモデル料金が40%下がる一方でデータ料金は変わらないため、約7.6%になります。コストを左右するのは出力トークンと思考トークンです。そのため、次の順でコストを削減してください。まず、`reasoning_effort`をmaxからhighまたはlowに下げ、要約の品質が保たれていることを確認します。次に、各社の情報を根拠をまとめた表に圧縮します。
 
-3つ目に、Batchを検討します。バッチは`completion_window`内に完了しないと失効し、バッチ内のキャッシュヒットはベストエフォートにとどまります（[Batch APIガイド](https://platform.kimi.ai/docs/guide/use-batch-api)）。決算シーズンに毎晩実行するジョブはBatchに適しています。当日中に要約を作成する場合は、リアルタイムの呼び出しが必要です。当社の料金については、[EveryInfraの料金ページ](https://everyinfra.com/ja/pricing)をご覧ください。
+3つ目に、Batchを検討します。バッチは`completion_window`内に完了しないと失効し、バッチ内のキャッシュヒットはベストエフォートにとどまります（[Batch APIガイド](https://platform.kimi.ai/docs/guide/use-batch-api)）。決算シーズンに毎晩実行するジョブはBatchに適しています。当日中に要約を作成する場合は、リアルタイムの呼び出しが必要です。当社の料金については、[EveryInfraの料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)をご覧ください。
 
 ## 失敗、レート制限、課金なし：21件のリクエストの結果
 
@@ -672,5 +672,5 @@ APIリクエストでは対応していません。Chat Completions、Responses�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Kimi K3.1 Pro ResearchでWeiboのセンチメントを決算と照らし合わせる](https://everyinfra.com/ja/blog/kimi-k3-1-pro-sentiment-earnings-research)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

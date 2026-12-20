@@ -480,5 +480,9 @@ uv run --with requests python3 proxy_test.py --rounds 5 --price-per-gb 2.65
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[MangoProxy設定：Pythonの価格処理を2経路に](https://everyinfra.com/ja/blog/mangoproxy-everyinfra-setup)
 
-**再現スクリプト・最新の従量単価：** [Amazon API ページ](https://everyinfra.com/ja/amazon-api/profile?ref=c1-zenn-c-b2&utm_source=zenn&utm_medium=syndication&utm_campaign=c1-c-b2&utm_content=bottom) / [料金一覧](https://everyinfra.com/ja/pricing?ref=c1-zenn-c-b2&utm_source=zenn&utm_medium=syndication&utm_campaign=c1-c-b2&utm_content=bottom)
+**再現スクリプト・最新の従量単価：** [Amazon API ページ](https://everyinfra.com/ja/amazon-api/profile?ref=c1-zenn-c-b2&utm_source=zenn&utm_medium=syndication&utm_campaign=c1-c-b2&utm_content=bottom) / [料金一覧](https://everyinfra.com/app?ref=c1-zenn-c-b2&utm_source=zenn&utm_medium=syndication)
 :::
+
+---
+
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-c-b2&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-c-b2&utm_source=zenn&utm_medium=syndication)

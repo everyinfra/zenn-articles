@@ -538,5 +538,5 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[ChatGPT Spacesで競合のSNSトラッカーを作る：設定、MCP、実地テスト](https://everyinfra.com/ja/blog/chatgpt-spaces-competitor-social-tracker)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

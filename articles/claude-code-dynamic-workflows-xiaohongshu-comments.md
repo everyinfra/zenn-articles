@@ -565,7 +565,7 @@ ultracodeはClaude Codeのスイッチです。オンにすると、Claudeは実
 1. [EveryInfraのクイックスタート](https://everyinfra.com/ja/docs#quickstart)でAPIキーを取得し、`xiaohongshu/search`と`xiaohongshu/comments`の無料カタログを読みます。
 1. 上記のコマンドで、リモートMCPサーバーをClaude Codeに追加します。[リモートMCPのセットアップ](https://everyinfra.com/ja/build/remote-mcp-setup)と[MCPサーバーのページ](https://everyinfra.com/ja/mcp-server)を参照してください。
 1. Claude Codeに、スケルトンに沿って5件の投稿を処理するワークフローを依頼します。プランを確認してから、「Yes, run it」を選択します。
-1. 実行後、`/workflows`でトークンを確認し、API費用を[料金ページ](https://everyinfra.com/ja/pricing)と比較します。うまくいった実行は`s`でコマンドとして保存します。
+1. 実行後、`/workflows`でトークンを確認し、API費用を[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)と比較します。うまくいった実行は`s`でコマンドとして保存します。
 
 機能名を変更すれば、同じスケルトンを他のプラットフォームでも使えます。[XiaohongshuデータAPI](https://everyinfra.com/ja/xiaohongshu-api)の[コメント](https://everyinfra.com/ja/xiaohongshu-api/comments)、[返信](https://everyinfra.com/ja/xiaohongshu-api/sub_comments)、[一括コメント](https://everyinfra.com/ja/xiaohongshu-api/comments_batch)を参照してください。他の中国のプラットフォームについては、[DouyinデータAPI](https://everyinfra.com/ja/douyin-api)と[WeiboデータAPI](https://everyinfra.com/ja/weibo-api)をご覧ください。ラベル付けの前にコメントをクリーニングするには、[Claude CodeでDeepSeek V4を使ったコメントのクリーニング](https://everyinfra.com/ja/blog/deepseek-v4-claude-code-comment-cleaning)をお読みください。
 
@@ -621,5 +621,5 @@ ultracodeはClaude Codeのスイッチです。オンにすると、Claudeは実
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claude Codeのdynamic workflowsでXiaohongshuのコメントを仕分ける：APIテストとスクリプト例](https://everyinfra.com/ja/blog/claude-code-dynamic-workflows-xiaohongshu-comments)
 
-EveryInfra は AI エージェントと開発者向けの従量課金データ API です：[everyinfra.com/ja](https://everyinfra.com/ja)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::
