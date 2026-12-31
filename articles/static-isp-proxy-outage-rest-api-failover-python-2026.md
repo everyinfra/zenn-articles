@@ -1,6 +1,6 @@
 ---
 title: "プロキシ障害（NodeMaven/IPRoyal）に備えるREST API切替とWeibo 65・Wildberries 6同期設計"
-emoji: "🛡️"
+emoji: "📡"
 type: "tech"
 topics: ["python", "api", "webscraping", "mcp", "ecommerce"]
 published: true
@@ -25,9 +25,9 @@ published: true
 
 ---
 
-## 2. Weibo（65同期API）と Wildberries（6同期API）のカタログ実測（183プラットフォーム対応）
+## 2. Weibo（65同期API）と Wildberries（6同期API）のカタログ実測（184プラットフォーム対応）
 
-EveryInfra の公開カタログ（`https://api.everyinfra.com/api/v1/social/catalog?compact=1`、`183` プラットフォーム・`1,872` データ機能 + `17` AI検索ツール）では、Weibo 全 `65` エンドポイントおよび Wildberries 全 `6` エンドポイントがすべて **同期（`sync`）モード** で提供されています。
+EveryInfra の公開カタログ（`https://api.everyinfra.com/api/v1/social/catalog?compact=1`、`184` プラットフォーム・`1,913` データ機能 + `17` AI検索ツール）では、Weibo 全 `65` エンドポイントおよび Wildberries 全 `6` エンドポイントがすべて **同期（`sync`）モード** で提供されています。
 
 2026年12月30日 08:19 SGT に実行した実機リクエスト結果は以下の通りです。
 
@@ -122,5 +122,5 @@ def normalize_wb_and_weibo(keyword: str, wb_product_id: str) -> dict[str, Any]:
 
 ### 関連リファレンス・OSSツール
 
-- [API ドキュメント（183 プラットフォーム・1,872 機能対応）](https://everyinfra.com/ja/docs?ref=c1-zenn-proxy1230-b3)
+- [API ドキュメント（184 プラットフォーム・1,913 機能対応）](https://everyinfra.com/ja/docs?ref=c1-zenn-proxy1230-b3)
 - [everyinfra-cli (OSS GitHub リポジトリ)](https://github.com/everyinfra/everyinfra-cli)
