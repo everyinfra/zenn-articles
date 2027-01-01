@@ -30,7 +30,7 @@ published: true
 
 ![左右2つに分かれたイラスト。左側では、5体の立方体ロボットが1つのデスクにカードを渡し続け、ノートがあふれてカードが床に落ちています。これは、サブエージェントの結果がすべて1つのコンテキストに集まる様子を表しています。右側では、各ロボットが広げたスクリプトの横にある自分専用の引き出しにカードを1枚ずつ入れ、小さなティール色のカード1枚だけが点線の経路をたどって整頓されたデスクに届きます。](https://everyinfra.com/articles/claude-code-dynamic-workflows-xiaohongshu-comments/img-explain.webp)
 
-*サブエージェントは結果を会話に返します。ワークフローは結果をスクリプトの変数に保持し、最終的な回答を1つだけ返します。* [本記事用に生成したイラスト（rolldek gpt-image-2.5使用、Claude Codeのドキュメントに基づく）](https://code.claude.com/docs/en/workflows)
+*サブエージェントは結果を会話に返します。ワークフローは結果をスクリプトの変数に保持し、最終的な回答を1つだけ返します。* [本記事用に生成したイラスト（Claude Codeのドキュメントに基づく）](https://code.claude.com/docs/en/workflows)
 
 ## 課題：Xiaohongshuのコメント500件、4つのグループ、1つの表
 
