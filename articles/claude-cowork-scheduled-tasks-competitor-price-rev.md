@@ -212,7 +212,7 @@ Coworkでは実行していません。ただし、モデルがコネクタ経�
 
 ![Amazon米国の検索結果20件における割引率の分布を示す棒グラフ。割引率0〜10%が1件、10〜20%が5件（ティール色で表示、17.2%のCrispi FN101STを含む）、20〜30%が3件、30〜40%が3件、40〜50%が3件です。5件は参考価格の表示がありませんでした。2026年11月3日、シンガポール時間に実施したamazon/searchの呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-10-discount-dist-bar.ja.light.svg)
 
-Walmartの検索結果には`upc`フィールドがあります。カタログによると、UPCはストアをまたいで同じ商品を照合する最も正確な方法です。同じ注記には、メインのソースが利用できない場合、このフィールドが欠落することがあるとも書かれています。今回の3件の`walmart/search`レスポンスには、いずれも`upc`の値がありませんでした。そのため、照合リストは人が一度作成し、タスクは毎週同じIDを読み込むようにしてください。毎週モデルに照合を推測させないでください。
+Walmartの検索結果には`upc`フィールドがあります。カタログによると、UPCはストアをまたいで同じ商品を照合する最も正確な方法です。同じ注記には、V1 が利用できない場合、このフィールドが欠落することがあるとも書かれています。今回の3件の`walmart/search`レスポンスには、いずれも`upc`の値がありませんでした。そのため、照合リストは人が一度作成し、タスクは毎週同じIDを読み込むようにしてください。毎週モデルに照合を推測させないでください。
 
 2つ目の発見は、Amazonの評価数がバリエーション間で共有されていることです。同じ検索で、Instant Pot VortexのASIN 3件（B08R6KMBQT、B0F9B4YCZF、B0F9B48Q1B）はいずれも評価数が36,519でした。Ninja CrispiのASIN 4件（FN101の3色とFN103の1件）はいずれも8,426でした。色や型番の末尾は違っても数が同じなので、1つのバリエーションファミリーとして評価数を共有しています。4件のCrispiのうち1件は5-in-1のFN103で、4-in-1のFN101とは機能も異なります。
 
@@ -565,5 +565,5 @@ Use only the EveryInfra connector and the Google Sheets connector.
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Claude Coworkのスケジュールタスクで、毎週月曜に競合の価格とレビューの一覧表を自動作成する](https://everyinfra.com/ja/blog/claude-cowork-scheduled-tasks-competitor-price-reviews)
 
-EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・184 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

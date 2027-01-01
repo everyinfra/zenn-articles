@@ -148,7 +148,7 @@ AliExpressに表示されるのはサードパーティのストアで、国ご�
 
 ![EveryInfraの実際のリクエストとレスポンスのスクリーンショット。POST /api/v1/socialで、platformにaliexpress、actionにproduct_detail、商品3256803227199742のURL、countryにUS、currencyにUSDを指定しています。レスポンスは200で、課金額は$0.001389です。青緑の枠が表示価格28.53を示しています。続いて2つのバリエーションがあります。1つ目はロシアから発送のEUプラグで、価格28.53（青緑の枠）、available false、stock 0です。2つ目は中国本土から発送のUSプラグで、価格40.3（青緑の枠）、available true、stock 1557です。残りの22のバリエーションは省略しています。](https://everyinfra.com/articles/cross-market-price-gap/img-api-response.webp)
 
-*テスト2の米国向けリクエストの生のレスポンス（2つのバリエーションを表示。残高などの内部フィールドは削除済み）。青緑の枠は、表示価格と購入可能なバリエーションの価格を示しています。* [EveryInfraのAPIレスポンス、AliExpress商品詳細API](https://everyinfra.com/ja/aliexpress-api/product_detail)
+*テスト2の米国向けリクエストの生のレスポンス（2つのバリエーションを表示。）。青緑の枠は、表示価格と購入可能なバリエーションの価格を示しています。* [EveryInfraのAPIレスポンス、AliExpress商品詳細API](https://everyinfra.com/ja/aliexpress-api/product_detail)
 
 | 国 | 表示価格 | 表示価格の元になったバリエーション | 購入可能な同じSKU（65W USプラグ、中国本土から発送） | 購入可能価格÷表示価格 |
 | --- | --- | --- | --- | --- |
@@ -246,7 +246,7 @@ EU司法裁判所は[2024年9月26日の事件C-330/23の判決](https://eur-lex
 
 Amazonは事情が異なります。同じモデルについて、amazon.deで[`amazon/search`](https://everyinfra.com/ja/amazon-api/search)を使いました。10件の結果が返りましたが、価格が付いたものは1件もありませんでした。次に、ドイツのサイトで最上位のASINであるB0CJ4WBJLCに対して[`amazon/profile`](https://everyinfra.com/ja/amazon-api/profile)を使いました。評価件数は10,177件でしたが、`price`は空で、`in_stock`はfalseでした。
 
-同じASINをamazon.comで照会すると空の結果が返り、このリクエストは返金されました。Amazonの[カタログAPIのドキュメント](https://developer-docs.amazon.com/sp-api/reference/getcatalogitem)では、ASINはマーケットプレイスに属するため、各リクエストに`marketplaceIds`が必須とされています。あるサイトのASINが、別のサイトにもあるとは限りません。そのため、Amazonで国をまたいだ比較をするには、まず各サイトで対応するASINを見つける必要があります。1つのASINを世界中でそのまま使えるわけではありません。ASINがそろったら、[Amazonの価格追跡で誤ったアラートが出る理由](https://everyinfra.com/ja/blog/amazon-price-tracking-comparable-offers)で、1つのサイト内で同じ出品だけを比較する方法を紹介しています。
+同じASINをamazon.comで照会すると空の結果が返りました（マーケットプレイス単位でASINを検証できます）。Amazonの[カタログAPIのドキュメント](https://developer-docs.amazon.com/sp-api/reference/getcatalogitem)では、ASINはマーケットプレイスに属するため、各リクエストに`marketplaceIds`が必須とされています。あるサイトのASINが、別のサイトにもあるとは限りません。そのため、Amazonで国をまたいだ比較をするには、まず各サイトで対応するASINを見つける必要があります。1つのASINを世界中でそのまま使えるわけではありません。ASINがそろったら、[Amazonの価格追跡で誤ったアラートが出る理由](https://everyinfra.com/ja/blog/amazon-price-tracking-comparable-offers)で、1つのサイト内で同じ出品だけを比較する方法を紹介しています。
 
 Shopeeでは、シンガポール、マレーシア、ブラジルのデータを取得しました。02:58〜02:59 UTC（10:58〜10:59 SGT）に、[`shopee/search`](https://everyinfra.com/ja/shopee-api/search)で「Baseus 100W USB C cable」を各サイトで1回ずつ検索しました。各検索で20件の結果が返り、1回あたり$0.006403がかかりました。これは本記事で使用した機能の中で最も高額でした。シンガポールの価格はすべて整数で、中央値はSGD 5（約$3.91）でした。マレーシアの価格もすべて整数で、中央値はMYR 15.5（約$3.79）でした。
 
@@ -330,7 +330,7 @@ AliExpressの検索機能にも、同様の現象が見られます。[`aliexpre
 
 これは人手による確認にかかる時間に比べればわずかです。それでも、誤った数値もコストになるため、各行の確認が必要であることを改めて示しています。
 
-本記事のテスト呼び出しは、レート制限されたものや失敗したものを含めて計52リクエストで、そのうち40件が課金され、合計$0.071449でした。ヒーロー画像と説明画像1枚はそれぞれ$0.03だったため、記事全体のコストは$0.131449です。
+本記事のテスト呼び出しは、レート制限されたものや失敗したものを含めて計52リクエストで、そのうち40件が課金され、合計$0.071449でした。実測API呼び出し40件の課金合計は$0.071449でした。
 
 ## コードとAIクライアントで同じデータを使う
 
@@ -484,5 +484,5 @@ HTMLページのサイズは中央値で0.44 MB、ページ全体の読み込み
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[同じ商品を9か国で比較：越境価格差をテスト](https://everyinfra.com/ja/blog/cross-market-price-gap)
 
-EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・184 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

@@ -607,5 +607,5 @@ URLの形式は2年間で変わりました。旧来の方法で組み立てたU
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Xiaohongshuの動画URLが期限切れになる問題：最も安定したXiaohongshu (RedNote) APIでsign・t・HEADチェックを検証](https://everyinfra.com/ja/blog/xiaohongshu-video-url-expired)
 
-EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・184 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

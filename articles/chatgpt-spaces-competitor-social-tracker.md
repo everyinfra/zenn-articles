@@ -139,7 +139,7 @@ curl -s https://api.everyinfra.com/api/v1/social \
   -d '{"platform":"tiktok","action":"user_videos","params":{"username":"babbel","sort":"newest","limit":50}}'
 ```
 
-カタログにある各機能の`field_note`も読んでください。トラッカーの動作に関わる注記が2つあります。`twitter/user_posts`の注記によると、他のソースが失敗した場合、結果はフォールバックソースから返されます。このソースには返信が含まれないため、`is_reply`と`reply_to`は空になります。それも失敗した場合は、プロフィール文やフォロワーのフィールドが欠ける可能性があり、最後のフォールバックが返すのは最大60件です。
+カタログにある各機能の`field_note`も読んでください。トラッカーの動作に関わる注記が2つあります。`twitter/user_posts`の注記によると、V1 が失敗した場合、結果は V2 から返されます。このソースには返信が含まれないため、`is_reply`と`reply_to`は空になります。それも失敗した場合は、プロフィール文やフォロワーのフィールドが欠ける可能性があり、最後のフォールバックが返すのは最大60件です。
 
 `reddit/search`の注記によると、期間は直近1か月に固定されており、並び順を変えてもこの期間は変わりません。キーワードに一致する投稿だけを返すため、取得できる行数が`limit`より少なくなることがあります。一致する投稿がない場合、その呼び出しは空の結果として扱われ、返金されます。つまり、Xの「オリジナル投稿」が正確なのは返信フィールドに値がある場合だけで、Redditの検索は1か月より前にはさかのぼりません。
 
@@ -332,7 +332,7 @@ Babbelの50件は、リプライが12件、オリジナル投稿が38件でし�
 
 これはメモに1行書いておく価値がありますが、「どれだけコンテンツを投稿しているか」には含めるべきではありません。第2に、アカウントが数か月更新されていない場合、トラッカーは「新しい投稿なし」と表示すべきです。2025年の投稿から中央値を計算してはいけません。当社のタスク指示では、直近7日間にオリジナル投稿がない場合は「none」とするよう指定しています。
 
-フォールバックソースにはもう1つ制約があります。カタログによると、`twitter/user_posts`がフォールバックを使う場合は返信が含まれず、`is_reply`は空になります。その週は、Duolingoの50件がすべてオリジナル投稿になります。カバー範囲は広がり、「7日間のオリジナル投稿数」はより正確になります。一方で、返信の割合は計算できません。そのため、返信の割合はメモに記載し、週ごとに比較するメインの表には入れません。
+V2 モードにはもう1つ制約があります。カタログによると、`twitter/user_posts`がフォールバックを使う場合は返信が含まれず、`is_reply`は空になります。その週は、Duolingoの50件がすべてオリジナル投稿になります。カバー範囲は広がり、「7日間のオリジナル投稿数」はより正確になります。一方で、返信の割合は計算できません。そのため、返信の割合はメモに記載し、週ごとに比較するメインの表には入れません。
 
 ## テスト4：Redditのブランド検索のうち、ノイズはどれくらいか
 
@@ -538,5 +538,5 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[ChatGPT Spacesで競合のSNSトラッカーを作る：設定、MCP、実地テスト](https://everyinfra.com/ja/blog/chatgpt-spaces-competitor-social-tracker)
 
-EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・184 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::

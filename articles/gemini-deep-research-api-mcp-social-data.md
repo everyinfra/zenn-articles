@@ -233,7 +233,7 @@ Deep Researchは実行していません。ただし、クライアントがサ�
 
 ![EveryInfra MCPの実際のレスポンスを、3つのパートに分けてダークなコードカードで表示したスクリーンショット。1つ目のパートはMCP tools/callのリクエストです。everyinfra_call_apiを、platform reddit、action search、query e-bike battery fire、sort relevance、limit 10で、2026-11-02の00:16:51 SGTに呼び出しています。2つ目のパートはレスポンスで、6.0秒でHTTP 200を返し、countは6で、最初の2件を示しています。1件目はid t3_1xjb3ssで、r/nycスレッドへのパーマリンクのurlがティールの枠で囲まれています。communityはr/nyc、コメント38件、いいね115で、posted_at 2026-10-30T09:52:16+00:00がティールの枠で囲まれており、ユーザー名はマスクされています。2件目はコメント40件のr/BronxNYのスレッドです。末尾のbillingには、charged trueとティールの枠で囲まれたcharged_usd 0.000556が表示されています。3つ目のパートは、sortをlatestにした00:20:07のレスポンスです。invalid_value、許可される値、did_you_mean newest、そしてティールの枠で囲まれたNothing was chargedが表示されています。](https://everyinfra.com/articles/gemini-deep-research-api-mcp-social-data/img-api-response.webp)
 
-*MCPの1往復と、誤ったパラメータを指定した1回の呼び出し。いずれも実際のレスポンスです。ユーザー名はマスクし、残高などの内部フィールドは削除しています。2026-11-02（SGT）に取得。* [EveryInfra APIレスポンス、2026-11-02 00:16〜00:20 SGT](https://api.everyinfra.com/api/v1/social/catalog?platform=reddit)
+*MCPの1往復と、誤ったパラメータを指定した1回の呼び出し。いずれも実際のレスポンスです。ユーザー名はマスクし。2026-11-02（SGT）に取得。* [EveryInfra APIレスポンス、2026-11-02 00:16〜00:20 SGT](https://api.everyinfra.com/api/v1/social/catalog?platform=reddit)
 
 この6件からは3つのことがわかります。第1に、`limit`は10でしたが、返ったスレッドは6件だけでした。この機能は、クエリに一致するスレッドだけを返します。カタログには3種類の一致が記載されています。単語がタイトルかコミュニティ名に含まれる場合、スレッド全体のどこかに含まれる場合、本文中で隣り合っている場合です。期間は直近1か月に固定されています。
 
@@ -550,5 +550,5 @@ GeminiのAPIキーは`x-goog-api-key`ヘッダーに設定するか、SDKに環�
 :::message
 この記事は EveryInfra ブログの記事の転載です。原文：[Gemini Deep Research APIとリモートMCPサーバーで、検証できるソーシャルデータを使う](https://everyinfra.com/ja/blog/gemini-deep-research-api-mcp-social-data)
 
-EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・126 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
+EveryInfra は AI エージェントと開発者向けの USD 従量課金データ API（月額 $0）です：[本番 API キーを即時取得（コンソール）](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication) ｜ [API ドキュメント（ログイン不要・184 プラットフォーム）](https://everyinfra.com/en/docs?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)
 :::
