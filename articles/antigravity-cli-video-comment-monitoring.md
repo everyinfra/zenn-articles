@@ -31,7 +31,7 @@ published: true
 
 ![リング状の線路のイラスト。駅には8台の小さなカートが停まっています。各駅には2つの画面とコメントカードの小さな山があり、1つの駅が1回の巡回に対応します。中央の大きなカートがカードを集めて箱に入れ、ティール色の引き出しには選ばれたカードが入っています。ティール色の破線が棒グラフ付きのレポートカードへ続いています。](https://everyinfra.com/articles/antigravity-cli-video-comment-monitoring/img-explain.webp)
 
-*各巡回では新着コメントだけを取得し、重要なものを残して1つのレポートに追加します。* [本記事用に生成したイラスト（rolldek gpt-image-2.5）。流れはAntigravity CLIのヘッドレスモードのドキュメントに沿っています](https://antigravity.google/docs/cli/headless)
+*各巡回では新着コメントだけを取得し、重要なものを残して1つのレポートに追加します。* [本記事用に生成したイラスト。流れはAntigravity CLIのヘッドレスモードのドキュメントに沿っています](https://antigravity.google/docs/cli/headless)
 
 ## 目的：24時間のコメント巡回で拾うべきもの
 
