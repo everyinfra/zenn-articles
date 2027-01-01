@@ -147,9 +147,9 @@ YouTubeの機能はいいね数を返さず、Instagramの機能は再生数を�
 
 EveryInfraには、2つの支払いモデルに対応する2つのリモートMCPアドレスがあります。以下の手順は設定例です。今回のテストでは、Web版のClaudeにはサインインしていません。画面上の名称は2026-11-05時点のClaudeヘルプセンターに基づいているため、実際の表示と照らし合わせて確認してください。
 
-1つ目の方法では、メンバーそれぞれが自分のEveryInfraアカウントを使います。アドレスは`https://api.everyinfra.com/mcp/all`です。認証情報なしでリクエストすると、401と`WWW-Authenticate`ヘッダーが返ります。このヘッダーはメタデータドキュメントを指しており、その`authorization_servers`フィールドにEveryInfraのサインインサービスが記載されています。
+1つ目の方法では、メンバーそれぞれが自分のEveryInfraアカウントを使います。アドレスは`https://api.everyinfra.com/mcp`です。認証情報なしでリクエストすると、401と`WWW-Authenticate`ヘッダーが返ります。このヘッダーはメタデータドキュメントを指しており、その`authorization_servers`フィールドにEveryInfraのサインインサービスが記載されています。
 
-このテストはシンガポール時間2026-11-05 00:12に実施しました（[メタデータドキュメント](https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all)）。これはMCPの標準的なフローです。サーバーがRFC 9728に基づいて保護リソースのメタデータを公開し、クライアントはそれを使って認可サーバーを見つけます（[MCPの認可仕様、2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)）。
+このテストはシンガポール時間2026-11-05 00:12に実施しました（[メタデータドキュメント](https://api.everyinfra.com/.well-known/oauth-protected-resource)）。これはMCPの標準的なフローです。サーバーがRFC 9728に基づいて保護リソースのメタデータを公開し、クライアントはそれを使って認可サーバーを見つけます（[MCPの認可仕様、2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)）。
 
 Claudeのコネクタのドキュメントによると、そのOAuthクライアントは2025-03-26、2025-06-18、2025-11-25の認可仕様に準拠しています。コールバックアドレスは`https://claude.ai/api/mcp/auth_callback`です（[Build an MCP server for Claude](https://claude.com/docs/connectors/building)）。このアドレスでは24個のツールが一覧表示されます。
 
@@ -157,7 +157,7 @@ Claudeのコネクタのドキュメントによると、そのOAuthクライア
 
 Claudeのコネクタのドキュメントでは、静的ヘッダーによる認証情報は一部の組織向けのベータ機能とされています（[コネクタの認証](https://claude.com/docs/connectors/building/authentication)、2026-11-05閲覧）。それ以外の組織のオーナーには、「リクエストヘッダー」の項目自体が表示されません。また、ドキュメントによると、このキーは個人ではなく組織の認証情報です。メンバー全員のリクエストに同じキーが付与されます。
 
-|  | `/mcp/all`でのOAuth | `/mcp`での共有キー |
+|  | `/mcp`でのOAuth | `/mcp`での共有キー |
 | --- | --- | --- |
 | 支払い元 | 閲覧者それぞれのEveryInfraアカウント | キーを所有する1つのアカウント |
 | 1分あたりの上限 | 閲覧者アカウントごとに60回 | チーム全体で60回、またはキーに個別設定されたより低い上限 |
@@ -169,7 +169,7 @@ Claudeのコネクタのドキュメントでは、静的ヘッダーによる�
 Configuration example (Claude web or desktop, Pro or Max account)
 1. Customize > Connectors > + Add > Add custom connector
 2. Name:  EveryInfra                     <- the page code must use this exact server name
-3. URL:   https://api.everyinfra.com/mcp/all
+3. URL:   https://api.everyinfra.com/mcp
 4. Authentication: Sign in when needed   <- each person signs in to their own EveryInfra account
 5. Add. In the connector's tool permissions, set everyinfra_call_api to Always allow
    (the Help Center says tools that need approval for each action do not work in artifacts)
@@ -537,7 +537,7 @@ OAuthの場合、費用を払うのは各閲覧者です。共有キーの場合
 1. TikTok for Developers「List Videos」、2026-11-05閲覧：https://developers.tiktok.com/doc/tiktok-api-v2-video-list
 1. TikTok for Developers「Understanding TikTok API Rate Limits」、2026-11-05閲覧：https://developers.tiktok.com/doc/tiktok-api-v2-rate-limit
 1. EveryInfraのリモートMCP（tools/listおよびtools/call）、2026-11-05：https://api.everyinfra.com/mcp
-1. EveryInfraの/mcp/all向け保護リソースメタデータ、2026-11-05 00:12（シンガポール時間）閲覧：https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all
+1. EveryInfraの/mcp/all向け保護リソースメタデータ、2026-11-05 00:12（シンガポール時間）閲覧：https://api.everyinfra.com/.well-known/oauth-protected-resource
 1. EveryInfraのデータ機能カタログ、2026-11-05 00:15（シンガポール時間）閲覧：https://api.everyinfra.com/api/v1/social/catalog
 1. EveryInfraのOpenAPIドキュメント、2026-11-05閲覧：https://api.everyinfra.com/openapi.json
 1. Reddit r/ClaudeCode「Share an artifact with a database to users without a Claude License」、2026-11-05閲覧：https://www.reddit.com/r/ClaudeCode/comments/1xhwscj/help_needed_share_an_artifact_with_a_database_to/

@@ -16,7 +16,7 @@ OpenAIはChatGPT Spaceのページを「常に最新に保たれる」ページ�
 >
 > - ChatGPT SpaceはPro、Business、Enterpriseで利用できます。Libraryを置き換えるもので、Projectsはそのまま残ります。モバイルではページの閲覧と共有はできますが、編集はできません。
 > - Keep Updatedはリリース時点では利用できません。毎週の更新はChatGPT Workのスケジュールタスクで行い、このタスクではプラグインを使えます。BusinessまたはEnterpriseでは、チームタスクをチームのサービスアカウントで実行できます。
-> - カスタムMCP：Businessでは、作成と公開ができるのは管理者とオーナーのみです。Proには読み取り（read）とフェッチ（fetch）の権限があります。`?key=`付きのEveryInfra URLは2026-11-04に使えなくなったため、ChatGPTでは`https://api.everyinfra.com/mcp/all`にサインインして接続します。
+> - カスタムMCP：Businessでは、作成と公開ができるのは管理者とオーナーのみです。Proには読み取り（read）とフェッチ（fetch）の権限があります。`?key=`付きのEveryInfra URLは2026-11-04に使えなくなったため、ChatGPTでは`https://api.everyinfra.com/mcp`にサインインして接続します。
 > - 3ブランドで週12回の呼び出し、費用は$0.006672です。DuolingoのReddit検索は4.0時間分しかカバーしないため、Duolingoには`reddit/subreddit_posts`を使います。BabbelとBusuuは投稿が少なく、`reddit/search`の1回の呼び出しで1週間以上をカバーできます。
 > - Xでは、Duolingoの最新50件の投稿のうち29件がリプライです。Busuuの最新のX投稿は2025-02-12のものです。集計するのは直近7日間のオリジナル投稿だけにしてください。
 
@@ -174,11 +174,11 @@ OAuthはバージョン2.1を使用します。ChatGPTはClient ID Metadata Docu
 
 この方法は現在使えません。2026-11-04のシンガポール時間00:28に、URLにキーを含めて`tools/call`を送信したところ、サーバーは401を返しました。メッセージは「The EveryInfra API key in this connector's URL (?key=) stopped working on 2026-11-04」でした。
 
-メッセージには新しいURLが2つ示されていました。キーをヘッダーで渡す`https://api.everyinfra.com/mcp`と、サインインを使う`https://api.everyinfra.com/mcp/all`です。この401では料金は発生しませんでした。ChatGPTはキーをヘッダーに入れてくれないため、ChatGPTで使えるのは2つ目のURLだけです。
+メッセージには新しいURLが2つ示されていました。キーをヘッダーで渡す`https://api.everyinfra.com/mcp`と、サインインを使う`https://api.everyinfra.com/mcp`です。この401では料金は発生しませんでした。ChatGPTはキーをヘッダーに入れてくれないため、ChatGPTで使えるのは2つ目のURLだけです。
 
-シンガポール時間00:28から00:29にかけて、`/mcp/all`のサインイン設定を確認しました。3回のリクエストはいずれも無料でした。まず、認証情報なしで送った`initialize`は401を返しました。`WWW-Authenticate`ヘッダーには`resource_metadata`のURLが含まれていました。これは、MCPの認可仕様が求める検出方法です（[MCP authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)）。
+シンガポール時間00:28から00:29にかけて、`/mcp`のサインイン設定を確認しました。3回のリクエストはいずれも無料でした。まず、認証情報なしで送った`initialize`は401を返しました。`WWW-Authenticate`ヘッダーには`resource_metadata`のURLが含まれていました。これは、MCPの認可仕様が求める検出方法です（[MCP authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)）。
 
-次に、そのURLは[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)で定義された保護リソースメタデータを返します。このメタデータは、認可サーバーとして`https://auth.everyinfra.com/oidc`を指定し、`data:call`、`search:call`、`account:read`、`offline_access`などのスコープを列挙しています（[メタデータ](https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all)）。最後に、OpenIDの構成情報には`client_id_metadata_document_supported: true`とあり、`offline_access`も記載されています。PKCEでは`S256`のみを受け付けます。
+次に、そのURLは[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)で定義された保護リソースメタデータを返します。このメタデータは、認可サーバーとして`https://auth.everyinfra.com/oidc`を指定し、`data:call`、`search:call`、`account:read`、`offline_access`などのスコープを列挙しています（[メタデータ](https://api.everyinfra.com/.well-known/oauth-protected-resource)）。最後に、OpenIDの構成情報には`client_id_metadata_document_supported: true`とあり、`offline_access`も記載されています。PKCEでは`S256`のみを受け付けます。
 
 `offline_access`スコープは、ChatGPTの要件に対応しています。ヘルプセンターによると、OAuthを使う場合、IDプロバイダーはリフレッシュトークンを発行する必要があります。OpenID Connectでは、`offline_access`をリクエストし、`scopes_supported`に記載します。リフレッシュトークンがないと、最初の認可の有効期限が切れた時点でChatGPTの接続が切れ、ユーザーが再度サインインしなければならない場合があります。
 
@@ -188,7 +188,7 @@ CIMDはIETFのドラフトに由来し、2026-11-02にバージョン-03が公�
 # Configuration example: ChatGPT web → Plugins → + → Add custom MCP server
 Name:           EveryInfra social data
 Description:    Public TikTok, X and Reddit data; each call billed at catalog price, failures free
-Connection:     https://api.everyinfra.com/mcp/all
+Connection:     https://api.everyinfra.com/mcp
 Authentication: OAuth (ChatGPT identifies itself with CIMD; sign in to EveryInfra and approve)
 [x] I understand and want to continue
 → Create as a plugin → check the tools it finds (everyinfra_call_api, everyinfra_list_capabilities, everyinfra_get_job ...)
@@ -205,7 +205,7 @@ Authentication: OAuth (ChatGPT identifies itself with CIMD; sign in to EveryInfr
 
 ## 実際の1往復：ChatGPTが送るリクエストと返ってくるレスポンス
 
-ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標準的なMCPの`tools/call`リクエストが送信されます。2026-11-04のシンガポール時間00:29に、同じリクエストを`https://api.everyinfra.com/mcp/all`に送信しました。今回は当社側のキーを使いましたが、OAuthで接続した場合もツールとレスポンスは同じです。リクエストの内容は、DuolingoのTikTok最新動画10件の取得です。レスポンスは16.78秒で返り、`charged_usd`は0.000556でした。
+ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標準的なMCPの`tools/call`リクエストが送信されます。2026-11-04のシンガポール時間00:29に、同じリクエストを`https://api.everyinfra.com/mcp`に送信しました。今回は当社側のキーを使いましたが、OAuthで接続した場合もツールとレスポンスは同じです。リクエストの内容は、DuolingoのTikTok最新動画10件の取得です。レスポンスは16.78秒で返り、`charged_usd`は0.000556でした。
 
 ```text
 {"jsonrpc":"2.0","id":7,"method":"tools/call",
@@ -214,9 +214,9 @@ ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標�
                         "params":{"username":"duolingo","sort":"newest","limit":10}}}}
 ```
 
-![EveryInfraのAPIから返された実際のレスポンスのスクリーンショットで、ダークテーマのコードカードとして表示されています。最上段には、POST https://api.everyinfra.com/mcp/all、tools/call、00:29:28 SGT、16.78秒、24,746バイトと表示されています。リクエスト部分には、everyinfra_call_apiがplatform tiktok、action user_videos、username duolingo、sort newest、limit 10で呼び出されている様子が示されています。レスポンスの抜粋にはcount 10と表示されています。1件目は2025-06-10に投稿された固定表示の動画で、is_pinnedがtrue、再生回数は390万回です。2件目は2026-11-02の投稿で、再生回数は116,800、いいね数は8,274です。注記には残り8件（各35フィールド）とあり、課金欄にはcharged_usd 0.000556と表示されています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/img-api-response.webp)
+![EveryInfraのAPIから返された実際のレスポンスのスクリーンショットで、ダークテーマのコードカードとして表示されています。最上段には、POST https://api.everyinfra.com/mcp、tools/call、00:29:28 SGT、16.78秒、24,746バイトと表示されています。リクエスト部分には、everyinfra_call_apiがplatform tiktok、action user_videos、username duolingo、sort newest、limit 10で呼び出されている様子が示されています。レスポンスの抜粋にはcount 10と表示されています。1件目は2025-06-10に投稿された固定表示の動画で、is_pinnedがtrue、再生回数は390万回です。2件目は2026-11-02の投稿で、再生回数は116,800、いいね数は8,274です。注記には残り8件（各35フィールド）とあり、課金欄にはcharged_usd 0.000556と表示されています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/img-api-response.webp)
 
-*実際のMCPレスポンスのスクリーンショット：「newest」の1件目は1年以上前のピン留め動画* [EveryInfra MCPレスポンス](https://api.everyinfra.com/mcp/all)
+*実際のMCPレスポンスのスクリーンショット：「newest」の1件目は1年以上前のピン留め動画* [EveryInfra MCPレスポンス](https://api.everyinfra.com/mcp)
 
 `content[0].text`フィールドには24,746バイトのJSON文字列が入っています。10本の動画それぞれに35のフィールドがあります。再生数、いいね数、コメント数、シェア数、保存数のほかに、カバー画像のURL、音楽、ハッシュタグ、広告フラグ、商品フラグ、投稿者のフォロワー数があります。スクリーンショットは、このテストで最初に見つかった意外な点を示しています。`sort: newest`を指定しても、1件目は2025-06-10のピン留め動画で、2件目が2026-11-02の新しい動画です。トラッカーが1件目を最新の投稿とみなすと、1年以上ずれます。
 
@@ -240,7 +240,7 @@ ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標�
 
 スケジュールの「Completed」は、残りの実行がないことを示すだけで、実行が成功したことを意味しません。一時的なエラーの中には自動で再試行されるものもありますが、実行中に失敗したアプリのアクションは再試行されない場合があります。ファイルを編集するタスクを再実行する前に、前回の実行ですでに何が行われたかを確認してください。
 
-![フローのアニメーション（8秒ごとに1ループ）。上部の破線の枠は初回のみの設定を示します。管理者がEveryInfraをプラグインとして追加し（/mcp/all、サインイン）、スペースとトラッカーページを作成して、スケジュールタスクまたはチームタスクを作成します。6つの枠が順に点灯します。1 トリガー：毎週月曜09:00、タイムゾーンはタスクで指定。2 プラグインを呼び出す：@EveryInfra、everyinfra_call_api。3 データを取得：3ブランド×4機能＝12回の呼び出し。4 週次の集計：ピン留めを除外し、直近7日間のみ。5 ページを更新：表と週次サマリーのみ。6 チームでレビュー：コメントで@ChatGPTに質問。中央には「API費用 1ラウンドあたり$0.006672、12回の呼び出し、ChatGPTプランは別途課金」と表示されています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/fig-02-weekly-flow.ja.light.svg)
+![フローのアニメーション（8秒ごとに1ループ）。上部の破線の枠は初回のみの設定を示します。管理者がEveryInfraをプラグインとして追加し（/mcp、サインイン）、スペースとトラッカーページを作成して、スケジュールタスクまたはチームタスクを作成します。6つの枠が順に点灯します。1 トリガー：毎週月曜09:00、タイムゾーンはタスクで指定。2 プラグインを呼び出す：@EveryInfra、everyinfra_call_api。3 データを取得：3ブランド×4機能＝12回の呼び出し。4 週次の集計：ピン留めを除外し、直近7日間のみ。5 ページを更新：表と週次サマリーのみ。6 チームでレビュー：コメントで@ChatGPTに質問。中央には「API費用 1ラウンドあたり$0.006672、12回の呼び出し、ChatGPTプランは別途課金」と表示されています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/fig-02-weekly-flow.ja.light.svg)
 
 毎週ページに正確な数値が入るかどうかは、タスクの指示で決まります。私たちは以下のように書きました。これをページ上部のPromptブロックに入れ、同じ文章をスケジュールタスクにも貼り付けます。2つのコピーは常に同じ内容にしてください。各ルールは、この後のテストで実際に直面した問題への対処です。
 
@@ -419,7 +419,7 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 | --- | --- | --- | --- | --- |
 | 1分あたりの呼び出しが多すぎる | 429 | `retry_after`の秒数、`retryable: true` | 不要 | 待ってから1回だけ再試行。並列呼び出しはしない |
 | パラメータ値の誤り | 422 | `allowed`、`did_you_mean`、`catalog_url` | 不要 | 該当パラメータを`did_you_mean`の値に変更して再送信 |
-| URLにキーを含めた場合 | 401 | 2つの新しいURL | 不要 | 古いコネクタを削除し、`/mcp/all`に接続 |
+| URLにキーを含めた場合 | 401 | 2つの新しいURL | 不要 | 古いコネクタを削除し、`/mcp`に接続 |
 | 空の結果 | 200 | `count: 0` | 返金済み | ページに「今週はデータなし」と記載 |
 
 422のメッセージはAIが読むことを前提に書かれています。ChatGPTは`did_you_mean`を見れば、自力でパラメータを修正できます。そのため、タスクの指示には、422が返ったら`did_you_mean`に従ってパラメータを修正するよう記載しています。エラーフィールドの全容は[OpenAPI仕様](https://api.everyinfra.com/openapi.json)に記載されています。
@@ -453,7 +453,7 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 
 2026-11-02：IETFのClient ID Metadata Documentドラフトがバージョン-03になりました（[IETFドラフト](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)）。影響：ChatGPTがMCPサーバーにサインインする方式はまだ標準化の途中で、詳細が変わる可能性があります。
 
-2026-11-04：EveryInfraは、`?key=`でキーを渡すMCP URLの受け付けを終了しました。影響：ChatGPTで`https://api.everyinfra.com/mcp/all`に接続し、OAuthを選んでサインインしてください。古いコネクタは削除してから追加し直してください。
+2026-11-04：EveryInfraは、`?key=`でキーを渡すMCP URLの受け付けを終了しました。影響：ChatGPTで`https://api.everyinfra.com/mcp`に接続し、OAuthを選んでサインインしてください。古いコネクタは削除してから追加し直してください。
 
 ## ChatGPT Spacesのよくある質問
 
@@ -467,7 +467,7 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 
 ### ChatGPTのSpaceからEveryInfra経由でTikTokのデータを取得できますか？
 
-はい、EveryInfraをプラグインとして追加すれば可能です。`https://api.everyinfra.com/mcp/all`を指定し、OAuthを選んでサインインします。Businessワークスペースでは、追加できるのは管理者とオーナーのみです。個人のProプランでは、カスタムMCPに読み取り（read）と取得（fetch）の権限が付与されるとドキュメントに記載されています。データツールを一度手動で呼び出し、毎回承認を求められるかどうかを確認してください（[ヘルプセンター記事12584461](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)）。
+はい、EveryInfraをプラグインとして追加すれば可能です。`https://api.everyinfra.com/mcp`を指定し、OAuthを選んでサインインします。Businessワークスペースでは、追加できるのは管理者とオーナーのみです。個人のProプランでは、カスタムMCPに読み取り（read）と取得（fetch）の権限が付与されるとドキュメントに記載されています。データツールを一度手動で呼び出し、毎回承認を求められるかどうかを確認してください（[ヘルプセンター記事12584461](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)）。
 
 ### ChatGPT SpacesについてRedditではどう言われていますか？
 
@@ -477,7 +477,7 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 
 1. [EveryInfraコンソール](https://everyinfra.com/ja/docs#quickstart)で新規登録し、アカウントにチャージします。無料のカタログで、必要な各機能が`available: true`になっていることを確認してください。
 1. 4つの機能をそれぞれcurlまたは[プレイグラウンド](https://everyinfra.com/ja/market)で一度ずつ呼び出します。フィールドと行数を確認してから、ブランドごとに`limit`を設定してください。
-1. Web版のChatGPTで、PluginsからカスタムMCPとして`https://api.everyinfra.com/mcp/all`をOAuthで追加します。チームで共有しているアカウントでサインインしてください。
+1. Web版のChatGPTで、PluginsからカスタムMCPとして`https://api.everyinfra.com/mcp`をOAuthで追加します。チームで共有しているアカウントでサインインしてください。
 1. チーム用のSpaceとトラッカーページを作成してください。テーブルブロック、Visualizeブロック、Promptブロックを追加し、週ごとにサブページを1つ作成してください。
 1. Workで、毎週月曜09:00に実行するタスク（Businessではチームタスク）の作成をChatGPTに依頼してください。「Run now」を一度クリックし、テーブルとサブページを確認してください。
 
@@ -520,7 +520,7 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 1. RFC 9728、OAuth 2.0 Protected Resource Metadata、IETF、2025-04、https://datatracker.ietf.org/doc/html/rfc9728
 1. OAuth Client ID Metadata Document (draft-03)、IETF、2026-11-02、https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/
 1. EveryInfraデータカタログ、シンガポール時間2026-11-04 00:16閲覧、https://api.everyinfra.com/api/v1/social/catalog
-1. EveryInfra /mcp/allの保護リソースメタデータ、シンガポール時間2026-11-04 00:28閲覧、https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all
+1. EveryInfra /mcp/allの保護リソースメタデータ、シンガポール時間2026-11-04 00:28閲覧、https://api.everyinfra.com/.well-known/oauth-protected-resource
 1. EveryInfra OpenAPI仕様、2026-11-04閲覧、https://api.everyinfra.com/openapi.json
 1. DevDay 2026 Recap、OpenAI、2026-09-29、https://openai.com/index/devday-2026-recap/
 1. ChatGPT Space製品ページ、OpenAI、2026-11-04閲覧、https://chatgpt.com/features/space/

@@ -15,7 +15,7 @@ published: true
 > **要点**
 >
 > - 各店舗の最新Googleレビュー50件のうち、直近90日間のものはそれぞれ8件、8件、5件だけでした。
-> - 新しいレビューがないときの`since`呼び出しは0件で、`charged_usd`は0、理由は`empty_result_refunded`でした。
+> - 新しいレビューがないときの`since`呼び出しは0件で、`charged_usd`は0、理由は`empty_result`でした。
 > - Flitch Coffeeは、Googleの低評価レビュー4件のうち0件にしか返信しておらず、最後の返信はMay 31でした。
 > - 提案するプランのAPI費用は月額約$0.0243です。DuetはPro（月額$20）に含まれています。
 > - Duet自体はまだテストしていません。以下のDuetの設定はヘルプページに基づく設定例で、ヘルプページにはカスタムコネクタについての明記がありません。
@@ -216,11 +216,11 @@ Duet側の動作は私たちには実行できません。ただし、Duetがコ
             "sort":"newest","since":"2026-10-01","limit":20}}}}
 ```
 
-レスポンスはわずか1,274バイトでした。`results`は空の配列で、`count`は0でした。`billing.charged`はfalse、`charged_usd`は0.0、`reason`は`empty_result_refunded`です。`refund.status`は`succeeded`で、保留されていた100クレジットはすぐに戻りました。シンガポール時間00:26には、RESTでFlitch Coffeeの2026-10-15以降のレビューを取得しました。返ってきたのは2件で、いずれも星5つ・オーナーの返信なし、費用は$0.001389でした。
+レスポンスはわずか1,274バイトでした。`results`は空の配列で、`count`は0でした。`billing.charged`はfalse、`charged_usd`は0.0、`reason`は`empty_result`です。`refund.status`は`succeeded`で、保留されていた100クレジットはすぐに戻りました。シンガポール時間00:26には、RESTでFlitch Coffeeの2026-10-15以降のレビューを取得しました。返ってきたのは2件で、いずれも星5つ・オーナーの返信なし、費用は$0.001389でした。
 
 以下の2枚のカードは、残高フィールドだけを除いた生のレスポンスです。
 
-![ダークテーマのコードカード2枚を示すスクリーンショット。左のカードは、sinceを2026-10-01に設定したChun Yang TeaのMCPレスポンスです（resultsは空、countは0、has_moreはfalse、stop_reasonはend_of_list）。chargedはfalse、charged_usdは0.0、reasonはempty_result_refunded、refund statusはsucceeded、creditsは100と表示されています。右のカードは、sinceを2026-10-15に設定したFlitch CoffeeのRESTレスポンスです。countは2で、2件とも星5つ、投稿日は2026-10-22と2026-10-18、owner_responseはnull、chargedはtrue、charged_usdは0.001389と表示されています。](https://everyinfra.com/articles/claude-duet-shop-owner-google-maps-reviews/img-api-since-response.webp)
+![ダークテーマのコードカード2枚を示すスクリーンショット。左のカードは、sinceを2026-10-01に設定したChun Yang TeaのMCPレスポンスです（resultsは空、countは0、has_moreはfalse、stop_reasonはend_of_list）。chargedはfalse、charged_usdは0.0、reasonはempty_result、refund statusはsucceeded、請求ステータスが表示されています。右のカードは、sinceを2026-10-15に設定したFlitch CoffeeのRESTレスポンスです。countは2で、2件とも星5つ、投稿日は2026-10-22と2026-10-18、owner_responseはnull、chargedはtrue、charged_usdは0.001389と表示されています。](https://everyinfra.com/articles/claude-duet-shop-owner-google-maps-reviews/img-api-since-response.webp)
 
 *同じ機能から得た実際のレスポンス2件：新着レビューがなければ課金なし、2件なら1回分の料金* [EveryInfra APIのレスポンス、シンガポール時間2026-11-05 00:24および00:26](https://api.everyinfra.com/api/v1/social/catalog)
 
@@ -397,7 +397,7 @@ Claude Duet、Meta Muse、ChatGPT dotsは、いずれも2026年9月から10月�
 
 ### 新着レビューがない朝もAPI料金はかかりますか？
 
-この質問は、私たち自身のライブテストから生まれたものです。`since`を指定したGoogleレビューの読み取りで0件が返った場合、課金されません。レスポンスには`empty_result_refunded`と返金の成功が示されます。Yelpには`since`がないため、読み取りのたびに$0.001389かかります。そのため提案した運用では、Yelpを週2回だけ読み取ります。
+この質問は、私たち自身のライブテストから生まれたものです。`since`を指定したGoogleレビューの読み取りで0件が返った場合、課金されません。レスポンスには`empty_result`と返金の成功が示されます。Yelpには`since`がないため、読み取りのたびに$0.001389かかります。そのため提案した運用では、Yelpを週2回だけ読み取ります。
 
 ## 始め方
 

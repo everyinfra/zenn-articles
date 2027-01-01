@@ -67,11 +67,11 @@ Snowflakeのドキュメントはこの点を明言しており、MCPサーバ�
 
 *SnowflakeのMCPコネクタのドキュメントのスクリーンショット（2026-11-06、シンガポール時間に閲覧）。ティール色の枠は当社が追加したものです。* [docs.snowflake.com「Cortex Agents MCP connectors」](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp-connectors)
 
-EveryInfraには2つのMCPアドレスがあります。通常使う`https://api.everyinfra.com/mcp`は、BearerヘッダーのAPIキーで認証します。2026-11-06の00:43（SGT）に、このアドレスのProtected Resource Metadataと認可サーバーメタデータをリクエストしたところ、どちらも404が返りました。つまりこのアドレスはOAuthディスカバリーに対応していません。フル版のアドレス`https://api.everyinfra.com/mcp/all`は挙動が異なります。同じ時刻に認証情報なしでリクエストすると、`WWW-Authenticate`ヘッダー付きの401が返りました。
+EveryInfraには2つのMCPアドレスがあります。通常使う`https://api.everyinfra.com/mcp`は、BearerヘッダーのAPIキーで認証します。2026-11-06の00:43（SGT）に、このアドレスのProtected Resource Metadataと認可サーバーメタデータをリクエストしたところ、どちらも404が返りました。つまりこのアドレスはOAuthディスカバリーに対応していません。フル版のアドレス`https://api.everyinfra.com/mcp`は挙動が異なります。同じ時刻に認証情報なしでリクエストすると、`WWW-Authenticate`ヘッダー付きの401が返りました。
 
 このヘッダーはRFC 9728形式のリソースメタデータを指しており、そのメタデータでは`auth.everyinfra.com/oidc`が認可サーバーとして指定されています（[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)）。次に、RFC 8414に準拠した認可サーバーメタデータを読み取りました（[RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414)）。このサーバーはS256によるPKCEと、シークレットを持たないパブリッククライアントに対応しています。しかし`registration_endpoint`の値が空のため、動的登録はできません。また、当社の公開ドキュメントには、顧客がOAuthクライアントを自分で登録できるセルフサービスのページもありません。
 
-| Snowflakeの要件 | EveryInfra `/mcp`（APIキー） | EveryInfra `/mcp/all`（2026-11-06 00:43 SGTにテスト） |
+| Snowflakeの要件 | EveryInfra `/mcp`（APIキー） | EveryInfra `/mcp`（2026-11-06 00:43 SGTにテスト） |
 | --- | --- | --- |
 | OAuthのみ | いいえ、BearerのAPIキーを使用 | はい、RFC 9728メタデータ付きの401 |
 | 動的クライアント登録（RFC 7591） | 該当なし | いいえ、メタデータに登録エンドポイントなし |
@@ -81,7 +81,7 @@ EveryInfraには2つのMCPアドレスがあります。通常使う`https://api
 
 MCPの仕様自体はOAuthを必須としていません。バージョン2025-06-18では、認可は任意とされています。サーバーが認可に対応する場合はRFC 9728とRFC 8414のメタデータを公開しなければなりませんが、動的登録は「MUST」ではなく「SHOULD」です（[MCP authorization, 2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization)）。つまり、APIキーを使うサーバーも、OAuthのみのクライアントも仕様に準拠しています。両者が噛み合わないだけです。
 
-Snowflakeには、外部MCPサーバーを追加できる場所がもう1つあります。Cortex AI Gatewayでは、管理者がカスタムMCPサーバーを追加できます。こちらのドキュメントでも、OAuth、`/mcp`で終わるURL、ACCOUNTADMINロールが必要とされています（[AI Gateway custom apps](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-ai-gateway/tools/admin-custom-apps)）。EveryInfraのOAuth対応アドレスは`/mcp/all`で終わり、`/mcp`で終わるアドレスはキーしか受け付けません。両方の条件を満たすアドレスはありません。
+Snowflakeには、外部MCPサーバーを追加できる場所がもう1つあります。Cortex AI Gatewayでは、管理者がカスタムMCPサーバーを追加できます。こちらのドキュメントでも、OAuth、`/mcp`で終わるURL、ACCOUNTADMINロールが必要とされています（[AI Gateway custom apps](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-ai-gateway/tools/admin-custom-apps)）。EveryInfraのOAuth対応アドレスは`/mcp`で終わり、`/mcp`で終わるアドレスはキーしか受け付けません。両方の条件を満たすアドレスはありません。
 
 仮に登録の問題が解消されたとしても、コネクタはこの用途に合いません。各ユーザーがCoWorkで「Connect」をクリックし、接続先のページでログインしてアクセスを承認します。その後、エージェントはチャット中にリモートのツールを呼び出し、結果はそのチャット内にとどまります（[Use MCP connectors in Snowflake CoWork](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp-connectors)）。質問する人は全員、自分のEveryInfraアカウントが必要です。さらに重要なのは、レビューが一切テーブルに保存されないことです。そのためエージェントは、3か月分のレビューと3か月分の返品データを結合できません。
 
@@ -781,7 +781,7 @@ MCPコネクタではSnowflakeがクライアントになり、Cortex AgentsとC
 1. Analytics India Magazine「Snowflake introduces Business Ontology and Cortex AI Gateway」（2026-11-06閲覧）：https://analyticsindiamag.com/ai-news/snowflake-introduces-business-ontology-cortex-ai-gateway-to-bring-ai-agents-into-enterprise-workflows
 1. EveryInfra機能カタログ、GET /api/v1/social/catalog（2026-11-06閲覧）：https://api.everyinfra.com/api/v1/social/catalog
 1. EveryInfraのリモートMCPアドレス（2026-11-06に検証）：https://api.everyinfra.com/mcp
-1. EveryInfraのフルMCPアドレス用の保護リソースメタデータ（2026-11-06に検証）：https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all
+1. EveryInfraのフルMCPアドレス用の保護リソースメタデータ（2026-11-06に検証）：https://api.everyinfra.com/.well-known/oauth-protected-resource
 
 ---
 

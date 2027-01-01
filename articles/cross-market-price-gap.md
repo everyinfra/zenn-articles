@@ -212,7 +212,7 @@ EU司法裁判所は[2024年9月26日の事件C-330/23の判決](https://eur-lex
 
 並び順にも注意が必要です。「最新」の20件は、厳密な日付順ではありませんでした。ケーブルのレビュー群では、隣り合う19組のうち10組で古いレビューの後に新しいレビューが並んでおり、日付は2025年11月から2026年7月にわたっていました。充電器のレビュー群ではこうした組が12組あり、最も新しいレビューは2026年10月20日のものでした。そのため、「最新20件」は時系列データではなく、「最近のレビューのまとまり」として扱ってください。
 
-02:56〜02:57 UTC（10:56〜10:57 SGT）には、[`aliexpress/ratings`](https://everyinfra.com/ja/aliexpress-api/ratings) で評価サマリーも試しました。どちらの商品も空の結果が返され、`billing.reason`が`empty_result_refunded`となって自動的に返金されました。
+02:56〜02:57 UTC（10:56〜10:57 SGT）には、[`aliexpress/ratings`](https://everyinfra.com/ja/aliexpress-api/ratings) で評価サマリーも試しました。どちらの商品も空の結果が返され、`billing.reason`が`empty_result`となって自動的に返金されました。
 
 したがって、現時点では公開ページから国別にレビューを比較することはできません。それでもレビューは、どのSKUが購入されているかを示す点で役立ちます。充電器のレビュー20件のうち、10件は65WのEUプラグ、5件はケーブル付きのEUプラグに関するものでした。65Wの米国プラグは2件だけでした。これにより、クライアントは24のバリエーションすべてではなく、監視すべきSKUを選べます。
 
@@ -380,7 +380,7 @@ claude mcp add --transport http everyinfra https://api.everyinfra.com/mcp \
 | APIキーなし | 401 `missing_key` | 課金なし |
 | パラメータ名の誤り（`countri`） | 422 `unknown_param`（`did_you_mean: country`と使用可能なパラメータを返します） | 課金なし |
 | 1分あたり10リクエスト超 | 429 `rate_limited`（秒単位の`retry_after`を返します） | 課金なし |
-| 空の結果（ドイツ向け表示、評価サマリー） | 200、`results`が空、`billing.reason`が`empty_result_refunded` | 自動で返金 |
+| 空の結果（ドイツ向け表示、評価サマリー） | 200、`results`が空、`billing.reason`が`empty_result` | 自動で返金 |
 | 国が切り替わらなかった | 200だが、`ship_to`がリクエストした国と異なる | 通常どおり課金されるため、ご自身で確認してください |
 
 各課金の照合方法は[失敗時の返金と照合](https://everyinfra.com/ja/build/failure-refund-reconciliation)をご覧ください。料金の一覧は[料金ページ](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)に掲載しています。

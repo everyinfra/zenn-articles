@@ -503,7 +503,7 @@ Kimi側の費用は、Kimiを実際には実行していないため推定値で
 
 リクエストは合計21件送信しました。14件が成功して課金され、合計$0.014018でした。7件は課金されませんでした。この7件は、本番ジョブで遭遇するケースを網羅しています。どのケースも、Kimiに与えるルールに含めるべきものです。
 
-![EveryInfraの実際のレスポンス3件のスクリーンショット。1件目は00:20:10 SGT、1211.HKを指定したyahoo_finance/earningsがHTTP 422とコードmissing_paramを返し、AAPLやBRK.Bなどの米国ティッカーを求めるメッセージを表示。next_steps内の「Nothing was charged」という文言をティールの枠で強調。2件目は00:22:55、TSLAを指定したearningsが3回目のHTTP 503を返却。最初のnext_steps項目をティールの枠で強調しており、10分間に3回失敗し、いずれも課金されていないと記載。続く2つの項目では、例示されたリクエストを1回送信し、それも失敗した場合は、サポートチケットを作成する前にユーザーに確認するよう指示。3件目は00:22:00、スペイン語のキーワードを指定したgoogle_news/searchがHTTP 200で空の結果を返却。billing内のcharged false、charged_usd 0.0、reason empty_result_refundedをティールの枠で強調。](https://everyinfra.com/articles/kimi-k3-1-pro-sentiment-earnings-research/img-api-not-charged.webp)
+![EveryInfraの実際のレスポンス3件のスクリーンショット。1件目は00:20:10 SGT、1211.HKを指定したyahoo_finance/earningsがHTTP 422とコードmissing_paramを返し、AAPLやBRK.Bなどの米国ティッカーを求めるメッセージを表示。next_steps内の「Nothing was charged」という文言をティールの枠で強調。2件目は00:22:55、TSLAを指定したearningsが3回目のHTTP 503を返却。最初のnext_steps項目をティールの枠で強調しており、10分間に3回失敗し、いずれも課金されていないと記載。続く2つの項目では、例示されたリクエストを1回送信し、それも失敗した場合は、サポートチケットを作成する前にユーザーに確認するよう指示。3件目は00:22:00、スペイン語のキーワードを指定したgoogle_news/searchがHTTP 200で空の結果を返却。billing内のcharged false、charged_usd 0.0、reason empty_resultをティールの枠で強調。](https://everyinfra.com/articles/kimi-k3-1-pro-sentiment-earnings-research/img-api-not-charged.webp)
 
 *データのない実際のレスポンス3件。いずれも課金されていません。request_idとアカウント関連のフィールドは削除しています。2026年11月2日（SGT）に取得。* [EveryInfraの実際のAPIレスポンス、2026-11-02 00:20〜00:22 SGT](https://api.everyinfra.com/api/v1/social/catalog?platform=yahoo_finance)
 
@@ -515,7 +515,7 @@ Kimi側の費用は、Kimiを実際には実行していないため推定値で
 
 00:23:05 SGTに例のティッカー`AAPL`で試したところ、これも503が返りました。つまり、TSLAのティッカーではなく、その数分間は機能自体が停止していたことになります。サポートチケットは作成しませんでした。代わりに、1株当たり利益はTeslaの決算アップデートから取得しました。
 
-3つ目のケースは空の結果です。00:22:00 SGTに、BYDの第3四半期決算を意味するスペイン語のフレーズで、メキシコのGoogle Newsを検索しました。HTTP 200が返りましたが、`results`は空でした。`billing.reason`は`empty_result_refunded`で、課金額は0です。BYDの利益を意味する短いフレーズでは10件の結果が返りました。
+3つ目のケースは空の結果です。00:22:00 SGTに、BYDの第3四半期決算を意味するスペイン語のフレーズで、メキシコのGoogle Newsを検索しました。HTTP 200が返りましたが、`results`は空でした。`billing.reason`は`empty_result`で、課金額は0です。BYDの利益を意味する短いフレーズでは10件の結果が返りました。
 
 4つ目のケースはレート制限です。複数のジョブが1つのキーを共有して同時に実行されると、1分あたりの上限を超えることがあります。00:20:58 SGTに、トピック検索がHTTP 429になりました。メッセージには、課金は発生せず、2秒後に再試行するよう記載されていました。00:21:05 SGTに再送したところ、成功しました。
 

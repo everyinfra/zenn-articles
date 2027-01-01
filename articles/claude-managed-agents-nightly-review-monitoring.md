@@ -289,7 +289,7 @@ Anthropic側でのデプロイは行っていません。ただし、エージ�
 
 00:17:32の最初の呼び出しは429になりました。テスト用キーのレート制限は1分あたり10回です。この呼び出しは課金されず、30秒後のリトライで成功しました。続いて、Haidilaoとメキシコシティのコントラマー（Contramar）に対してさらに13回呼び出しました。
 
-そのうち4回は結果のない検索で、APIはそれぞれ`empty_result_refunded`として返金しました。1回目で課金された呼び出しは15回、計$0.020835です。01:20の2回目の5回を合わせると、課金された呼び出しは20回、計$0.02778でした。Googleの店舗検索では、米国外の2店舗（マドリードのBotínとメキシコシティのContramar）について結果が返りませんでした。そこでGoogle Mapsの検索URLを指定して`google_maps_reviews/reviews`を呼び出し、Contramarのレビューを50件取得しました。
+そのうち4回は結果のない検索で、APIはそれぞれ`empty_result`として返金しました。1回目で課金された呼び出しは15回、計$0.020835です。01:20の2回目の5回を合わせると、課金された呼び出しは20回、計$0.02778でした。Googleの店舗検索では、米国外の2店舗（マドリードのBotínとメキシコシティのContramar）について結果が返りませんでした。そこでGoogle Mapsの検索URLを指定して`google_maps_reviews/reviews`を呼び出し、Contramarのレビューを50件取得しました。
 
 ![実際のEveryInfraのレスポンス2件を1枚のカードにまとめたスクリーンショット。上部は00:19:21のgoogle_maps_reviews/reviewsへのREST呼び出しです。最初のレビューのposted_atは2026-11-03T15:52で、100件のレビューが返り、has_moreはtrueです。下部は00:21:42のyelp/reviews 2ページ目へのMCP呼び出しで、星1のレビュー1件のposted_atは2026-09-04です。ティール色の枠でレビューのidとposted_atを示しています。各呼び出しの課金額は0.001389 USDです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/img-api-card.webp)
 
