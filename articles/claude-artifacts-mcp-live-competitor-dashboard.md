@@ -10,7 +10,7 @@ published: true
 この記事は [EveryInfra ブログ](https://everyinfra.com/ja/blog/claude-artifacts-mcp-live-competitor-dashboard) からの転載です（原文が正本です）。
 :::
 
-2026年7月、Claudeは公開アーティファクトに新しい機能を追加しました。ページが開かれるたびに、閲覧者自身のclaude.ai接続を通じてMCPコネクタを呼び出せます（[Claude Code week 29 digest](https://code.claude.com/docs/en/whats-new/2026-w29)）。開いた全員に最新データを表示する競合ダッシュボードに適した仕組みです。2026-11-05のシンガポール時間00:18から01:05にかけて、EveryInfraのリモートMCPサーバー経由で9ブランドの最近の投稿を取得しました。データ呼び出しは39回で、うち38回が課金、1回が返金となり、合計$0.021128でした。
+2026年7月、Claudeは公開アーティファクトに新しい機能を追加しました。ページが開かれるたびに、閲覧者自身のclaude.ai接続を通じてMCPコネクタを呼び出せます（[Claude Code week 29 digest](https://code.claude.com/docs/en/whats-new/2026-w29)）。開いた全員に最新データを表示する競合ダッシュボードに適した仕組みです。2026-11-05のUTC+800:18から01:05にかけて、EveryInfraのリモートMCPサーバー経由で9ブランドの最近の投稿を取得しました。データ呼び出しは39回で、うち38回が課金、1回が返金となり、合計$0.021128でした。
 
 ダッシュボードのデータ元はGoPro、Insta360、DJIの3ブランドです。残る6ブランド（Zara、Bershka、Mango、Garmin、Whoop、Oura）については、より多くのアカウントタイプを示すため、第2ラウンドでテストしました。レイテンシのデータと「データの落とし穴」セクションでは、この6ブランドを使用しています。
 
@@ -79,7 +79,7 @@ TeamとEnterpriseでは、2つのスイッチが追加されます。1つ目は�
 
 ![Claude Codeドキュメントのスクリーンショット：code.claude.comのArtifactsページにある「How connector calls work for viewers」セクション。ティール色の枠で3つのルールを示しています。各閲覧者は自分のコネクタを使い、ページが認証情報を見ることはありません。閲覧者は最初の呼び出しの前にアクセスを承認します。アクションもクリックした人のアカウントを使います。下部の帯には「code.claude.com/docs/en/artifacts、2026-11-05 SGT閲覧」と記載されています。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/img-doc-viewers.webp)
 
-*スクリーンショット：Claude Codeドキュメント、2026-11-05 00:29（シンガポール時間）に撮影。ティール色の枠は当社が追加したものです。* [code.claude.com、Artifacts](https://code.claude.com/docs/en/artifacts)
+*スクリーンショット：Claude Codeドキュメント、2026-11-05 00:29（UTC+8）に撮影。ティール色の枠は当社が追加したものです。* [code.claude.com、Artifacts](https://code.claude.com/docs/en/artifacts)
 
 このダッシュボードでは、「閲覧者自身の接続」に2つの形があります。どちらを使うかによって、誰にコストが発生し、誰のレート制限にカウントされるかが変わります。1つ目は、コネクタでOAuthサインインを使用するケースです。各自がコネクタを追加する際に、自分のEveryInfraアカウントにサインインします。以降、ページから呼び出すたびに、その人の残高から料金が差し引かれ、その人の1分あたりのレート制限にカウントされます。
 
@@ -107,7 +107,7 @@ Claude Codeのドキュメントには、コネクタを使うページを公開
 | アーティファクトのストレージ | 1件あたり20 MB、テキストのみ | support.claude.com 17153992 | 必要なフィールドだけに絞って保存する |
 | 外部への招待 | アーティファクトあたり最大50人、招待相手はライブセクションを利用できない | support.claude.com 9547008 | 組織内で共有する |
 | EveryInfraの1分あたりの制限 | デフォルトでアカウントあたり60回、全キーの合計 | everyinfra.com/pricing、2026-11-05 | キーを共有すると、チーム全体で1分あたり60回 |
-| EveryInfraのキーごとの制限 | キーごとにより低い制限を設定できる。テスト用のキーは1分あたり10回だった | 2026-11-05、シンガポール時間00:19:51に429レスポンス | ダッシュボード専用のキーを用意する |
+| EveryInfraのキーごとの制限 | キーごとにより低い制限を設定できる。テスト用のキーは1分あたり10回だった | 2026-11-05、UTC+800:19:51に429レスポンス | ダッシュボード専用のキーを用意する |
 
 3行目には短い補足が必要です。Claude Codeには、artifactランタイムの型定義のローカルコピーが同梱されています。確認したのは、Claude Code 2.1.309に付属するバージョン0.2.96です。それによると、ページは`claude.use("mcp")`から呼び出し関数を取得し、応答を約130秒待ちます。
 
@@ -115,7 +115,7 @@ Claude Codeのドキュメントには、コネクタを使うページを公開
 
 ## ダッシュボードに必要なデータ：3つのプラットフォームと3つの機能
 
-ダッシュボードは小さく保ちました。各ブランドにTikTok、YouTube、Instagramの3行があります。各行には、1日あたりの投稿数、再生数の中央値またはいいね数の中央値、TikTokのエンゲージメント率、フォロワー数、最新投稿からの経過日数を表示します。表の下には、直近30日間のTikTokの投稿ごとの再生数をプロットします。データはEveryInfraの3つの機能から取得します。価格は、2026年11月5日のシンガポール時間00:15に読み取ったカタログの`price_usd`の値です（[カタログ](https://api.everyinfra.com/api/v1/social/catalog)）。
+ダッシュボードは小さく保ちました。各ブランドにTikTok、YouTube、Instagramの3行があります。各行には、1日あたりの投稿数、再生数の中央値またはいいね数の中央値、TikTokのエンゲージメント率、フォロワー数、最新投稿からの経過日数を表示します。表の下には、直近30日間のTikTokの投稿ごとの再生数をプロットします。データはEveryInfraの3つの機能から取得します。価格は、2026年11月5日のUTC+800:15に読み取ったカタログの`price_usd`の値です（[カタログ](https://api.everyinfra.com/api/v1/social/catalog)）。
 
 | プラットフォーム | 機能 | 送信したパラメータ | 1回あたりの料金 | 同期・非同期 | ページで使うフィールド |
 | --- | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ EveryInfraには、2つの支払いモデルに対応する2つのリモートMC
 
 1つ目の方法では、メンバーそれぞれが自分のEveryInfraアカウントを使います。アドレスは`https://api.everyinfra.com/mcp`です。認証情報なしでリクエストすると、401と`WWW-Authenticate`ヘッダーが返ります。このヘッダーはメタデータドキュメントを指しており、その`authorization_servers`フィールドにEveryInfraのサインインサービスが記載されています。
 
-このテストはシンガポール時間2026-11-05 00:12に実施しました（[メタデータドキュメント](https://api.everyinfra.com/.well-known/oauth-protected-resource)）。これはMCPの標準的なフローです。サーバーがRFC 9728に基づいて保護リソースのメタデータを公開し、クライアントはそれを使って認可サーバーを見つけます（[MCPの認可仕様、2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)）。
+このテストはUTC+82026-11-05 00:12に実施しました（[メタデータドキュメント](https://api.everyinfra.com/.well-known/oauth-protected-resource)）。これはMCPの標準的なフローです。サーバーがRFC 9728に基づいて保護リソースのメタデータを公開し、クライアントはそれを使って認可サーバーを見つけます（[MCPの認可仕様、2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)、[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)）。
 
 Claudeのコネクタのドキュメントによると、そのOAuthクライアントは2025-03-26、2025-06-18、2025-11-25の認可仕様に準拠しています。コールバックアドレスは`https://claude.ai/api/mcp/auth_callback`です（[Build an MCP server for Claude](https://claude.com/docs/connectors/building)）。このアドレスでは24個のツールが一覧表示されます。
 
@@ -183,7 +183,7 @@ Configuration example (Team or Enterprise, one Owner adds it, one shared key)
 5. Each member clicks Connect under Customize > Connectors
 ```
 
-問題の多くはステップ5で起こります。Claudeは各コネクタのツールを「読み取り専用」と「書き込み／削除」の2つのグループに分けます。各グループは「常に許可」「承認が必要」「ブロック」のいずれかに設定できます（[コネクタでClaudeの機能を拡張する](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)）。`everyinfra_call_api`のツール宣言には、`readOnlyHint: false`、`destructiveHint: true`、`openWorldHint: true`が指定されています。シンガポール時間2026-11-05 00:12に、`tools/list`の生のレスポンスを確認しました。これが当社ツールの現在のアノテーションです。MCPの仕様では、これらのフィールドはツール自身が自らの動作についてのヒントとして宣言するものです（[MCPスキーマ、2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/schema)）。
+問題の多くはステップ5で起こります。Claudeは各コネクタのツールを「読み取り専用」と「書き込み／削除」の2つのグループに分けます。各グループは「常に許可」「承認が必要」「ブロック」のいずれかに設定できます（[コネクタでClaudeの機能を拡張する](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)）。`everyinfra_call_api`のツール宣言には、`readOnlyHint: false`、`destructiveHint: true`、`openWorldHint: true`が指定されています。UTC+82026-11-05 00:12に、`tools/list`の生のレスポンスを確認しました。これが当社ツールの現在のアノテーションです。MCPの仕様では、これらのフィールドはツール自身が自らの動作についてのヒントとして宣言するものです（[MCPスキーマ、2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/schema)）。
 
 ツールがどのグループに入っているかは、ご自身の権限ページで確認できます。この設定例では、claude.aiでそのページを開いていません。手順は次のとおりです。コネクタを追加したら、そのツールの権限設定を開きます。`everyinfra_call_api`が含まれるグループを探し、そのグループを「常に許可」に設定します。
 
@@ -251,7 +251,7 @@ async function fetchRows(b, p, force) {
 
 ![ダッシュボードページのローカルプレビュー（ライトテーマ）のスクリーンショット。タイトルはCompetitor Pulseです。その下の行には、データは5 Nov 2026, 12:24 am SGT時点のもので、今回の表示で9回のライブ呼び出しを行ったとあります。表は9行で、GoPro、Insta360、DJIがそれぞれ3行ずつです。列は、1日あたりの投稿数、再生数の中央値、いいね数の中央値、エンゲージメント率、フォロワー数、最新投稿です。TikTokのGoProは1日0.22投稿、再生数の中央値85.1K、3.5%、フォロワー3.5Mです。下の3枚の小さなカードには、直近30日間のTikTokの投稿ごとの再生数がプロットされています。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/img-dashboard-preview.webp)
 
-*スクリーンショット：ローカルプレビュー。claude.useのモックが、2026-11-05の00:18〜00:24（シンガポール時間）に得た実際のレスポンスを再生しています。ページ上のすべての数値は、別途行ったPythonでの検証結果と一致しています。* [本記事のダッシュボードページのローカルプレビュー（EveryInfra MCPの実際のレスポンスを使用）](https://api.everyinfra.com/mcp)
+*スクリーンショット：ローカルプレビュー。claude.useのモックが、2026-11-05の00:18〜00:24（UTC+8）に得た実際のレスポンスを再生しています。ページ上のすべての数値は、別途行ったPythonでの検証結果と一致しています。* [本記事のダッシュボードページのローカルプレビュー（EveryInfra MCPの実際のレスポンスを使用）](https://api.everyinfra.com/mcp)
 
 このスクリーンショットはclaude.aiで撮影したものではありません。Claude側については、本記事では設定例を示すのみで、このダッシュボードをclaude.aiで公開してはいません。自分たちのマシン上で`claude.use()`の小さなモックを使い、保存しておいた実際のレスポンスを同じページコードに渡しました。このスクリーンショットは、ページコードとレスポンスの形が噛み合っていることを示しています。また、数値が正しいことも示しています。
 
@@ -259,11 +259,11 @@ JavaScriptで計算したセルはすべて、別のPythonスクリプトの結�
 
 ## 実際の1往復：各プラットフォームを1回ずつ呼び出し
 
-まずは、TikTokのリクエストとレスポンスの生データです。2026-11-05のシンガポール時間00:18:50に、`https://api.everyinfra.com/mcp`へ`tools/call`を送信しました。ツールは`everyinfra_call_api`で、GoProのTikTokユーザー名と`limit` 20を指定しました。22.22秒後に、49,956バイトのJSONが返ってきました。
+まずは、TikTokのリクエストとレスポンスの生データです。2026-11-05のUTC+800:18:50に、`https://api.everyinfra.com/mcp`へ`tools/call`を送信しました。ツールは`everyinfra_call_api`で、GoProのTikTokユーザー名と`limit` 20を指定しました。22.22秒後に、49,956バイトのJSONが返ってきました。
 
 動画は20本ありました。1本は2025年のピン留めされた広告です。残り19本は新しい順に並んでおり、最新の動画は取得の2.3時間前、2026-11-04に投稿されたものでした。各行には35個のフィールドがあり、`billing.charged_usd`は0.000556でした。
 
-![当社APIが返した実際のレスポンスのスクリーンショットで、ダークテーマのコードカードです。最上部の行にはPOST https://api.everyinfra.com/mcp、tools/call、00:18:50 SGT、22.22秒、49,956バイトと表示されています。リクエストはeveryinfra_call_api、platform tiktok、action user_videos、username gopro、limit 20です。レスポンスの抜粋にはcount 20と、投稿日時、再生数、いいね数、コメント数、シェア数を含む動画2本が表示されています。注記には「残り18件、ピン留め1件、各35フィールド」とあります。青緑色の枠でcharged_usd 0.000556が強調されています。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/img-api-mcp-roundtrip.webp)
+![当社APIが返した実際のレスポンスのスクリーンショットで、ダークテーマのコードカードです。最上部の行にはPOST https://api.everyinfra.com/mcp、tools/call、00:18:50 UTC+8、22.22秒、49,956バイトと表示されています。リクエストはeveryinfra_call_api、platform tiktok、action user_videos、username gopro、limit 20です。レスポンスの抜粋にはcount 20と、投稿日時、再生数、いいね数、コメント数、シェア数を含む動画2本が表示されています。注記には「残り18件、ピン留め1件、各35フィールド」とあります。青緑色の枠でcharged_usd 0.000556が強調されています。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/img-api-mcp-roundtrip.webp)
 
 *スクリーンショット：MCPの実際のレスポンス1件。GoProのTikTok最新動画20本で、課金額は$0.000556* [EveryInfra MCPの実際のレスポンス](https://api.everyinfra.com/mcp)
 
@@ -306,7 +306,7 @@ Insta360のYouTube呼び出しは66.58秒かかりました。OuraのYouTube呼�
 
 ![対数軸のグループ化棒グラフ。3つのブランドそれぞれに、最新20件がカバーする日数を示す棒が最大3本あります。Oura：TikTokは84日（青緑色）、YouTubeは使用可能な結果が0件、Instagramは27日。WHOOP：TikTokは37日、YouTubeは90日、Instagramは14日。Garmin：TikTokは使用可能な結果が0件、YouTubeは60日、Instagramは40日。破線は30日を示します。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/fig-04-coverage-bar.ja.light.svg)
 
-より良い対処は`limit`を大きくすることです。3つの機能はいずれも呼び出し単位の料金です。TikTokとYouTubeは最大50件、Instagramは最大200件まで指定できます。件数を増やしても料金は変わりません。シンガポール時間01:03〜01:05に、`limit`を50にしてさらに3回呼び出しました。
+より良い対処は`limit`を大きくすることです。3つの機能はいずれも呼び出し単位の料金です。TikTokとYouTubeは最大50件、Instagramは最大200件まで指定できます。件数を増やしても料金は変わりません。UTC+801:03〜01:05に、`limit`を50にしてさらに3回呼び出しました。
 
 TikTokのInsta360は、20件で7.2日分だったのが50件で24.0日分になりました。TikTokのMangoは14.1日分から56.1日分に、YouTubeのGoProは約150日分から約365日分になりました。どの呼び出しも料金は$0.000556のままでした。
 
@@ -314,7 +314,7 @@ TikTokのInsta360は、20件で7.2日分だったのが50件で24.0日分にな�
 
 今回のテストで最も強調したいのはこの点です。確認せずに`limit`を最大まで上げないでください。TikTokは50件の時点ですでに上限に近づいています。それ以上取得するには、ページングか非同期モードが必要です。
 
-| 呼び出し（2026-11-05、シンガポール時間） | 20件でカバーする日数 | 50件でカバーする日数 | 返された文字数 | 150,000までの余裕 | 秒 |
+| 呼び出し（2026-11-05、UTC+8） | 20件でカバーする日数 | 50件でカバーする日数 | 返された文字数 | 150,000までの余裕 | 秒 |
 | --- | --- | --- | --- | --- | --- |
 | Insta360 TikTok、01:03:59 | 7.2 | 24.0 | 136,062 | 13,938 | 19.75 |
 | Mango TikTok、01:04:27 | 14.1 | 56.1 | 121,794 | 28,206 | 30.70 |
@@ -348,7 +348,7 @@ Ouraは投稿頻度が低く、この期間の動画は5本、再生回数は3,0
 
 ## テスト4：41分間でデータはどれだけ変化したか
 
-適切なキャッシュ期間は、データの変化の速さによって決まります。シンガポール時間の01:00〜01:03に、3つのカメラブランドについて、3つのプラットフォームすべてで第1ラウンドの呼び出しを再実行しました。第1ラウンドとの間隔は約41分（0.7時間）です。同じ投稿の再生回数またはいいね数を比較しました。
+適切なキャッシュ期間は、データの変化の速さによって決まります。UTC+8の01:00〜01:03に、3つのカメラブランドについて、3つのプラットフォームすべてで第1ラウンドの呼び出しを再実行しました。第1ラウンドとの間隔は約41分（0.7時間）です。同じ投稿の再生回数またはいいね数を比較しました。
 
 ![ブランドとプラットフォームごとの9行からなる横棒グラフ。各行には、変化の中央値を示す青緑色の棒と、最大の変化を示すグレーの棒の2本があります。x軸は0〜25%です。変化の中央値はすべて0.4%未満です。最大の変化は、Insta360のInstagramが23.4%、DJIのInstagramが12.2%、GoProのTikTokが6.14%、DJIのTikTokが5.37%、Insta360のTikTokが5.05%です。YouTubeの3行はいずれも1.2%未満です。各行には、20件のうち何件が変化したかも表示されています。](https://everyinfra.com/articles/claude-artifacts-mcp-live-competitor-dashboard/fig-07-change-r1-r3.ja.light.svg)
 
@@ -384,7 +384,7 @@ Instagramでは変化した投稿が多かった（20件中12〜17件）もの�
 
 今回のテストの27個のデータセルのうち、3つはそのままではダッシュボードに載せられませんでした。原因はそれぞれ異なり、ページはそのすべてを検出する必要があります。
 
-| ケース | 実例（2026-11-05、シンガポール時間） | 課金額 | ページの処理 |
+| ケース | 実例（2026-11-05、UTC+8） | 課金額 | ページの処理 |
 | --- | --- | --- | --- |
 | ユーザー名が別人のものだった | TikTokのGarmin：ブランド名から推測したハンドルで、フォロワー21人の未認証アカウントの行が1件返された | $0.000556 | フォロワー数が極端に少ない場合や`author_is_verified`がfalseの場合は「アカウントを確認」のフラグを付け、比較から除外する |
 | パートナー動画の行 | GoPro、Insta360、DJIのYouTubeで、投稿時刻が「and」＋パートナー名で再生数0の件がそれぞれ2〜4件 | 通常どおり課金 | 投稿時刻を読み取れない行は中央値の計算から除外し、「パートナー投稿」として一覧表示する |
@@ -537,8 +537,8 @@ OAuthの場合、費用を払うのは各閲覧者です。共有キーの場合
 1. TikTok for Developers「List Videos」、2026-11-05閲覧：https://developers.tiktok.com/doc/tiktok-api-v2-video-list
 1. TikTok for Developers「Understanding TikTok API Rate Limits」、2026-11-05閲覧：https://developers.tiktok.com/doc/tiktok-api-v2-rate-limit
 1. EveryInfraのリモートMCP（tools/listおよびtools/call）、2026-11-05：https://api.everyinfra.com/mcp
-1. EveryInfraの/mcp/all向け保護リソースメタデータ、2026-11-05 00:12（シンガポール時間）閲覧：https://api.everyinfra.com/.well-known/oauth-protected-resource
-1. EveryInfraのデータ機能カタログ、2026-11-05 00:15（シンガポール時間）閲覧：https://api.everyinfra.com/api/v1/social/catalog
+1. EveryInfraの/mcp/all向け保護リソースメタデータ、2026-11-05 00:12（UTC+8）閲覧：https://api.everyinfra.com/.well-known/oauth-protected-resource
+1. EveryInfraのデータ機能カタログ、2026-11-05 00:15（UTC+8）閲覧：https://api.everyinfra.com/api/v1/social/catalog
 1. EveryInfraのOpenAPIドキュメント、2026-11-05閲覧：https://api.everyinfra.com/openapi.json
 1. Reddit r/ClaudeCode「Share an artifact with a database to users without a Claude License」、2026-11-05閲覧：https://www.reddit.com/r/ClaudeCode/comments/1xhwscj/help_needed_share_an_artifact_with_a_database_to/
 1. Reddit r/ClaudeAI「Has anyone gotten a Claude artifact with connectors to work for their whole team?」、2026-11-05閲覧：https://www.reddit.com/r/ClaudeAI/comments/1wb1ep7/has_anyone_gotten_a_claude_artifact_with/

@@ -12,7 +12,7 @@ published: true
 
 AmazonとWalmartで小型家電の製品ラインを担当しているなら、競合価格を手作業で確認しているかもしれません。6つの商品ページを開き、数値をシートに写して、先週と比べる作業です。この記事では、その1時間をClaude Coworkのスケジュールタスクに置き換えます。タスクは毎週月曜にクラウドで実行され、カスタムコネクタ経由でデータAPIを呼び出し、変化をまとめた表をGoogle Sheetsに書き込みます。データ側は2026年11月3日に実際の呼び出しでテストしました。Cowork側は実行していないため、ここで紹介するCoworkの手順はすべて設定例であり、Anthropicの情報源へのリンクを添えています。
 
-最も役立った発見はWalmartで得られました。同じWalmartの商品（Ninja Crispiのガラス製エアフライヤー）で、2つの検索キーワードに対して販売者と価格がそれぞれ異なっていました。「ninja air fryer 4 quart」では販売者がPatent Paidで価格は$135、「ninja crispi glass air fryer」では販売者がMercshopで価格は$134.50でした。約1時間後、シンガポール時間の01:13:54と01:14:03に、9秒間隔で両方の検索を再実行しました。それでも、キーワードごとに前回と同じ販売者と価格が表示されました。
+最も役立った発見はWalmartで得られました。同じWalmartの商品（Ninja Crispiのガラス製エアフライヤー）で、2つの検索キーワードに対して販売者と価格がそれぞれ異なっていました。「ninja air fryer 4 quart」では販売者がPatent Paidで価格は$135、「ninja crispi glass air fryer」では販売者がMercshopで価格は$134.50でした。約1時間後、UTC+8の01:13:54と01:14:03に、9秒間隔で両方の検索を再実行しました。それでも、キーワードごとに前回と同じ販売者と価格が表示されました。
 
 つまり、違いは時刻ではなくキーワードによるものです。週次タスクでキーワードが変わると、単に販売者が違うだけなのに、表に$0.50の値下げとして表示される可能性があります。そのため、各商品には固定のキーワードを1つ割り当て、各行には価格と並べて販売者も保存します。
 
@@ -109,7 +109,7 @@ Coworkはカスタムコネクタを通じて外部データにアクセスし�
 
 設定で最初につまずきやすいのは認証です。EveryInfraのリモートMCPサーバーは、OAuthではなくAPIキーを使います。`initialize`と`tools/list`メソッドはキーなしで動作します。ツール呼び出しでは、`Authorization: Bearer`の後にAPIキーを続けたヘッダーが必要です（[EveryInfra MCPセットアップページ](https://everyinfra.com/ja/mcp-server)）。MCP仕様では認可は任意とされており、そのOAuthフローはサーバーが対応している場合にのみ適用されます（[MCP仕様：Authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)）。`Authorization: Bearer`ヘッダーの形式は、OAuthのベアラートークン標準に由来します（[RFC 6750](https://www.rfc-editor.org/rfc/rfc6750)）。
 
-シンガポール時間11月3日00:47に、キーなしで`tools/call`を1回送信しました。サーバーは0.09秒で`unauthorized: no API key provided`を返し、続くテキストブロックには「Nothing was charged.」（課金は発生していません）と表示されました。
+UTC+811月3日00:47に、キーなしで`tools/call`を1回送信しました。サーバーは0.09秒で`unauthorized: no API key provided`を返し、続くテキストブロックには「Nothing was charged.」（課金は発生していません）と表示されました。
 
 Anthropicのドキュメントには、APIキー方式のサーバーでの手順が記載されています。Authenticationで「No sign-in」を選択し、Request headersにキーを追加します。Claudeは値を暗号化し、再表示はせず、リクエストごとに送信します。Claudeは入力された値をそのまま送信し、プレフィックスは付けません。そのため、`Authorization`の値は`Bearer`という語、半角スペース、キーの順にする必要があります（[Add a connector that isn't in the directory](https://claude.com/docs/connectors/custom/add-unlisted)）。
 
@@ -163,13 +163,13 @@ MCP仕様では、これらの値をヒントと呼んでいます。クライ�
 
 ## 実際の1往復：モデルが送るものと返ってくるもの
 
-Coworkでは実行していません。ただし、モデルがコネクタ経由で送るのは、標準のMCP `tools/call`リクエストです。実際の形式を示すため、2026年11月3日00:25:46（シンガポール時間）に、同じリクエストをcurlで`https://api.everyinfra.com/mcp`に送信しました。テストキーを使い、「ninja crispi glass air fryer」で`walmart/search`を呼び出しました。
+Coworkでは実行していません。ただし、モデルがコネクタ経由で送るのは、標準のMCP `tools/call`リクエストです。実際の形式を示すため、2026年11月3日00:25:46（UTC+8）に、同じリクエストをcurlで`https://api.everyinfra.com/mcp`に送信しました。テストキーを使い、「ninja crispi glass air fryer」で`walmart/search`を呼び出しました。
 
 43.6秒後、サーバーはHTTP 200を返しました。結果には13,115文字のテキストブロックが1つあり、20件の商品が含まれていました。料金は$0.001389でした。
 
 ```text
 // Request: the tools/call that the model sends through the connector
-// (November 3, 2026, 00:25:46 Singapore time; real request; the key is in the header and not shown)
+// (November 3, 2026, 00:25:46 UTC+8; real request; the key is in the header and not shown)
 {"jsonrpc":"2.0","id":8,"method":"tools/call",
  "params":{"name":"everyinfra_call_api",
            "arguments":{"platform":"walmart","action":"search",
@@ -184,17 +184,17 @@ Coworkでは実行していません。ただし、モデルがコネクタ経�
 // Billing in the same response: {"charged": true, "charged_usd": 0.001389, ...}
 ```
 
-同じセッションでは失敗したやり取りも1回あったため、起きたとおりに報告します。シンガポール時間00:24:06に、MCP経由でNinja AF101（ASIN B07FDJMC9Q）を対象に`amazon/reviews`を呼び出しました。88.8秒後、`isError: true`が返されました。理由は、この商品のレビューページにはログインが必要か、アクセスが制限されているというものでした。この呼び出しの料金は返金され、`charged_usd`は0で、レスポンスにはすぐに再試行しても改善する見込みは低いとも書かれていました。カタログにはもともと、`amazon/reviews`は商品ページに表示される注目のレビューのみを返し、通常は1商品あたり12件程度であると記載されています（[EveryInfraカタログ](https://api.everyinfra.com/api/v1/social/catalog)）。
+同じセッションでは失敗したやり取りも1回あったため、起きたとおりに報告します。UTC+800:24:06に、MCP経由でNinja AF101（ASIN B07FDJMC9Q）を対象に`amazon/reviews`を呼び出しました。88.8秒後、`isError: true`が返されました。理由は、この商品のレビューページにはログインが必要か、アクセスが制限されているというものでした。この呼び出しの料金は返金され、`charged_usd`は0で、レスポンスにはすぐに再試行しても改善する見込みは低いとも書かれていました。カタログにはもともと、`amazon/reviews`は商品ページに表示される注目のレビューのみを返し、通常は1商品あたり12件程度であると記載されています（[EveryInfraカタログ](https://api.everyinfra.com/api/v1/social/catalog)）。
 
 そのため、Amazonの行ではレビュー本文を読み取りません。`amazon/search`の評価と評価数をレビューのシグナルとして使います。レビュー本文はWalmartから取得します。ご自身のカテゴリでAmazonのレビュー本文が重要な場合は、まず自社のASINで`amazon/reviews`を試してください。
 
 ![EveryInfra APIの実際のレスポンス2件のスクリーンショット。上半分は、00:16:52にキーワードninja air fryer 4 quartで実行したwalmart/searchへのREST呼び出しです。6番目の結果は商品20370717802で、価格135、販売者Patent Paidです。価格と販売者をティール色の枠で囲んでいます。下半分は、00:25:46にキーワードninja crispi glass air fryerで実行したwalmart/searchへのMCP呼び出しです。同じ商品IDで価格134.5、販売者Mercshopと表示され、同じく枠で囲んでいます。どちらの呼び出しも0.001389ドルでした。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/img-api-card.webp)
 
-*同じWalmart商品IDに対する2つのレスポンス、2つの価格、2つの販売者。* [実際のEveryInfra APIレスポンスのスクリーンショット（2026年11月3日、シンガポール時間）](https://api.everyinfra.com/api/v1/social/catalog)
+*同じWalmart商品IDに対する2つのレスポンス、2つの価格、2つの販売者。* [実際のEveryInfra APIレスポンスのスクリーンショット（2026年11月3日、UTC+8）](https://api.everyinfra.com/api/v1/social/catalog)
 
 ## テスト1：2つのストア間の価格差
 
-最初のスナップショットは、シンガポール時間00:15:54から00:26:55まで実行しました。「ninja air fryer 4 quart」で`amazon/search`を1回呼び出したところ、36.8秒で20件の結果が返され、料金は$0.002236でした。`walmart/search`はNinja 4クォート、Ninja Crispi、Instant Vortex miniについて1回ずつ、計3回呼び出し、料金は各$0.001389でした。下の表の数値はすべて、これらのレスポンスからそのまま取ったものです（[Amazon検索API](https://everyinfra.com/ja/amazon-api/search)、[Walmart検索API](https://everyinfra.com/ja/walmart-api/search)）。
+最初のスナップショットは、UTC+800:15:54から00:26:55まで実行しました。「ninja air fryer 4 quart」で`amazon/search`を1回呼び出したところ、36.8秒で20件の結果が返され、料金は$0.002236でした。`walmart/search`はNinja 4クォート、Ninja Crispi、Instant Vortex miniについて1回ずつ、計3回呼び出し、料金は各$0.001389でした。下の表の数値はすべて、これらのレスポンスからそのまま取ったものです（[Amazon検索API](https://everyinfra.com/ja/amazon-api/search)、[Walmart検索API](https://everyinfra.com/ja/walmart-api/search)）。
 
 | 競合製品 | Amazonのモデル、価格 | Amazonの参考価格、割引率 | Amazonの評価数 | Walmartのモデル、価格 | Walmartの旧価格、割引率 | Walmartのレビュー数、販売者 | 差額（Amazon − Walmart） |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -202,7 +202,7 @@ Coworkでは実行していません。ただし、モデルがコネクタ経�
 | Ninja Crispi | FN101ST、$149.00 | $179.99, 17.2% | 8,426（4バリエーションで共有） | FN101PK1、$134.50 | $179.99, 25.3% | 1,877、Mercshop | $14.50 |
 | Instant Vortex mini | 4 Qt、$69.95 | $89.99, 22.3% | 36,519（3バリエーションで共有） | 4 Qt、$69.99 | $89.99, 22.2% | 108、Instant Pot | −$0.04 |
 
-![グループ化された棒グラフ。3つの競合製品それぞれについて、Amazonの価格をグレーの棒、Walmartの価格をティール色の棒で示しています。Ninja基本モデル：Amazon 119.99ドル、Walmart 59.00ドル（モデルが異なる）。Ninja Crispi：Amazon 149.00ドル、Walmart 134.50ドル。Instant Vortex mini：Amazon 69.95ドル、Walmart 69.99ドル。2026年11月3日、シンガポール時間00:15〜00:27に実施した呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-03-price-gap-bar.ja.light.svg)
+![グループ化された棒グラフ。3つの競合製品それぞれについて、Amazonの価格をグレーの棒、Walmartの価格をティール色の棒で示しています。Ninja基本モデル：Amazon 119.99ドル、Walmart 59.00ドル（モデルが異なる）。Ninja Crispi：Amazon 149.00ドル、Walmart 134.50ドル。Instant Vortex mini：Amazon 69.95ドル、Walmart 69.99ドル。2026年11月3日、UTC+800:15〜00:27に実施した呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-03-price-gap-bar.ja.light.svg)
 
 1行目は注意して見てください。$60.99の差は大きく見えますが、AF101とAF100WMは別のモデルです。AF100WMのWalmartでの商品名には「3 Functions」とあり、AF101は「4-in-1」です。小型家電では、小売店専用モデルが一般的です。
 
@@ -210,7 +210,7 @@ Coworkでは実行していません。ただし、モデルがコネクタ経�
 
 割引率にも同じ注意が必要です。同じAmazon検索では、20件中15件に参考価格が表示されており、割引率は8.0%から44.4%まででした。参考価格は出品ごとに独自に設定されるため、ある商品の40%割引と別の商品の20%割引を比べてもほとんど意味がありません。最終価格を追跡し、割引率は同じ出品を週ごとに比較する場合にのみ使ってください。
 
-![Amazon米国の検索結果20件における割引率の分布を示す棒グラフ。割引率0〜10%が1件、10〜20%が5件（ティール色で表示、17.2%のCrispi FN101STを含む）、20〜30%が3件、30〜40%が3件、40〜50%が3件です。5件は参考価格の表示がありませんでした。2026年11月3日、シンガポール時間に実施したamazon/searchの呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-10-discount-dist-bar.ja.light.svg)
+![Amazon米国の検索結果20件における割引率の分布を示す棒グラフ。割引率0〜10%が1件、10〜20%が5件（ティール色で表示、17.2%のCrispi FN101STを含む）、20〜30%が3件、30〜40%が3件、40〜50%が3件です。5件は参考価格の表示がありませんでした。2026年11月3日、UTC+8に実施したamazon/searchの呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-10-discount-dist-bar.ja.light.svg)
 
 Walmartの検索結果には`upc`フィールドがあります。カタログによると、UPCはストアをまたいで同じ商品を照合する最も正確な方法です。同じ注記には、V1 が利用できない場合、このフィールドが欠落することがあるとも書かれています。今回の3件の`walmart/search`レスポンスには、いずれも`upc`の値がありませんでした。そのため、照合リストは人が一度作成し、タスクは毎週同じIDを読み込むようにしてください。毎週モデルに照合を推測させないでください。
 
@@ -222,7 +222,7 @@ Walmartの検索結果には`upc`フィールドがあります。カタログ�
 
 00:16:52に「ninja air fryer 4 quart」で実行した`walmart/search`の呼び出しでは、Crispi FN101PK1（商品20370717802）は6番目の結果でした。価格は$135、旧価格は$179.99で、販売者はPatent Paidでした。00:25:46に「ninja crispi glass air fryer」で実行したMCPの`walmart/search`の呼び出しでは、同じ商品が2番目の結果でした。価格は$134.50、旧価格は変わらず、販売者はMercshopでした。2回の呼び出しは約9分間隔だったため、当初はその間に販売者が変わったと解釈しました。
 
-約1時間後の2回目のスナップショットで、この解釈が誤りだとわかりました。シンガポール時間01:13:54、1つ目のキーワードでは、Crispiが再び6番目の結果に表示され、販売者はPatent Paid、価格は$135でした。その9秒後の01:14:03、2つ目のキーワードでは再び2番目の結果に表示され、販売者はMercshop、価格は$134.50でした。この違いは時間ではなく、キーワードによるものです。
+約1時間後の2回目のスナップショットで、この解釈が誤りだとわかりました。UTC+801:13:54、1つ目のキーワードでは、Crispiが再び6番目の結果に表示され、販売者はPatent Paid、価格は$135でした。その9秒後の01:14:03、2つ目のキーワードでは再び2番目の結果に表示され、販売者はMercshop、価格は$134.50でした。この違いは時間ではなく、キーワードによるものです。
 
 これはWalmart自身のルールで説明できます。1つの商品ページに、複数の販売者からのオファーが存在することがあります。「Add to cart」ボタンの上に表示される販売者がBuy Boxを獲得しています。Walmartは価格、送料、配送スピード、販売者のパフォーマンス、顧客の所在地をもとに獲得者を決めます（[Walmart Buy Boxガイド](https://marketplacelearn.walmart.com/guides/Item%20setup/Item%20content,%20imagery,%20and%20media/Product-detail-page:-the-buy-box)）。同じガイドでは、Walmart Repricerを有効にして価格を自動で変更するよう販売者に勧めています。
 
@@ -234,7 +234,7 @@ Walmartの検索結果には`upc`フィールドがあります。カタログ�
 
 ## テスト3：レビュー（低評価の一部は配送に関するもの）
 
-シンガポール時間00:19:07に、同期の`walmart/reviews`呼び出しでNinja AF100WMのレビュー100件を取得しました。結果は66.1秒で返されました。00:22:20には、Crispi FN101PK1を対象に同じ呼び出しを非同期モードで送信し、00:23:49に結果を受け取りました。料金はいずれも$0.001389でした（[WalmartレビューAPI](https://everyinfra.com/ja/walmart-api/reviews)）。
+UTC+800:19:07に、同期の`walmart/reviews`呼び出しでNinja AF100WMのレビュー100件を取得しました。結果は66.1秒で返されました。00:22:20には、Crispi FN101PK1を対象に同じ呼び出しを非同期モードで送信し、00:23:49に結果を受け取りました。料金はいずれも$0.001389でした（[WalmartレビューAPI](https://everyinfra.com/ja/walmart-api/reviews)）。
 
 | 指標 | Ninja AF100WM | Ninja Crispi FN101PK1 |
 | --- | --- | --- |
@@ -246,7 +246,7 @@ Walmartの検索結果には`upc`フィールドがあります。カタログ�
 | 最も古いレビューと最も新しいレビュー | 2025-07-17と2026-10-30 | 2025-08-20と2026-10-30 |
 | 商品評価とレビュー総数（レビューAPIの呼び出しで取得） | 4.7。レビュー総数は1つのレスポンス内で12,562、12,571、12,573の3つの値 | 4.5と1,877（100件すべてで同じ） |
 
-![積み上げ棒グラフ。各棒はWalmartのレビュー100件を表しています。Ninja AF100WM：星5が70件、星4が12件、星3が6件、星2が3件、星1が9件。Ninja Crispi FN101PK1：星5が63件、星4が10件、星3が7件、星2が6件、星1が14件。ティール色の部分は配送に関する星1〜2のレビューを示し、AF100WMは5件、Crispiは6件です。2026年11月3日のシンガポール時間00:19と00:23に実施した呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-04-stars-bar.ja.light.svg)
+![積み上げ棒グラフ。各棒はWalmartのレビュー100件を表しています。Ninja AF100WM：星5が70件、星4が12件、星3が6件、星2が3件、星1が9件。Ninja Crispi FN101PK1：星5が63件、星4が10件、星3が7件、星2が6件、星1が14件。ティール色の部分は配送に関する星1〜2のレビューを示し、AF100WMは5件、Crispiは6件です。2026年11月3日のUTC+800:19と00:23に実施した呼び出しで取得したデータです。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-04-stars-bar.ja.light.svg)
 
 ここで最も役立つ数値は、低評価のうち商品とは無関係なものがどれだけあるかです。判定にはシンプルなキーワードルールを使いました。receive、deliver、ship、arrive、package、address、DHL、「never got」などの語を含むレビューを「配送」に分類します。このルールでは、AF100WMの低評価12件中5件、Crispiの20件中6件が配送に関するものでした。短い例としては「Never got it」「Delivered to wrong address」のほか、DHLの注文が届かないという苦情があります。
 
@@ -258,7 +258,7 @@ AF100WMのレビューのうち最初の30件には、6月、9月、10月の日�
 
 今週のレビュー総数から先週の総数を単純に引かないでください。テスト4を見ると、その理由が分かります。新たな低評価については、先週の`review_id`の値を保存しておき、まだ見ていないIDだけを数えます。
 
-![2025年7月から2026年10月までの16か月間の棒グラフ。グレーの棒はAF100WMのレビュー100件の月別件数、ティールの棒はCrispiのレビュー100件の月別件数を示します。AF100WMのレビューは16か月全体に分散しており、件数が特に多いのは2026年10月（14件）と2025年11月（12件）です。Crispiのレビューは2026年8月（24件）、2026年9月（45件）、2026年10月（24件）に集中しています。データは、2026年11月3日（シンガポール時間）に行った呼び出しから取得しました。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-07-review-months-timeline.ja.light.svg)
+![2025年7月から2026年10月までの16か月間の棒グラフ。グレーの棒はAF100WMのレビュー100件の月別件数、ティールの棒はCrispiのレビュー100件の月別件数を示します。AF100WMのレビューは16か月全体に分散しており、件数が特に多いのは2026年10月（14件）と2025年11月（12件）です。Crispiのレビューは2026年8月（24件）、2026年9月（45件）、2026年10月（24件）に集中しています。データは、2026年11月3日（UTC+8）に行った呼び出しから取得しました。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-07-review-months-timeline.ja.light.svg)
 
 考慮すべき遅延もあります。Walmartによると、新しいレビューがサイトに表示されるまでに5〜7営業日かかります（[Walmartのレビュー規約](https://www.walmart.com/help/article/ratings-reviews-question-and-answer-terms-of-use/0048b13a848c47279cf37023d6ef536d)）。WalmartはMarketplaceの顧客に、配送または受け取りの7日後にレビュー依頼メールを送ります。顧客がそれを開封しない場合は、28日後に2通目のメールを送ります（[Walmart Marketplace Learn](https://marketplacelearn.walmart.com/guides/Growth%20opportunities/Reviews/Marketplace-reviews:-overview)）。
 
@@ -293,7 +293,7 @@ AF100WMのレビューのうち最初の30件には、6月、9月、10月の日�
 | `walmart/product_detail`（非同期） | 送信に2.0秒、結果は約53秒後に取得可能 | 200 | $0.001389 |
 | `amazon/reviews`（MCP経由） | 88.8 s | 開けず、返金済み | $0 |
 
-![リクエストからレスポンスまでの秒数を示す横棒グラフ。Amazonメキシコの検索は19.3秒、WalmartでのVortexの検索は35.8秒、Amazonの検索は36.8秒、Walmartの検索は39.0秒、MCP経由のWalmartの検索は43.6秒、Walmartのレビューは66.1秒。ティールの2本の棒に対応する呼び出しでは、約88秒待ってもデータが返されませんでした。同期モードのWalmart詳細は88.0秒でタイムアウトしました。MCP経由のAmazonレビューは88.8秒待っても開けず、返金されました。データは、2026年11月3日（シンガポール時間）に行った呼び出しから取得しました。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-05-latency-bar.ja.light.svg)
+![リクエストからレスポンスまでの秒数を示す横棒グラフ。Amazonメキシコの検索は19.3秒、WalmartでのVortexの検索は35.8秒、Amazonの検索は36.8秒、Walmartの検索は39.0秒、MCP経由のWalmartの検索は43.6秒、Walmartのレビューは66.1秒。ティールの2本の棒に対応する呼び出しでは、約88秒待ってもデータが返されませんでした。同期モードのWalmart詳細は88.0秒でタイムアウトしました。MCP経由のAmazonレビューは88.8秒待っても開けず、返金されました。データは、2026年11月3日（UTC+8）に行った呼び出しから取得しました。](https://everyinfra.com/articles/claude-cowork-scheduled-tasks-competitor-price-reviews/fig-05-latency-bar.ja.light.svg)
 
 これらの時間は、スケジュールされたタスクにとって何を意味するでしょうか。週1回の実行で10回の呼び出しを行います。順番に実行すると7〜8分かかり、最も遅いのはreviewsとdetailの呼び出しです。プロンプトでは、detailとreviewsの呼び出しを非同期モードで送信するようタスクに指示します。タスクはその後、各結果を`everyinfra_get_job`で読み取ります。ツールの説明によると、ジョブの読み取りは無料で、1分あたりの制限にもカウントされません。
 
@@ -347,7 +347,7 @@ def diff(last_week, this_week):
 
 ## 2つのスナップショットによる実際の比較
 
-比較コードを実データでテストするため、1回目の約1時間後に2回目のスナップショットを取得しました。実行時間は2026年11月3日のシンガポール時間01:12:58から01:15:52で、パラメータは同じです。呼び出しは5回で、内訳は`amazon/search`が1回、`walmart/search`が3回、AF100WMに対する非同期の`walmart/reviews`が1回です。課金額は$0.007792でした。
+比較コードを実データでテストするため、1回目の約1時間後に2回目のスナップショットを取得しました。実行時間は2026年11月3日のUTC+801:12:58から01:15:52で、パラメータは同じです。呼び出しは5回で、内訳は`amazon/search`が1回、`walmart/search`が3回、AF100WMに対する非同期の`walmart/reviews`が1回です。課金額は$0.007792でした。
 
 続いて、両方のスナップショットを前述の`diff()`関数に渡し、ストア、商品ID、販売者をキーとして比較しました。実際のレポートでは2週間分を比較します。今回は間隔が1時間なので、このテストで分かるのは手法と、自然に変動するフィールドです。
 
@@ -422,7 +422,7 @@ Use only the EveryInfra connector and the Google Sheets connector.
 
 ## 週間・月間のAPIコスト
 
-カタログ価格でのコストは次のとおりです。`amazon/search`は1回あたり$0.002236（1,000回あたり$2.236）です。`walmart/search`、`walmart/product_detail`、`walmart/reviews`は1回あたり$0.001389（1,000回あたり$1.389）です。これらの`price_usd`の値は、2026年11月3日のシンガポール時間00:15に[無料のカタログ](https://api.everyinfra.com/api/v1/social/catalog)から取得しました。失敗した呼び出しと空の結果には課金されず、非同期ジョブの結果の取得は無料です。以下の数値はすべて、これらの価格からスクリプトで算出しました（[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）。
+カタログ価格でのコストは次のとおりです。`amazon/search`は1回あたり$0.002236（1,000回あたり$2.236）です。`walmart/search`、`walmart/product_detail`、`walmart/reviews`は1回あたり$0.001389（1,000回あたり$1.389）です。これらの`price_usd`の値は、2026年11月3日のUTC+800:15に[無料のカタログ](https://api.everyinfra.com/api/v1/social/catalog)から取得しました。失敗した呼び出しと空の結果には課金されず、非同期ジョブの結果の取得は無料です。以下の数値はすべて、これらの価格からスクリプトで算出しました（[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)）。
 
 | 方式 | 週あたりの呼び出し回数 | 週あたり | 月あたり（52週 ÷ 12） | 年あたり |
 | --- | --- | --- | --- | --- |
@@ -546,7 +546,7 @@ Use only the EveryInfra connector and the Google Sheets connector.
 1. [claude.aiのスケジュールタスクで5時間枠を開始させる](https://www.reddit.com/r/ClaudeAI/comments/1x7199x/s_using_claudeai_scheduled_tasks_to_trigger_the/)、Reddit r/ClaudeAI。
 1. [リモート（クラウド）でスケジュールタスクを作成できない](https://www.reddit.com/r/ClaudeCowork/comments/1v8tchd/i_cant_create_scheduled_tasks_on_remote_cloud/)、Reddit r/ClaudeCowork。
 1. [Coworkモード：スケジュールタスクを実行するモデルを指定する方法はありますか？](https://www.reddit.com/r/Anthropic/comments/1ukail1/cowork_mode_any_way_to_set_which_model_scheduled/)、Reddit r/Anthropic。
-1. [EveryInfraデータ機能カタログ](https://api.everyinfra.com/api/v1/social/catalog)、EveryInfra、2026-11-03 00:15（シンガポール時間）閲覧。
+1. [EveryInfraデータ機能カタログ](https://api.everyinfra.com/api/v1/social/catalog)、EveryInfra、2026-11-03 00:15（UTC+8）閲覧。
 1. [商品詳細ページ：Buy Box](https://marketplacelearn.walmart.com/guides/Item%20setup/Item%20content,%20imagery,%20and%20media/Product-detail-page:-the-buy-box)、Walmart Marketplace Learn。
 1. [価格設定ルール](https://marketplacelearn.walmart.com/guides/Catalog%20management/Price%20management/Pricing-rules)、Walmart Marketplace Learn、2025-12-12更新。
 1. [マーケットプレイスレビューの概要](https://marketplacelearn.walmart.com/guides/Growth%20opportunities/Reviews/Marketplace-reviews:-overview)、Walmart Marketplace Learn。

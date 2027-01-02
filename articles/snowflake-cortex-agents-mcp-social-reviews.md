@@ -14,7 +14,7 @@ published: true
 
 きっかけはSnowflake Expedition 2026です。2026年11月3日、SnowflakeはSnowflake Intelligenceの新名称であるCoWorkと、Cortex Agentsの新機能を発表しました（[プレスリリース](https://www.snowflake.com/en/news/press-releases/expedition-2026-coco-cowork/)）。私たちが注目したのはMCPコネクタです。MCPコネクタを使うと、エージェントが外部のMCPサーバー上のツールを呼び出せます（[MCPコネクタのドキュメント](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp-connectors)）。ブランドチームなら、すぐに用途が思い浮かぶはずです。Amazonレビュー、Redditの投稿、TikTokのコメントを販売・返品テーブルの横に並べます。そのうえで、返品率と連動して増えている苦情のテーマはどれかをエージェントに尋ねます。
 
-データ側は実際にテストしました。2026-11-06のシンガポール時間（SGT）00:16から00:36の間に、EveryInfra APIを12回呼び出し、すべてのリクエストとレスポンスを保存しています。本記事のSnowflake側は設定例のみです。このマシンにはSnowflakeアカウントがないため、SQL、プロシージャ、エージェントは実行していません。Snowflakeに関する事実はすべてsnowflake.comまたはdocs.snowflake.comに基づいており、閲覧日は参考文献に記載しています。
+データ側は実際にテストしました。2026-11-06のUTC+800:16から00:36の間に、EveryInfra APIを12回呼び出し、すべてのリクエストとレスポンスを保存しています。本記事のSnowflake側は設定例のみです。このマシンにはSnowflakeアカウントがないため、SQL、プロシージャ、エージェントは実行していません。Snowflakeに関する事実はすべてsnowflake.comまたはdocs.snowflake.comに基づいており、閲覧日は参考文献に記載しています。
 
 結論を先に述べます。現時点では、EveryInfraのMCPサーバーをSnowflakeのMCPコネクタとして追加することはできません。
 
@@ -65,9 +65,9 @@ Snowflakeのドキュメントはこの点を明言しており、MCPサーバ�
 
 ![SnowflakeのMCPコネクタに関するドキュメントページの「Key considerations and best practices」セクションのスクリーンショット。ティール色の枠で2行を囲んでいます。1つはCustom MCP serversで、利用可能なコネクタ一覧にないMCPエンドポイントにはカスタムサーバーを使うよう説明しています。もう1つはOAuth authenticationで、SnowflakeはMCPサーバー接続にOAuthのみをサポートすると説明しています。](https://everyinfra.com/articles/snowflake-cortex-agents-mcp-social-reviews/img-doc-oauth.webp)
 
-*SnowflakeのMCPコネクタのドキュメントのスクリーンショット（2026-11-06、シンガポール時間に閲覧）。ティール色の枠は当社が追加したものです。* [docs.snowflake.com「Cortex Agents MCP connectors」](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp-connectors)
+*SnowflakeのMCPコネクタのドキュメントのスクリーンショット（2026-11-06、UTC+8に閲覧）。ティール色の枠は当社が追加したものです。* [docs.snowflake.com「Cortex Agents MCP connectors」](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp-connectors)
 
-EveryInfraには2つのMCPアドレスがあります。通常使う`https://api.everyinfra.com/mcp`は、BearerヘッダーのAPIキーで認証します。2026-11-06の00:43（SGT）に、このアドレスのProtected Resource Metadataと認可サーバーメタデータをリクエストしたところ、どちらも404が返りました。つまりこのアドレスはOAuthディスカバリーに対応していません。フル版のアドレス`https://api.everyinfra.com/mcp`は挙動が異なります。同じ時刻に認証情報なしでリクエストすると、`WWW-Authenticate`ヘッダー付きの401が返りました。
+EveryInfraには2つのMCPアドレスがあります。通常使う`https://api.everyinfra.com/mcp`は、BearerヘッダーのAPIキーで認証します。2026-11-06の00:43（UTC+8）に、このアドレスのProtected Resource Metadataと認可サーバーメタデータをリクエストしたところ、どちらも404が返りました。つまりこのアドレスはOAuthディスカバリーに対応していません。フル版のアドレス`https://api.everyinfra.com/mcp`は挙動が異なります。同じ時刻に認証情報なしでリクエストすると、`WWW-Authenticate`ヘッダー付きの401が返りました。
 
 このヘッダーはRFC 9728形式のリソースメタデータを指しており、そのメタデータでは`auth.everyinfra.com/oidc`が認可サーバーとして指定されています（[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)）。次に、RFC 8414に準拠した認可サーバーメタデータを読み取りました（[RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414)）。このサーバーはS256によるPKCEと、シークレットを持たないパブリッククライアントに対応しています。しかし`registration_endpoint`の値が空のため、動的登録はできません。また、当社の公開ドキュメントには、顧客がOAuthクライアントを自分で登録できるセルフサービスのページもありません。
 
@@ -199,7 +199,7 @@ $$;
 
 回収側も同じ構成です。`voc.raw.jobs`から未回収のジョブIDを読み取り、それぞれのステータスを問い合わせます。`running`または`finalizing`のジョブはスキップします。完了した結果は`voc.raw.api_responses`に書き込み、回収済みとしてマークします。私たちのテストでは、当初`running`だけを未完了として扱っていました。その結果、まだfinalizing中のジョブを1件、早すぎるタイミングで読み取ってしまいました。チェックには両方の状態を含めてください。
 
-送信タスクは毎日シンガポール時間の02:00に実行するようスケジュールします。回収タスクは02:20と03:20に実行し、1回目で取りこぼしたものを2回目で拾います。回収タスクを数分おきに実行するのは避けてください。ウェアハウスは再開のたびに最低60秒分が課金されるため、頻繁に実行しても大半はアイドル時間への支払いになります。自動サスペンドも、デフォルトの10分ではなく60秒にすることをおすすめします。
+送信タスクは毎日UTC+8の02:00に実行するようスケジュールします。回収タスクは02:20と03:20に実行し、1回目で取りこぼしたものを2回目で拾います。回収タスクを数分おきに実行するのは避けてください。ウェアハウスは再開のたびに最低60秒分が課金されるため、頻繁に実行しても大半はアイドル時間への支払いになります。自動サスペンドも、デフォルトの10分ではなく60秒にすることをおすすめします。
 
 ```text
 CREATE OR REPLACE TASK voc.raw.t_submit
@@ -322,9 +322,9 @@ CREATE TABLE IF NOT EXISTS voc.core.product_map (
 
 ## 実際の1往復を追う：REST、非同期、MCP
 
-Snowflake側は実行できませんでした。ただし、プロシージャは、私たちが手元のマシンで使ったのと同じAPIに同じリクエストを送り、同じ形式のレスポンスを受け取ります。2026年11月6日00:16〜00:36（SGT）に、テスト用のAPIキーで12回の呼び出しを行いました。この記事で扱う3つの機能に加え、対象選びに使った2回の検索も含みます。各呼び出しについて、リクエスト、開始・終了時刻、HTTPステータス、所要時間、課金額を記録しました。
+Snowflake側は実行できませんでした。ただし、プロシージャは、私たちが手元のマシンで使ったのと同じAPIに同じリクエストを送り、同じ形式のレスポンスを受け取ります。2026年11月6日00:16〜00:36（UTC+8）に、テスト用のAPIキーで12回の呼び出しを行いました。この記事で扱う3つの機能に加え、対象選びに使った2回の検索も含みます。各呼び出しについて、リクエスト、開始・終了時刻、HTTPステータス、所要時間、課金額を記録しました。
 
-| # | SGT | 機能 | モード | 結果 | 所要時間 | 課金額 |
+| # | UTC+8 | 機能 | モード | 結果 | 所要時間 | 課金額 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 00:16:52 | `amazon/search`、キーワード：portable blender | 同期 | 商品10件、うち9件がNinja | 42.14 s | $0.002236 |
 | 2 | 00:17:41 | `amazon/reviews`、商品B0C2FF4JD1 | 同期 | 503、一時的に利用不可（課金なし） | 60.12 s | $0 |
@@ -343,7 +343,7 @@ Snowflake側は実行できませんでした。ただし、プロシージャ�
 
 ![当社APIの実際のレスポンスのスクリーンショット。明るい配色のコードカードで、3つのパートに分かれています。パート1は非同期での送信です。platformにtiktok、actionにcomments、modeにasyncを指定してPOST https://api.everyinfra.com/api/v1/socialを呼び出すと、1.95秒でステータス202が返り、レスポンスにはstate running、ジョブID、ポーリングURLが含まれています。青緑色の枠は課金額0.000556米ドルを示しています。パート2は完了したジョブの抜粋で、state succeeded、コメント73件、最初の2件のコメントの投稿時刻、いいね数、本文が表示され、authorフィールドは非表示になっています。パート3はAmazonレビューのレスポンスで、ステータス503、reason access_blocked、900秒後の再試行指示が示され、課金額は0です。](https://everyinfra.com/articles/snowflake-cortex-agents-mcp-social-reviews/img-api-async.webp)
 
-*2026年11月6日00:27（SGT）の非同期送信と結果、および00:17の503レスポンスのスクリーンショット。投稿者データは非表示にしています。* [EveryInfra APIレスポンス](https://api.everyinfra.com/api/v1/social)
+*2026年11月6日00:27（UTC+8）の非同期送信と結果、および00:17の503レスポンスのスクリーンショット。投稿者データは非表示にしています。* [EveryInfra APIレスポンス](https://api.everyinfra.com/api/v1/social)
 
 スクリーンショットのパート1は、送信プロシージャが受け取る内容です。1.95秒で202とジョブIDが返り、レスポンスには送信時点の課金額$0.000556が記載されています。パート2は回収プロシージャが受け取る内容です。stateは`running`から`finalizing`、`succeeded`へと遷移しました。約8秒ごとに計12回ポーリングし、ジョブは送信から約100秒後に完了しました。
 
@@ -351,7 +351,7 @@ Snowflake側は実行できませんでした。ただし、プロシージャ�
 
 呼び出し10は比較用です。同じReddit検索を、MCPツール`everyinfra_call_api`経由で実行しました。7.62秒で7件の投稿が返り、ツール結果は18,619文字、レスポンス全体は19,490バイトでした。Cortex AgentがMCPコネクタ経由でこの呼び出しを行うと、この18,619文字が入力トークンとしてモデルのコンテキストに入ります。同じデータをテーブルにロードしておけば、エージェントのコストは読み取る数件分だけです。私たちが「チャットのたびにライブで取得する」より「先にロードし、後で質問する」を選ぶのはこのためです。
 
-![横棒グラフ。実際の呼び出し1回につき1本、計12本の棒が0〜120秒の軸上に並んでいます。青緑色の6本は課金された呼び出しで、Amazon検索42.14秒、Reddit検索6.56秒、TikTok検索3.78秒、TikTokコメント（同期）52.30秒、MCP経由のReddit検索7.62秒、TikTokコメントの非同期送信1.95秒です。灰色の6本は課金されなかった呼び出しで、19〜67秒のAmazonレビューのエラー4件とAmazonの空の結果1件、54.34秒のWalmartの空の結果です。サブタイトルには2026年11月6日00:16〜00:36（シンガポール時間）と記載されています。](https://everyinfra.com/articles/snowflake-cortex-agents-mcp-social-reviews/fig-03-call-latency-bar.ja.light.svg)
+![横棒グラフ。実際の呼び出し1回につき1本、計12本の棒が0〜120秒の軸上に並んでいます。青緑色の6本は課金された呼び出しで、Amazon検索42.14秒、Reddit検索6.56秒、TikTok検索3.78秒、TikTokコメント（同期）52.30秒、MCP経由のReddit検索7.62秒、TikTokコメントの非同期送信1.95秒です。灰色の6本は課金されなかった呼び出しで、19〜67秒のAmazonレビューのエラー4件とAmazonの空の結果1件、54.34秒のWalmartの空の結果です。サブタイトルには2026年11月6日00:16〜00:36（UTC+8）と記載されています。](https://everyinfra.com/articles/snowflake-cortex-agents-mcp-social-reviews/fig-03-call-latency-bar.ja.light.svg)
 
 このレイテンシのグラフが、Snowflakeのコストモデルを決めます。データサイズで見れば、3つの機能はどれも軽量です。コメント200件を取得したTikTokコメントの呼び出し1回で71,228バイト、Reddit検索1回で約30,000バイトでした。一方、待ち時間で見ると、レビューやコメントの同期呼び出しには50〜70秒かかることがよくあります。
 
@@ -453,7 +453,7 @@ Redditを率直なユーザーの声が集まる場所と考えるチームは�
 
 SGTの00:19には、より古い製品を試しました。結果は200で0件となり、この呼び出しは空の結果として返金されました。SGTの00:36、最初の試行から19分後に1つ目の製品を再度呼び出しましたが、やはり503でした。5回の呼び出しはいずれも`charged_usd`が0です。
 
-| SGT | 商品 | HTTPステータス | 理由 | 所要時間 | 課金額 |
+| UTC+8 | 商品 | HTTPステータス | 理由 | 所要時間 | 課金額 |
 | --- | --- | --- | --- | --- | --- |
 | 00:17:41 | B0C2FF4JD1 | 503 | `access_blocked` | 60.12 s | $0 |
 | 00:18:41 | B0CN3S2SW2 | 503 | `access_blocked` | 58.57 s | $0 |

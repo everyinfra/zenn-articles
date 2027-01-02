@@ -95,7 +95,7 @@ Anthropicは、次の4つのステップをこの順で推奨しています。�
 
 ## 第1レイヤー：カタログに基づくPOST /api/v1/social用strictツールの構築
 
-EveryInfraのカタログエンドポイント`GET /api/v1/social/catalog`は無料で、APIキーも不要です（[カタログの生データ](https://api.everyinfra.com/api/v1/social/catalog)）。各機能について、必須パラメータと任意パラメータ、各パラメータの説明、許可された値（`allowed_values`）、返されるフィールド、料金を確認できます。私たちは2026年11月1日00:46（SGT）にこのカタログを取得しました。カタログには91のプラットフォームにわたる426の機能が掲載されていました。このうち、その日に利用可能だったのは89のプラットフォームの402の機能です。
+EveryInfraのカタログエンドポイント`GET /api/v1/social/catalog`は無料で、APIキーも不要です（[カタログの生データ](https://api.everyinfra.com/api/v1/social/catalog)）。各機能について、必須パラメータと任意パラメータ、各パラメータの説明、許可された値（`allowed_values`）、返されるフィールド、料金を確認できます。私たちは2026年11月1日00:46（UTC+8）にこのカタログを取得しました。カタログには91のプラットフォームにわたる426の機能が掲載されていました。このうち、その日に利用可能だったのは89のプラットフォームの402の機能です。
 
 利用可能な機能には、809件のパラメータ説明があります。このうち155件は許可された値を列挙しており、143件は`uri`フォーマット、38件は`date`フォーマットです。この3つのグループは、strictスキーマの`enum`、`format: uri`、`format: date`にそのまま対応します。重複を除くと、809件のうち336件（41.5%）のパラメータが、strictモードで保証できる制約に変換できます。
 
@@ -163,7 +163,7 @@ Anthropicは別のアプローチを推奨しています。パラメータに�
 
 ローカルのJSON Schemaバリデーターを使い、このスキーマでストアのリンクをテストしたところ、正規表現によって拒否されました。
 
-4つ目に、11月1日の早い時間に取得したカタログでは、`trustpilot/reviews`の`date`と`sort`に`allowed_values`がありませんでした。そこで、カタログのテキストから値をコピーしました。それが重要だった理由は次のセクションで説明します。その日の夜にカタログにこれらの値が追加されたため、上の定義に`last7days`を追加しました。`domain`には、22:14（SGT）時点でカタログに掲載されていた11サイトを使いました。`amazon.com.mx`はこれに含まれていません。このサイトは現在、課金前に422を返すためです。詳細は制限のセクションにあります。
+4つ目に、11月1日の早い時間に取得したカタログでは、`trustpilot/reviews`の`date`と`sort`に`allowed_values`がありませんでした。そこで、カタログのテキストから値をコピーしました。それが重要だった理由は次のセクションで説明します。その日の夜にカタログにこれらの値が追加されたため、上の定義に`last7days`を追加しました。`domain`には、22:14（UTC+8）時点でカタログに掲載されていた11サイトを使いました。`amazon.com.mx`はこれに含まれていません。このサイトは現在、課金前に422を返すためです。詳細は制限のセクションにあります。
 
 定義全体で使っているのは、`enum`、`required`、`additionalProperties: false`、単純な`pattern`と`format`だけです。ほとんどの制約付きデコーディングシステムがこれらをサポートしています。数値範囲や長さのサポート状況はシステムによって異なります。6つのフレームワークを比較した[JSONSchemaBench](https://arxiv.org/abs/2501.10868)のテストがそれを示しています。そのため、これらは422に任せます。こうすることで、同じツール定義を名前を少し変えるだけで別のモデルプロバイダーに移行でき、第2層は変更不要です。
 
@@ -173,7 +173,7 @@ Anthropicは別のアプローチを推奨しています。パラメータに�
 
 この予算にカタログの機能はいくつ収まるでしょうか。利用可能な402個の機能すべてについて、任意パラメータを数えました。リストを返す機能については`limit`も数えました。中央値は1、最大値は9です。任意パラメータが24個を超える機能はありません。任意パラメータがない機能は100個、1個の機能は139個あり、合わせて239個の機能（59.5%）では、任意パラメータが0個または1個です。
 
-![EveryInfraで利用できる402個の機能を、任意パラメータの数別に示した棒グラフです。任意パラメータが0個の機能は100個、1個の機能は139個で、この2本の棒はティール色です。任意パラメータが2個の機能は70個、3個は37個、4個は25個、5個は13個、6個は4個、7個は6個、8個は7個、9個は1個です。出典は2026年11月1日00:46（SGT）時点のカタログです。](https://everyinfra.com/articles/claude-strict-tool-use-data-api/fig-03-optional-params-dist.ja.light.svg)
+![EveryInfraで利用できる402個の機能を、任意パラメータの数別に示した棒グラフです。任意パラメータが0個の機能は100個、1個の機能は139個で、この2本の棒はティール色です。任意パラメータが2個の機能は70個、3個は37個、4個は25個、5個は13個、6個は4個、7個は6個、8個は7個、9個は1個です。出典は2026年11月1日00:46（UTC+8）時点のカタログです。](https://everyinfra.com/articles/claude-strict-tool-use-data-api/fig-03-optional-params-dist.ja.light.svg)
 
 この分布から2つのことがわかります。良い点は、すべてのパラメータを必須にすれば、どの20個の機能でも任意パラメータ枠を使わずに1つのリクエストに収められることです。悪い点は、402個の機能すべてを1つのリクエストにstrictツールとしてまとめることはできないことです。任意パラメータは合計686個です。リクエストあたり24個なので、少なくとも29グループが必要です。
 
@@ -218,15 +218,15 @@ Anthropicは別のアプローチを推奨しています。パラメータに�
 
 ツール呼び出しに関するAnthropicのページ（[handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)）には、ここに当てはまる点が2つあります。1つ目は、`is_error: true`を設定した`tool_result`にエラーを入れることです。そうすればモデルは内容を修正して再試行し、通常はユーザーに謝る前に2〜3回試みます。2つ目は、修正方法を具体的に示すエラーメッセージを書くことです。「failed」とだけ書くのではなく、何が問題で、Claudeが次に何を試すべきかを伝えてください。
 
-2026年11月1日00:48〜00:49（SGT）に、意図的に不正なリクエストを7件送信しました。00:57（SGT）には、MCP経由でさらに1件送信しました。以下は、不明なパラメータに対する生のレスポンスです。リクエストには余分な`max_results`が含まれています。
+2026年11月1日00:48〜00:49（UTC+8）に、意図的に不正なリクエストを7件送信しました。00:57（UTC+8）には、MCP経由でさらに1件送信しました。以下は、不明なパラメータに対する生のレスポンスです。リクエストには余分な`max_results`が含まれています。
 
 APIは0.12秒で422を返しました。`allowed`フィールドには、有効なパラメータ名8つがすべて列挙されています。`example`フィールドには、実際に動作するリクエストが示されています。`next_steps`フィールドには`max_results`を削除するよう記載され、課金されていないことも明記されています。
 
-![POST /api/v1/socialへのリクエストのスクリーンショットです。platformはtrustpilot、actionはreviews、companyはtemu.comで、余分なmax_resultsに20を指定しています。その下には、生のHTTP 422レスポンス（0.12秒、703バイト、2026-11-01 00:48:38 SGT）が表示されています。エラーコードはunknown_paramです。メッセージには、max_resultsはtrustpilot/reviewsのパラメータではないこと、companyが必須であること、date、lang、language、limit、sort、stars、verified_onlyが任意であることが示されています。青緑色の枠で囲まれているのは、allowedリスト、next_stepsのテキスト（max_resultsを削除すること、catalog_urlを参照すること、exampleが動作するリクエストであること、課金は発生していないこと）、そしてリクエストボディの例です。](https://everyinfra.com/articles/claude-strict-tool-use-data-api/img-shot-422-unknown-param.webp)
+![POST /api/v1/socialへのリクエストのスクリーンショットです。platformはtrustpilot、actionはreviews、companyはtemu.comで、余分なmax_resultsに20を指定しています。その下には、生のHTTP 422レスポンス（0.12秒、703バイト、2026-11-01 00:48:38 UTC+8）が表示されています。エラーコードはunknown_paramです。メッセージには、max_resultsはtrustpilot/reviewsのパラメータではないこと、companyが必須であること、date、lang、language、limit、sort、stars、verified_onlyが任意であることが示されています。青緑色の枠で囲まれているのは、allowedリスト、next_stepsのテキスト（max_resultsを削除すること、catalog_urlを参照すること、exampleが動作するリクエストであること、課金は発生していないこと）、そしてリクエストボディの例です。](https://everyinfra.com/articles/claude-strict-tool-use-data-api/img-shot-422-unknown-param.webp)
 
 *不明なパラメータに対する生の422レスポンス。キーは環境変数名として表示されています。* [EveryInfra APIの実際のレスポンス](https://api.everyinfra.com/api/v1/social/catalog?platform=trustpilot)
 
-より典型的なのは、enumの値が誤っているケースです。00:49（SGT）に、`app_store/reviews`に`sort: most_recent`を送信しました。APIは0.11秒で422を返しました。`did_you_mean`フィールドは`["newest"]`、`allowed`は`["most_helpful", "newest"]`でした。`next_steps`の1行目には、`sort`だけを`allowed`内の値に変更して再送信すること、そして課金されていないことが記載されています。
+より典型的なのは、enumの値が誤っているケースです。00:49（UTC+8）に、`app_store/reviews`に`sort: most_recent`を送信しました。APIは0.11秒で422を返しました。`did_you_mean`フィールドは`["newest"]`、`allowed`は`["most_helpful", "newest"]`でした。`next_steps`の1行目には、`sort`だけを`allowed`内の値に変更して再送信すること、そして課金されていないことが記載されています。
 
 2行目も役に立ちます。送信した値がカタログに記載されている場合の対処法が書かれています。その場合はEveryInfra側の不具合なので、モデルはサポートチケットを起票するかどうかをユーザーに確認すべきです。この行はモデル向けのもので、「自分の入力が間違っていた」のか「サービス側に問題がある」のかを区別します。これにより、モデルが自分のミスを障害とみなし、同じ値で再試行することを防げます。
 
@@ -236,7 +236,7 @@ APIは0.12秒で422を返しました。`allowed`フィールドには、有効�
 
 下の表は、8つのエラーケース、午後に行った2回の対照呼び出し、修正後の夜に行った5回の再テストをまとめたものです。最後の列はローカルでのチェック結果です。各入力を上記のツール定義に照らして検証しました。検証には、[Draft 2020-12 validation vocabulary](https://json-schema.org/draft/2020-12/json-schema-validation)に対応したJSON Schemaバリデーターを使用しました。
 
-| 時刻（SGT） | 意図的に壊した内容 | レスポンス | 時刻 | 課金額 | レスポンス内の修正ヒント | strictで事前にブロック？ |
+| 時刻（UTC+8） | 意図的に壊した内容 | レスポンス | 時刻 | 課金額 | レスポンス内の修正ヒント | strictで事前にブロック？ |
 | --- | --- | --- | --- | --- | --- | --- |
 | 00:48:37 | APIキーなし | 401 `missing_key` | 0.12 s | 0 | キーの送信を促す | 該当なし |
 | 00:48:38 | 余分な`max_results` | 422 `unknown_param` | 0.12 s | 0 | パラメータ一覧、リクエスト例 | 可能 |
@@ -410,7 +410,7 @@ while True:
 
 米国のアプリチームは、App Storeのレビューから始めることが多いでしょう。00:54 SGTに、Claudeアプリの米国における最新レビュー30件を取得しました（`app_store/reviews`、app_id 6473753684）。24件はバージョン1.261026.20、6件はバージョン1.261028.19のものです。投稿日は2026年10月28日から2026年10月30日の間でした。表では、これらのサンプルをTrustpilotのサンプルと並べています。
 
-| サンプル | 時刻（SGT） | 件数 | 星1〜2 | 星5 | 課金額 |
+| サンプル | 時刻（UTC+8） | 件数 | 星1〜2 | 星5 | 課金額 |
 | --- | --- | --- | --- | --- | --- |
 | `trustpilot/reviews`、temu.com、starsは1–2、limitは20 | 00:49 | 20 | 20 | 0 | $0.001389 |
 | `trustpilot/reviews`、temu.com、starsは1–2、limitは100 | 14:37 | 100 | 100 | 0 | $0.001389 |
@@ -481,7 +481,7 @@ while True:
 
 カタログにはもともと、この機能が取得するのは商品ページに掲載された注目レビューのみで、通常は1商品あたり12件ほどだと記載されています。その日は、それすら取得できませんでした。そのため、本記事のAmazonツールはあくまで設定例です。実際のテストには、その日正常に動作していた`trustpilot/reviews`と`app_store/reviews`を使用しました。
 
-一方で、`amazon/search`は動作していました。SGT 00:51に「anker power bank 10000mah」を検索したところ、11.8秒で5件の商品が返り、費用は$0.002236でした。Amazonのレビューをバッチに追加する前に、カタログを確認してください。そのうえで、当日に小規模な呼び出しを1回試してください。
+一方で、`amazon/search`は動作していました。UTC+8 00:51に「anker power bank 10000mah」を検索したところ、11.8秒で5件の商品が返り、費用は$0.002236でした。Amazonのレビューをバッチに追加する前に、カタログを確認してください。そのうえで、当日に小規模な呼び出しを1回試してください。
 
 次に、Anthropicがドキュメントに記載している制限です。strictツールはHIPAA適格ですが、APIはコンパイル済みスキーマをメッセージ内容とは別にキャッシュしており、スキーマにはメッセージ内容と同等の保護が適用されません（[strictツール使用、データ保持](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)）。そのため、顧客リストを`enum`に入れないでください。CMEKのケースについてはFable 5.1移行ガイドで説明されています（[Fable 5.1移行ガイド](https://platform.claude.com/docs/en/models/fable-5-1/migration-guide)）。
 
@@ -618,7 +618,7 @@ EveryInfraでは、カタログの`allowed_values`を`Literal[...]`として書�
 1. JSON Schema Validation, draft 2020-12、JSON Schema、https://json-schema.org/draft/2020-12/json-schema-validation
 1. JSONSchemaBench、Geng et al.、arXiv 2501.10868、2025年、https://arxiv.org/abs/2501.10868
 1. 評価、レビュー、返信、Apple Developer、2026年11月1日閲覧、https://developer.apple.com/app-store/ratings-and-reviews/
-1. EveryInfraデータカタログ（GET /api/v1/social/catalog）、EveryInfra、2026年11月1日00:46（SGT）閲覧、https://api.everyinfra.com/api/v1/social/catalog
+1. EveryInfraデータカタログ（GET /api/v1/social/catalog）、EveryInfra、2026年11月1日00:46（UTC+8）閲覧、https://api.everyinfra.com/api/v1/social/catalog
 
 ---
 
