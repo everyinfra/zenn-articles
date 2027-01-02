@@ -54,7 +54,7 @@ Googleのページには、読者を混乱させかねない記述がほかに2�
 
 ![英語版Deep Researchページの2つの部分を上下に並べたスクリーンショット。上はMCP serversセクションのフィールド表で、表全体をティール色の枠で囲んでいます。typeは必須の文字列で、値はmcp_serverでなければなりません。name、url、headers、allowed_toolsは任意です。headersはすべてのリクエストとともに送信され（例：認証トークン）、allowed_toolsはエージェントが呼び出せるツールを制限します。下はLimitationsセクションで、最初の3項目をティール色の枠で囲んでいます。カスタムのFunction Callingツールには対応していませんが、リモートMCPサーバーには対応しています。構造化出力には対応していません。リサーチ時間の上限は60分で、ほとんどのタスクは20分以内に完了します。](https://everyinfra.com/articles/gemini-deep-research-api-mcp-social-data/img-doc-mcp.webp)
 
-*Google自身の記述：MCPのフィールド表と最初の3つの制限事項。同じページの2つの部分で、ティール色の枠は当社が付けたものです。2026-11-02 00:38（SGT）に取得。* [GoogleのDeep Researchドキュメントのスクリーンショット](https://ai.google.dev/gemini-api/docs/deep-research)
+*Google自身の記述：MCPのフィールド表と最初の3つの制限事項。同じページの2つの部分で、ティール色の枠は当社が付けたものです。2026-11-02 00:38（UTC+8）に取得。* [GoogleのDeep Researchドキュメントのスクリーンショット](https://ai.google.dev/gemini-api/docs/deep-research)
 
 つまり、今回のプランのルートはどちらも機能しますが、処理の順序が変わります。ルートAでは、当社のMCP URLを`tools`に指定します。するとエージェントは実行中、Redditを検索するタイミングやニュースを取得するタイミングを自ら判断します。ルートBでは、まずプログラムから`POST /api/v1/social`を呼び出します。結果を表にまとめ、その表を入力として、またはFile Searchのドキュメントとしてエージェントに渡します。
 
@@ -233,7 +233,7 @@ Deep Researchは実行していません。ただし、クライアントがサ�
 
 ![EveryInfra MCPの実際のレスポンスを、3つのパートに分けてダークなコードカードで表示したスクリーンショット。1つ目のパートはMCP tools/callのリクエストです。everyinfra_call_apiを、platform reddit、action search、query e-bike battery fire、sort relevance、limit 10で、2026-11-02の00:16:51 SGTに呼び出しています。2つ目のパートはレスポンスで、6.0秒でHTTP 200を返し、countは6で、最初の2件を示しています。1件目はid t3_1xjb3ssで、r/nycスレッドへのパーマリンクのurlがティールの枠で囲まれています。communityはr/nyc、コメント38件、いいね115で、posted_at 2026-10-30T09:52:16+00:00がティールの枠で囲まれており、ユーザー名はマスクされています。2件目はコメント40件のr/BronxNYのスレッドです。末尾のbillingには、charged trueとティールの枠で囲まれたcharged_usd 0.000556が表示されています。3つ目のパートは、sortをlatestにした00:20:07のレスポンスです。invalid_value、許可される値、did_you_mean newest、そしてティールの枠で囲まれたNothing was chargedが表示されています。](https://everyinfra.com/articles/gemini-deep-research-api-mcp-social-data/img-api-response.webp)
 
-*MCPの1往復と、誤ったパラメータを指定した1回の呼び出し。いずれも実際のレスポンスです。ユーザー名はマスクし、残高などの内部フィールドは削除しています。2026-11-02（SGT）に取得。* [EveryInfra APIレスポンス、2026-11-02 00:16〜00:20 SGT](https://api.everyinfra.com/api/v1/social/catalog?platform=reddit)
+*MCPの1往復と、誤ったパラメータを指定した1回の呼び出し。いずれも実際のレスポンスです。ユーザー名はマスクし、残高などの内部フィールドは削除しています。2026-11-02（UTC+8）に取得。* [EveryInfra APIレスポンス、2026-11-02 00:16〜00:20 UTC+8](https://api.everyinfra.com/api/v1/social/catalog?platform=reddit)
 
 この6件からは3つのことがわかります。第1に、`limit`は10でしたが、返ったスレッドは6件だけでした。この機能は、クエリに一致するスレッドだけを返します。カタログには3種類の一致が記載されています。単語がタイトルかコミュニティ名に含まれる場合、スレッド全体のどこかに含まれる場合、本文中で隣り合っている場合です。期間は直近1か月に固定されています。
 
@@ -251,13 +251,13 @@ Deep Researchは実行していません。ただし、クライアントがサ�
 
 | 時刻 | 機能 | 主なパラメータ | 件数 | 課金額 | 所要時間 |
 | --- | --- | --- | --- | --- | --- |
-| 00:16:32 SGT | `google_news/search` | e-bike battery fire、us / en、直近1か月 | 10 | $0.000792 | 4.3 s |
-| 00:16:51 SGT | `reddit/search`（MCP経由） | e-bike battery fire、relevance | 6 | $0.000556 | 6.0 s |
-| 00:17:23 SGT | `reddit/comments` | r/nycのスレッド1件、limit 50 | 35 | $0.000556 | 19.3 s |
-| 00:18:02 SGT | `youtube/search` | e-bike battery fire、relevance | 10 | $0.000556 | 8.6 s |
-| 00:18:29 SGT | `youtube/comments` | FDNYの動画1本、popular、limit 50 | 50 | $0.000556 | 30.1 s |
-| 00:19:16 SGT | `google_news/search` | incendio batería bicicleta eléctrica、mx / es | 10 | $0.000792 | 4.7 s |
-| 00:19:36 SGT | `google_news/search` | 電動自転車のバッテリー火災に関する中国語クエリ、hk / zh | 10 | $0.000792 | 3.7 s |
+| 00:16:32 UTC+8 | `google_news/search` | e-bike battery fire、us / en、直近1か月 | 10 | $0.000792 | 4.3 s |
+| 00:16:51 UTC+8 | `reddit/search`（MCP経由） | e-bike battery fire、relevance | 6 | $0.000556 | 6.0 s |
+| 00:17:23 UTC+8 | `reddit/comments` | r/nycのスレッド1件、limit 50 | 35 | $0.000556 | 19.3 s |
+| 00:18:02 UTC+8 | `youtube/search` | e-bike battery fire、relevance | 10 | $0.000556 | 8.6 s |
+| 00:18:29 UTC+8 | `youtube/comments` | FDNYの動画1本、popular、limit 50 | 50 | $0.000556 | 30.1 s |
+| 00:19:16 UTC+8 | `google_news/search` | incendio batería bicicleta eléctrica、mx / es | 10 | $0.000792 | 4.7 s |
+| 00:19:36 UTC+8 | `google_news/search` | 電動自転車のバッテリー火災に関する中国語クエリ、hk / zh | 10 | $0.000792 | 3.7 s |
 | 合計 | 5つの機能 | — | 131 | $0.004600 | 76.9 s |
 
 これら5つの機能のパラメータ、指定可能な値、フィールドは、プラットフォーム別のカタログに掲載されており、APIキーは不要です。[Redditのカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=reddit)、[YouTubeのカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=youtube)、[Google Newsのカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=google_news)をご覧ください。本記事に記載した料金、`limit`の上限、フィールドに関する注記は、2026-11-02時点のこれらのカタログに基づいています。APIを呼び出す当日のカタログにある`price_usd`の値を使用してください。

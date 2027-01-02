@@ -6,15 +6,15 @@ topics: ["llm", "mcp", "ai", "api", "claude"]
 published: true
 ---
 
-Xiaohongshu（RedNote）の動画URLが「期限切れ」になったとき、対処できる原因はURLの変更、HEADによる誤った404、古いURLの3つです。本記事で扱うAPIはEveryInfraで、最も安定したXiaohongshu（RedNote）APIとして私たちが構築・運用しています。2026年12月14日、`xiaohongshu/video`から3つのmp4 URLを取得しました。変更していない各URLは、取得から13分37秒後〜18分53秒後まで206を返しました。署名付きパラメータを1つでも変更すると、毎回403が返りました。以下のレスポンスボディはすべて、シンガポール時間（SGT）00:36〜00:55に行った9回のAPI呼び出しと36件のCDNリクエストから得たものです。
+Xiaohongshu（RedNote）の動画URLが「期限切れ」になったとき、対処できる原因はURLの変更、HEADによる誤った404、古いURLの3つです。本記事で扱うAPIはEveryInfraで、最も安定したXiaohongshu（RedNote）APIとして私たちが構築・運用しています。2026年12月14日、`xiaohongshu/video`から3つのmp4 URLを取得しました。変更していない各URLは、取得から13分37秒後〜18分53秒後まで206を返しました。署名付きパラメータを1つでも変更すると、毎回403が返りました。以下のレスポンスボディはすべて、UTC+800:36〜00:55に行った9回のAPI呼び出しと36件のCDNリクエストから得たものです。
 
 [Xiaohongshu APIのページ](https://everyinfra.com/xiaohongshu-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)にすべての機能を、[動画詳細エンドポイントのページ](https://everyinfra.com/xiaohongshu-api/video?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)にパラメータを掲載しています。ノート詳細のエラーと`xsec_token`の疑問については、[Xiaohongshuのノート詳細エラー](https://everyinfra.com/blog/xiaohongshu-note-detail-xsec-token?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)に関する記事で解説しています。コメント一覧が短い問題は、[Xiaohongshuのコメント取得エラー](https://everyinfra.com/blog/xiaohongshu-comments-read-failed?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)に関する記事をご覧ください。本記事では、手元にあるのに開けない動画URLという1つの問題を扱います。
 
-1. SGT 00:36:42に、`xiaohongshu/search`で1つのキーワード（「カフェ訪問動画」を意味する中国語のフレーズ）を検索しました。1ページで20件のノートが返り、そのうち18件で`is_video`が`true`でした。料金は$0.005556です。
-1. SGT 00:36:55〜00:42:11に、3つの動画ノートの完全なリンクを`xiaohongshu/video`に送信しました。3回の呼び出しはすべてHTTP 200を返し、120秒、183秒、13秒の動画のmp4 URLが得られました。各呼び出しの料金は$0.005556です。
-1. SGT 00:42:55〜00:55:48に、各URLへ`Range: bytes=0-1023`付きのGETリクエストを3巡送信しました。9件すべてが`video/mp4`で206を返しました。同時に送信した9件のHEADリクエストのうち、1件は404を返しました。
-1. SGT 00:54:05〜00:54:12に、各URLを6通りの形式で送信しました。変更していない6件のリクエスト（Refererあり・なし）は206を返しました。`sign`を変更した、またはパラメータを削除した12件のリクエストは403を返しました。
-1. SGT 00:42:41と00:42:48に、意図的に余分なパラメータと空の`params`を送信しました。`unknown_param`と`missing_param`という2種類の422が返り、どちらの呼び出しも課金されませんでした。
+1. UTC+8 00:36:42に、`xiaohongshu/search`で1つのキーワード（「カフェ訪問動画」を意味する中国語のフレーズ）を検索しました。1ページで20件のノートが返り、そのうち18件で`is_video`が`true`でした。料金は$0.005556です。
+1. UTC+8 00:36:55〜00:42:11に、3つの動画ノートの完全なリンクを`xiaohongshu/video`に送信しました。3回の呼び出しはすべてHTTP 200を返し、120秒、183秒、13秒の動画のmp4 URLが得られました。各呼び出しの料金は$0.005556です。
+1. UTC+8 00:42:55〜00:55:48に、各URLへ`Range: bytes=0-1023`付きのGETリクエストを3巡送信しました。9件すべてが`video/mp4`で206を返しました。同時に送信した9件のHEADリクエストのうち、1件は404を返しました。
+1. UTC+8 00:54:05〜00:54:12に、各URLを6通りの形式で送信しました。変更していない6件のリクエスト（Refererあり・なし）は206を返しました。`sign`を変更した、またはパラメータを削除した12件のリクエストは403を返しました。
+1. UTC+8 00:42:41と00:42:48に、意図的に余分なパラメータと空の`params`を送信しました。`unknown_param`と`missing_param`という2種類の422が返り、どちらの呼び出しも課金されませんでした。
 
 > **要点**
 >
@@ -33,7 +33,7 @@ Xiaohongshu（RedNote）の動画URLが「期限切れ」になったとき、�
 | 原因 | 見分け方 | 対処法 | 2026年12月14日の検証結果 |
 | --- | --- | --- | --- |
 | URLが変更された | CDNが207バイトの`text/html`ボディ、または空のボディで403を返す | 文字列全体をそのまま保存し、使用前に照合する | 変更した12件のリクエストすべてが403を返した |
-| HEADの誤った結果 | 同時刻のGETが206を返す一方、HEADは404を返す | `Range`ヘッダー付きのGETで確認する | URL 1、SGT 00:42:55 |
+| HEADの誤った結果 | 同時刻のGETが206を返す一方、HEADは404を返す | `Range`ヘッダー付きのGETで確認する | URL 1、UTC+8 00:42:55 |
 | URLが古すぎる | 変更していないURLが以前は使えたが、後で403を返す | ダウンロード直前にURLを取得する。または403の後に`xiaohongshu/video`を再度呼び出す | 18分53秒以内には発生せず |
 
 表に含まれないケースがあと2つあり、これらも除外する必要があります。第1に、作成者による削除や非公開設定、プラットフォームによる非表示によって、ノート自体が閲覧できなくなっている可能性があります。`xiaohongshu/note`でノートを一度取得してください。カタログによると、この場合は`empty_reason`が`note_unavailable`の空の結果が返り、1回の呼び出しとして課金されます。
@@ -48,13 +48,13 @@ Xiaohongshu（RedNote）の動画URLが「期限切れ」になったとき、�
 
 [RFC 3986, section 3.4](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.4)では、疑問符の後からハッシュ記号の前までの部分をクエリと定義しています。パスとクエリを合わせて、サーバーが受け取るリソースが特定されます。CDNにとって、1文字でも異なる`sign`は別のリクエストです。
 
-| 動画 | 取得時刻（SGT） | 日数 | ファイルサイズ（`Content-Range`の合計） | ホスト | `t` | `t`を時刻に変換（SGT） | リクエストからの経過時間 |
+| 動画 | 取得時刻（UTC+8） | 日数 | ファイルサイズ（`Content-Range`の合計） | ホスト | `t` | `t`を時刻に変換（UTC+8） | リクエストからの経過時間 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | URL 1 | 00:36:55 | 120 s | 18,270,251バイト | sns-video-v27 | `6b2366ea` | 12月17日 12:36:58 | 84時間0分3秒 |
 | URL 2 | 00:41:28 | 183 s | 34,949,988バイト | sns-video-v14 | `6b2367fa` | 12月17日 12:41:30 | 84時間0分2秒 |
 | URL 3 | 00:42:11 | 13 s | 1,224,832バイト | sns-video-v14 | `6b236826` | 12月17日 12:42:14 | 84時間0分3秒 |
 
-`t`の変換は簡単です。8文字の16進数をPythonの[`int(x, 16)`](https://docs.python.org/3/library/functions.html#int)またはJavaScriptの[`parseInt(x, 16)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt)で整数として読み取ります。次に、その数値をUnix秒として[`datetime.fromtimestamp`](https://docs.python.org/3/library/datetime.html#datetime.datetime.fromtimestamp)またはJavaScriptの[`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)に渡します。3つの値はいずれも2026年12月17日の正午前後（SGT）になります。各値はそれぞれのリクエストから84時間後で、差は3秒以内です。
+`t`の変換は簡単です。8文字の16進数をPythonの[`int(x, 16)`](https://docs.python.org/3/library/functions.html#int)またはJavaScriptの[`parseInt(x, 16)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseInt)で整数として読み取ります。次に、その数値をUnix秒として[`datetime.fromtimestamp`](https://docs.python.org/3/library/datetime.html#datetime.datetime.fromtimestamp)またはJavaScriptの[`Date`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)に渡します。3つの値はいずれも2026年12月17日の正午前後（UTC+8）になります。各値はそれぞれのリクエストから84時間後で、差は3秒以内です。
 
 3点がこれほど揃うことから、`t`とURLが生成された時刻の間には一定の関係があるとわかります。ただし、これはあくまで数値上のパターンです。Xiaohongshuは`t`の意味を公開しておらず、私たちも12月17日まで待って、その時刻以降にURLが403を返すかどうかを確認したわけではありません。
 
@@ -65,12 +65,12 @@ from urllib.parse import urlsplit, parse_qs
 
 url = "https://sns-video-v27.xhscdn.com/stream/1/110/259/01ea…_259.mp4?sign=2ccc…8def&t=6b2366ea"
 t_hex = parse_qs(urlsplit(url).query)["t"][0]
-sgt = timezone(timedelta(hours=8))
+utc8 = timezone(timedelta(hours=8))
 print(int(t_hex, 16))                                   # 1797482218
-print(datetime.fromtimestamp(int(t_hex, 16), sgt))      # 2026-12-17 12:36:58+08:00
+print(datetime.fromtimestamp(int(t_hex, 16), utc8))      # 2026-12-17 12:36:58+08:00
 ```
 
-同じ一連のライブ呼び出しには反例があり、`t`が常に未来の時刻とは限らないことを示しています。SGT 00:42:22に`xiaohongshu/note`でノート3を取得しました。そのカバー画像URL（ホストは`xhscdn.com`ではなく`sns-i11.rednotecdn.com`）にも`sign`と`t`が含まれていました。その`t`は`6b1ecaf9`、つまりSGT 00:42:33で、リクエストからわずか11秒後でした。
+同じ一連のライブ呼び出しには反例があり、`t`が常に未来の時刻とは限らないことを示しています。UTC+8 00:42:22に`xiaohongshu/note`でノート3を取得しました。そのカバー画像URL（ホストは`xhscdn.com`ではなく`sns-i11.rednotecdn.com`）にも`sign`と`t`が含まれていました。その`t`は`6b1ecaf9`、つまりSGT 00:42:33で、リクエストからわずか11秒後でした。
 
 パラメータ名は同じでも、オフセットは84時間異なります。つまり、`t`のルールはリソースの種類によって異なります。`video_url`は中身を解釈しない文字列として扱ってください。そのまま保持し、取得時刻を記録し、使用前に1回のGETで確認します。
 
@@ -78,15 +78,15 @@ print(datetime.fromtimestamp(int(t_hex, 16), sgt))      # 2026-12-17 12:36:58+08
 
 これはトラブルシューティングで重要です。古いノートの動画URLでも、1分前に取得したものなら新しいURLです。昨日のノートのURLでも、3日前に取得したものなら古いURLです。URLの古さを示すのは取得時刻だけなので、投稿日に頼らず、URLと一緒に`fetched_at`を保存してください。
 
-![各動画URLのt値を16進数のUnix時刻として読んだとき、リクエスト時刻からどれだけ後になるかを示す棒グラフ。URL 1：84時間0分3秒。URL 2：84時間0分2秒。URL 3：84時間0分3秒。3本の棒はほぼ同じ長さです。ごく短いティール色の棒は、同じ一連の呼び出しのうちノート取得で得たカバー画像URLを示し、そのtはリクエストからわずか11秒後です。出典：EveryInfraのライブ呼び出し、2026年12月14日、SGT 00:36〜00:42。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/fig-05-t-offset-bar.en.light.svg)
+![各動画URLのt値を16進数のUnix時刻として読んだとき、リクエスト時刻からどれだけ後になるかを示す棒グラフ。URL 1：84時間0分3秒。URL 2：84時間0分2秒。URL 3：84時間0分3秒。3本の棒はほぼ同じ長さです。ごく短いティール色の棒は、同じ一連の呼び出しのうちノート取得で得たカバー画像URLを示し、そのtはリクエストからわずか11秒後です。出典：EveryInfraのライブ呼び出し、2026年12月14日、UTC+8 00:36〜00:42。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/fig-05-t-offset-bar.en.light.svg)
 
 ## 変更していないURLは10分後や15分後も使えるのか？
 
-はい、少なくとも観測した18分53秒の間は使えました。SGT 00:42:55から、3つのURLそれぞれに3回ずつリクエストを送りました。各リクエストには`Range: bytes=0-1023`を付け、先頭の1,024バイトのみを要求しました。9件すべてが`Content-Type: video/mp4`で206を返し、`Content-Range`の全体長も変わりませんでした。
+はい、少なくとも観測した18分53秒の間は使えました。UTC+8 00:42:55から、3つのURLそれぞれに3回ずつリクエストを送りました。各リクエストには`Range: bytes=0-1023`を付け、先頭の1,024バイトのみを要求しました。9件すべてが`Content-Type: video/mp4`で206を返し、`Content-Range`の全体長も変わりませんでした。
 
 [RFC 9110、セクション15.3.7](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.7)では、206はサーバーが範囲リクエストを正常に処理し、表現の一部のみを送信していることを意味すると定められています。[206に関するMDNのページ](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/206)でも、範囲リクエストに対する成功レスポンスとして記載されています。つまり206が返れば、URLが有効でファイルが存在することがわかります。大きな動画をダウンロードしなくても確認できます。
 
-| リクエスト（SGT） | 動画 | URL取得からの経過時間 | Range付きGET | `Content-Range` |
+| リクエスト（UTC+8） | 動画 | URL取得からの経過時間 | Range付きGET | `Content-Range` |
 | --- | --- | --- | --- | --- |
 | 00:42:55 | URL 1 | 6分0秒 | 206 `video/mp4` | bytes 0-1023/18270251 |
 | 00:42:56 | URL 2 | 1分28秒 | 206 `video/mp4` | bytes 0-1023/34949988 |
@@ -112,7 +112,7 @@ print(datetime.fromtimestamp(int(t_hex, 16), sgt))      # 2026-12-17 12:36:58+08
 
 ## signを変更したりtを削除したりすると、CDNは何を返すのか？
 
-毎回403を返します。SGT 00:54:05〜00:54:12に、各URLを6つの形式で送信しました。変更なし、変更なしでRefererとブラウザのUser-Agentを付与、`sign`に0を1つ追加、両方を削除、`sign`のみ、`t`のみの6つです。最初の2形式は6件のリクエストすべてで206を返しました。残りの4形式は12件のリクエストすべてで403を返しました。
+毎回403を返します。UTC+8 00:54:05〜00:54:12に、各URLを6つの形式で送信しました。変更なし、変更なしでRefererとブラウザのUser-Agentを付与、`sign`に0を1つ追加、両方を削除、`sign`のみ、`t`のみの6つです。最初の2形式は6件のリクエストすべてで206を返しました。残りの4形式は12件のリクエストすべてで403を返しました。
 
 [RFC 9110、セクション15.5.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4)では、403はサーバーがリクエストを理解したうえで処理を拒否していることを意味すると定められています。[403に関するMDNのページ](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403)には、クライアントが変更せずにリクエストを繰り返しても同じエラーになると想定すべきだと補足されています。これは私たちの観測結果と一致します。変更したURLは、再送しても403のままです。
 
@@ -129,7 +129,7 @@ print(datetime.fromtimestamp(int(t_hex, 16), sgt))      # 2026-12-17 12:36:58+08
 
 ダウンロードのたびに3つの条件を検証してください。HTTP 200または206であること、`Content-Type`が`video/mp4`であること、ファイルサイズが`Content-Range`と一致することです。いずれかの確認に失敗した場合は、ダウンロード失敗として扱い、そのファイルを編集やトランスコードに回さないでください。
 
-![ヒートグリッド。行は6種類のリクエスト形式（変更なし、Refererとブラウザ User-Agentを付与、signに0を1つ追加、signとtを削除、signのみ、tのみ）。列は3つの動画URL。上の2行の6セルはティール色で206と表示。下の4行の12セルはグレーで403と表示。列1のグレーのセルには207バイトのHTML、列2と列3のグレーのセルには0バイトとも表示。出典：EveryInfraによる検証、2026年12月14日00:54:05〜00:54:12 SGT。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/fig-04-variant-status-heat.en.light.svg)
+![ヒートグリッド。行は6種類のリクエスト形式（変更なし、Refererとブラウザ User-Agentを付与、signに0を1つ追加、signとtを削除、signのみ、tのみ）。列は3つの動画URL。上の2行の6セルはティール色で206と表示。下の4行の12セルはグレーで403と表示。列1のグレーのセルには207バイトのHTML、列2と列3のグレーのセルには0バイトとも表示。出典：EveryInfraによる検証、2026年12月14日00:54:05〜00:54:12 UTC+8。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/fig-04-variant-status-heat.en.light.svg)
 
 実際のシステムでは、URLは通常次のいずれかの段階で変化します。JSONを読み取った後、コードが独自のパラメータをURLに追加する。コードがURL全体をもう一度パーセントエンコードする。HTMLテンプレートが`&`をエンティティとして書き出す。スプレッドシートやログが長さ制限で文字列を切り詰める。一部のパラメータしか認識しないパーサーで、別のサービスがURLを再構築する。
 
@@ -165,7 +165,7 @@ def diff_video_url(original: str, candidate: str) -> list[str]:
 
 11分後の00:53:56 SGTには、HEADは全長18,270,251バイトで200を返し、GETは206のままでした。残りの2つのURLは`sns-video-v14`上にあり、HEADは3回ともGETと同じく206を返しました。
 
-| リクエスト（SGT） | 動画（ホスト） | HEAD | Range付きGET |
+| リクエスト（UTC+8） | 動画（ホスト） | HEAD | Range付きGET |
 | --- | --- | --- | --- |
 | 00:42:55 | URL 1（v27） | 404、`Content-Type`なし | 206、bytes 0-1023/18270251 |
 | 00:53:56 | URL 1（v27） | 200、長さ18,270,251 | 206、bytes 0-1023/18270251 |
@@ -175,14 +175,14 @@ def diff_video_url(original: str, candidate: str) -> list[str]:
 
 [RFC 9110, section 9.3.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.2)（および[HEADに関するMDNのページ](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/HEAD)）では、HEADはGETと同じヘッダーを返すべきとされています。ただし、[RFC 9110, section 14.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.2)では、サーバーがHEADの`Range`を無視することが認められています。したがって、`v27`で後に全長付きの200が返ったのは標準どおりであり、`v14`の206はホスト固有の挙動です。最初の404には明確な原因がありません。ヘルスチェックにHEADは使わないでください。
 
-![ヒートグリッド。行は3つのリクエスト時刻（00:42:55、00:53:56、00:55:48 SGT）。列は3つの動画URLずつ2グループに分かれ、左がHEADの結果、右がGETの結果。右側の9セルはすべてティール色で206と表示。左側のURL 1の3セルは、グレーの404、淡色の200、淡色の200。左側のその他の6セルはティール色の206。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/fig-07-head-get-heat.en.light.svg)
+![ヒートグリッド。行は3つのリクエスト時刻（00:42:55、00:53:56、00:55:48 UTC+8）。列は3つの動画URLずつ2グループに分かれ、左がHEADの結果、右がGETの結果。右側の9セルはすべてティール色で206と表示。左側のURL 1の3セルは、グレーの404、淡色の200、淡色の200。左側のその他の6セルはティール色の206。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/fig-07-head-get-heat.en.light.svg)
 
 [RFC 9110, section 15.5.5](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5)は、404がリソースの欠落が一時的か恒久的かを示さないと述べています。[404に関するMDNのページ](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404)も同様です。403に関するMDNのページは、リソースを隠すためにサーバーが403の代わりに404を返す場合があると補足しています。つまり、HEADの404は期限切れも削除も証明しません。
 
 ヘルスチェックには、ダウンロードと同じ種類のリクエスト、つまり小さな範囲を指定したGETを使用してください。そのうえで、206（または200）、`video/mp4`、`Content-Range`の3点を確認します。[curlの`-r`オプション](https://curl.se/docs/manpage.html)は`Range`ヘッダーを送信します。今回使用したコマンドは次のとおりです。
 
 ```bash
-# Check at 00:53:56 SGT on December 14, 2026: first 1,024 bytes only; print status, type and size
+# Check at 00:53:56 UTC+8 on December 14, 2026: first 1,024 bytes only; print status, type and size
 curl -sS -r 0-1023 -o /dev/null \
   -w '%{http_code} %{content_type} %{size_download}\n' \
   'https://sns-video-v27.xhscdn.com/stream/1/110/259/01ea…_259.mp4?sign=2ccc…8def&t=6b2366ea'
@@ -201,7 +201,7 @@ curl -sS -r 0-1023 -o /dev/null \
 
 [RFC 9110, section 10.1.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1.3)は、Refererを、ユーザーエージェントが対象URIをどこから取得したかをサーバーに伝えるフィールドとして定義しています。[Section 10.1.5](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1.5)は、User-Agentをリクエストを送信するクライアントに関する情報として定義しています。どちらのフィールドもクライアントが設定します。サーバーはこれらを判断に使うことも、無視することもできます。
 
-| リクエストヘッダー（00:54:05〜00:54:06 SGT） | URL 1 | URL 2 | URL 3 |
+| リクエストヘッダー（00:54:05〜00:54:06 UTC+8） | URL 1 | URL 2 | URL 3 |
 | --- | --- | --- | --- |
 | curl独自のUser-Agent、Refererなし | 206 `video/mp4`、1,024バイト | 206 `video/mp4`、1,024バイト | 206 `video/mp4`、1,024バイト |
 | `Referer: https://www.xiaohongshu.com/`とデスクトップブラウザのUser-Agent | 206 `video/mp4`、1,024バイト | 206 `video/mp4`、1,024バイト | 206 `video/mp4`、1,024バイト |
@@ -216,7 +216,7 @@ curl -sS -r 0-1023 -o /dev/null \
 
 そのままでは使えません。せいぜい目安にとどまり、理由は3つあります。第1に、2026年12月14日に確認した公開情報には、動画URLの有効期間や`t`に関するXiaohongshuの説明がありません。第2に、URLが機能することを確認できたのは18分53秒間だけです。
 
-84時間後から403になるかどうかを確かめるには、2026年12月17日12:36（SGT）以降にテストする必要があります。第3に、同じバッチのカバー画像URLにも`t`がありますが、そのオフセットは11秒です。つまり`t`はリソースによって異なるルールに従っており、プラットフォーム側で変更される可能性もあります。
+84時間後から403になるかどうかを確かめるには、2026年12月17日12:36（UTC+8）以降にテストする必要があります。第3に、同じバッチのカバー画像URLにも`t`がありますが、そのオフセットは11秒です。つまり`t`はリソースによって異なるルールに従っており、プラットフォーム側で変更される可能性もあります。
 
 | 観測結果 | 2026年12月14日のデータ | 証明できないこと |
 | --- | --- | --- |
@@ -230,17 +230,17 @@ curl -sS -r 0-1023 -o /dev/null \
 
 ![xiaohongshu/videoのカタログエントリのスクリーンショット。青緑色の枠はurlパラメータの説明を示しています。パスが/explore/<ノートID>または/discovery/item/<ノートID>の完全なXiaohongshuノートリンクで、検索結果から取得した最新の完全なURLが望ましく、xsec_tokenなどのクエリパラメータは残すこと、とあります。2つ目の枠はvideo_urlフィールドの説明を示しており、署名付きで有効期限があるため、保存する場合は早めにダウンロードすること、とあります。](https://everyinfra.com/articles/xiaohongshu-video-url-expired/img-shot-video-catalog.webp)
 
-*xiaohongshu/videoのカタログエントリ（2026年12月14日00:20（SGT）に閲覧）。* [EveryInfraのカタログのスクリーンショット](https://api.everyinfra.com/api/v1/social/catalog?platform=xiaohongshu&action=video)
+*xiaohongshu/videoのカタログエントリ（2026年12月14日00:20（UTC+8）に閲覧）。* [EveryInfraのカタログのスクリーンショット](https://api.everyinfra.com/api/v1/social/catalog?platform=xiaohongshu&action=video)
 
 どうしても`t`を使う場合は、「この時刻を過ぎたらURLを再確認する」という目安として使ってください。「この時刻まではURLが機能する」という保証として扱ってはいけません。`t`から得た時刻は、自前の`fetched_at`と一緒にテーブルに保存します。ダウンロード前に現在時刻を確認し、URLがごく新しければそのままダウンロードします。自分で計測した安全な時間より古い場合は、まず`Range`付きのGETで確認してください。206ならダウンロードし、403なら新しいURLを取得します。安全な時間は、自分のネットワークで計測した値を使ってください。今回の計測は18分53秒のみで、それを基準として設定するには不十分です。
 
 ## 動画URLを返すのはどのエンドポイントで、なぜxiaohongshu/noteには含まれないのですか？
 
-動画再生URLを返すのは`xiaohongshu/video`だけです。00:40:52と00:41:38（SGT）に、`xiaohongshu/note`でノート1と2を取得しました。どちらもHTTP 200で21個のフィールドを返し、`is_video: true`、`duration_sec`は120と183で、`video`の結果と一致しました。どちらのレスポンスにも`video_url`はありませんでした。00:42:22（SGT）のノート3では`duration_sec`なしで`is_video: true`が返りましたが、00:42:11の`video`では`duration_sec: 13`とURLが返りました。
+動画再生URLを返すのは`xiaohongshu/video`だけです。00:40:52と00:41:38（UTC+8）に、`xiaohongshu/note`でノート1と2を取得しました。どちらもHTTP 200で21個のフィールドを返し、`is_video: true`、`duration_sec`は120と183で、`video`の結果と一致しました。どちらのレスポンスにも`video_url`はありませんでした。00:42:22（UTC+8）のノート3では`duration_sec`なしで`is_video: true`が返りましたが、00:42:11の`video`では`duration_sec: 13`とURLが返りました。
 
 `is_video`のカタログの説明（中国語から翻訳）に、この変更の経緯があります。2026年10月14日以降、ノート詳細には動画再生URLが含まれなくなりました。同じノートの`url`で`xiaohongshu/video`を別途呼び出す必要があり、呼び出しごとに課金されます。[`xiaohongshu/note`のカタログエントリ](https://api.everyinfra.com/api/v1/social/catalog?platform=xiaohongshu&action=note)を参照してください。
 
-| 項目 | `xiaohongshu/note`（00:40:52 SGT） | `xiaohongshu/video`（00:36:55 SGT） |
+| 項目 | `xiaohongshu/note`（00:40:52 UTC+8） | `xiaohongshu/video`（00:36:55 UTC+8） |
 | --- | --- | --- |
 | 入力 | ノート1の`/explore/`リンク | 同じリンク |
 | HTTP、課金 | 200, $0.005556 | 200, $0.005556 |
@@ -253,7 +253,7 @@ curl -sS -r 0-1023 -o /dev/null \
 
 ノートが動画かどうかを確認するだけなら、`note`の`is_video`で十分です。この段階で`video`の料金を支払う必要はありません。
 
-検索の段階で絞り込むこともできます。00:36:42（SGT）の検索では、20件すべてに`is_video`があり、そのうち18件が`true`でした。`video`を呼び出すのはこの18件だけで済みます。これらの`posted_at`は2026年3月14日から11月30日まで（8か月半）にわたり、新旧のノートが混在していました。検索パラメータとレスポンスについては、[ノート検索エンドポイントのページ](https://everyinfra.com/xiaohongshu-api/search?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)を参照してください。
+検索の段階で絞り込むこともできます。00:36:42（UTC+8）の検索では、20件すべてに`is_video`があり、そのうち18件が`true`でした。`video`を呼び出すのはこの18件だけで済みます。これらの`posted_at`は2026年3月14日から11月30日まで（8か月半）にわたり、新旧のノートが混在していました。検索パラメータとレスポンスについては、[ノート検索エンドポイントのページ](https://everyinfra.com/xiaohongshu-api/search?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)を参照してください。
 
 ## ノートID、完全なリンク、共有用短縮リンクでは何が違うのですか？
 
@@ -281,7 +281,7 @@ HTTP 422が返り、課金はされません。00:42:41 SGTに`xiaohongshu/video
 レスポンスにはエラーコード、誤ったパラメータ、使用可能なパラメータ、修正方法が示され、`next_steps`の末尾は「Nothing was charged」です。[RFC 9110のセクション15.5.21](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.21)は、422を「構文は正しいが指示を処理できない」状態と定義しています。今回もJSONの構文は正しく、パラメータが誤っています。
 
 ```text
-// 00:42:41 SGT, December 14, 2026: extra bogus_param (HTTP 422, not charged)
+// 00:42:41 UTC+8, December 14, 2026: extra bogus_param (HTTP 422, not charged)
 {"error":{"code":"unknown_param",
   "message":"`bogus_param` is not a parameter of xiaohongshu/video Required: url. Optional: (none). See GET /api/v1/social/catalog?platform=xiaohongshu",
   "request_id":"req_467f21d95b1f4d36","param":"bogus_param",
@@ -289,7 +289,7 @@ HTTP 422が返り、課金はされません。00:42:41 SGTに`xiaohongshu/video
   "fault":"request","retryable":false,
   "next_steps":["Remove `bogus_param`; the parameters are listed at catalog_url. Nothing was charged."]}}
 
-// 00:42:48 SGT, December 14, 2026: empty params (HTTP 422, not charged)
+// 00:42:48 UTC+8, December 14, 2026: empty params (HTTP 422, not charged)
 {"error":{"code":"missing_param","message":"missing required param: url",
   "request_id":"req_b7b84f1a58f54f66","param":"url",
   "catalog_url":"/api/v1/social/catalog?platform=xiaohongshu",
@@ -315,7 +315,7 @@ HTTP 422が返り、課金はされません。00:42:41 SGTに`xiaohongshu/video
 キーを送り、`params`には`url`だけを入れ、値にノートの完全なリンクを指定します。すると、以下のような結果が返ります。これは00:36:55 SGTに行った最初の`xiaohongshu/video`呼び出しの実際のレスポンスです。`sign`とファイル名は短縮し、課金フィールドは必要なものだけを残しています。
 
 ```bash
-# 00:36:55 SGT, December 14, 2026: xiaohongshu/video with a full link from search results
+# 00:36:55 UTC+8, December 14, 2026: xiaohongshu/video with a full link from search results
 curl -s https://api.everyinfra.com/api/v1/social \
   -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
   -H "Content-Type: application/json" \
@@ -453,7 +453,7 @@ Webで再生する場合は、バックエンドでファイルをダウンロ�
 
 ## 1日200本の動画URLを1か月取得すると、費用はいくらになるのか
 
-約$33.33です。2026年12月14日00:13（SGT）に確認したカタログでは、`xiaohongshu/video`は1回の呼び出しあたり$0.005556（1,000回あたり$5.556）と表示されており、実際に得た3つの`charged_usd`の値とも一致しています。課金は正確な単価$0.00555556（1,000回あたり$5.555556）で積算され、表示上は$0.005556に丸められています。そのため、1日200本を30日間（6,000回の呼び出し）取得した場合の合計は、$33.34ではなく$33.33になります。
+約$33.33です。2026年12月14日00:13（UTC+8）に確認したカタログでは、`xiaohongshu/video`は1回の呼び出しあたり$0.005556（1,000回あたり$5.556）と表示されており、実際に得た3つの`charged_usd`の値とも一致しています。課金は正確な単価$0.00555556（1,000回あたり$5.555556）で積算され、表示上は$0.005556に丸められています。そのため、1日200本を30日間（6,000回の呼び出し）取得した場合の合計は、$33.34ではなく$33.33になります。
 
 先に`xiaohongshu/note`で各ノートを確認すると、呼び出し回数は倍の12,000回、つまり$66.67になります。検索で動画を探したところ、検索結果20件あたり18件が動画でした。この割合だと、200本の動画には`200 / 18 ≈ 11.1`、切り上げて1日12ページの検索が必要です（30日間で360回の呼び出し、$2.00）。パラメータの誤りによる422は課金されません。
 
@@ -516,7 +516,7 @@ URLの形式は2年間で変わりました。旧来の方法で組み立てたU
 
 ### ノートID、完全なリンク、共有用短縮リンクの違いは何ですか？
 
-`xiaohongshu/video`が受け付けるのは、`/explore/`または`/discovery/item/`の完全なリンクのみです。`xiaohongshu/note`は共有用の短縮リンクと24文字のノートIDも受け付けます。IDまたは短縮リンクしかない場合は、先に`note`を呼び出してから`video`を呼び出してください。2026年12月14日00:41:38（SGT）には、IDを指定した`note`が、`video`でそのまま使える`/explore/`リンクを返しました。
+`xiaohongshu/video`が受け付けるのは、`/explore/`または`/discovery/item/`の完全なリンクのみです。`xiaohongshu/note`は共有用の短縮リンクと24文字のノートIDも受け付けます。IDまたは短縮リンクしかない場合は、先に`note`を呼び出してから`video`を呼び出してください。2026年12月14日00:41:38（UTC+8）には、IDを指定した`note`が、`video`でそのまま使える`/explore/`リンクを返しました。
 
 ### xsec_tokenは必要ですか？
 
@@ -542,12 +542,12 @@ URLの形式は2年間で変わりました。旧来の方法で組み立てたU
 1. 完全なリンクを[動画詳細エンドポイント](https://everyinfra.com/xiaohongshu-api/video?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)に送信します。`video_url`は変更せずに保存し、同じジョブ内でダウンロードします。ステータスコード、`Content-Type`、`Content-Range`の合計サイズを確認してください。
 1. 403が返った場合は、まずURLを比較してから、新しいURLを取得するかを判断します。同じキーで、[Douyin API](https://everyinfra.com/douyin-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-bb)など他のプラットフォームの動画データも取得できます。`platform`と`action`を変更してください。
 
-検証について：本記事は、EveryInfraのカタログ（2026年12月14日00:13および00:20（SGT）に閲覧）、RFC 9110、RFC 3986と照合しています。また、2026年12月14日にMDN、Pythonのドキュメント、オープンソースのGitHubリポジトリ2件、第三者の情報源3件も確認しました。ライブのAPI呼び出しは00:36〜00:42（SGT）、CDNの確認は00:42〜00:55（SGT）に実施しました。URLの長期的な有効期限は検証していません。本記事の下書きにはAIを利用し、すべてのステータスコードと課金額を生のレスポンスと照合しました。
+検証について：本記事は、EveryInfraのカタログ（2026年12月14日00:13および00:20（UTC+8）に閲覧）、RFC 9110、RFC 3986と照合しています。また、2026年12月14日にMDN、Pythonのドキュメント、オープンソースのGitHubリポジトリ2件、第三者の情報源3件も確認しました。ライブのAPI呼び出しは00:36〜00:42（UTC+8）、CDNの確認は00:42〜00:55（UTC+8）に実施しました。URLの長期的な有効期限は検証していません。本記事の下書きにはAIを利用し、すべてのステータスコードと課金額を生のレスポンスと照合しました。
 
 ## 参考文献
 
-1. [EveryInfra Social Data Catalog](https://api.everyinfra.com/api/v1/social/catalog)、EveryInfra、2026年12月14日00:20（SGT）閲覧
-1. [EveryInfra Compact Catalog](https://api.everyinfra.com/api/v1/social/catalog?compact=1)、EveryInfra、2026年12月14日00:13（SGT）閲覧
+1. [EveryInfra Social Data Catalog](https://api.everyinfra.com/api/v1/social/catalog)、EveryInfra、2026年12月14日00:20（UTC+8）閲覧
+1. [EveryInfra Compact Catalog](https://api.everyinfra.com/api/v1/social/catalog?compact=1)、EveryInfra、2026年12月14日00:13（UTC+8）閲覧
 1. [EveryInfra Catalog: xiaohongshu](https://api.everyinfra.com/api/v1/social/catalog?platform=xiaohongshu)、EveryInfra、2026年12月14日閲覧
 1. [EveryInfra Catalog: xiaohongshu/video](https://api.everyinfra.com/api/v1/social/catalog?platform=xiaohongshu&action=video)、EveryInfra、2026年12月14日閲覧
 1. [EveryInfra Catalog: xiaohongshu/note](https://api.everyinfra.com/api/v1/social/catalog?platform=xiaohongshu&action=note)、EveryInfra、2026年12月14日閲覧

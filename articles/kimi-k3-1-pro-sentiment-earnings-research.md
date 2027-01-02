@@ -10,7 +10,7 @@ published: true
 この記事は [EveryInfra ブログ](https://everyinfra.com/ja/blog/kimi-k3-1-pro-sentiment-earnings-research) からの転載です（原文が正本です）。
 :::
 
-Teslaは2026年10月21日に第3四半期決算を発表しました。その11日後、11月2日00:18（SGT）に、WeiboでTeslaの決算に関する投稿を検索しました。返ってきた投稿は17件で、そのうちTeslaの決算に関するものは3件だけでした。
+Teslaは2026年10月21日に第3四半期決算を発表しました。その11日後、11月2日00:18（UTC+8）に、WeiboでTeslaの決算に関する投稿を検索しました。返ってきた投稿は17件で、そのうちTeslaの決算に関するものは3件だけでした。
 
 10月22日より前の投稿は1件だけでした。Redditで同じ検索を行うと、8件中7件が10月21日から22日の投稿でした。この差が1つ目の教訓です。ソーシャル検索が映すのは検索を実行した時点の状況であり、決算発表前後の期間ではありません。
 
@@ -62,7 +62,7 @@ Moonshotによると、K3.1 Proは社内のFinancial Researchテストで、K3�
 | アナリストの見解 | レーティング数とレーティングの変更 | `yahoo_finance/analyst` | 1回の呼び出しあたり$0.001389 |
 | 出力 | JSON形式とMarkdown形式の1ページの要約 | Kimi K3.1 Pro | トークン単位で課金 |
 
-これらの価格は、2026年11月2日00:13（SGT）に無料のカタログから取得しました。フィールドは`price_usd`です（[Weiboカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=weibo)、[Yahoo Financeカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=yahoo_finance)）。フィールド一覧は[WeiboスクレイピングAPI](https://everyinfra.com/ja/weibo-api)と[Yahoo FinanceデータAPI](https://everyinfra.com/ja/yahoo-finance-api)のページにあります。機能ごとの個別ページもあります。[Weibo検索](https://everyinfra.com/ja/weibo-api/search)、[Weiboコメント](https://everyinfra.com/ja/weibo-api/comments)、[Weiboトピック検索](https://everyinfra.com/ja/weibo-api/topic_search)、[財務情報](https://everyinfra.com/ja/yahoo-finance-api/financials)、[株価履歴](https://everyinfra.com/ja/yahoo-finance-api/history)、[アナリストレーティング](https://everyinfra.com/ja/yahoo-finance-api/analyst)です。
+これらの価格は、2026年11月2日00:13（UTC+8）に無料のカタログから取得しました。フィールドは`price_usd`です（[Weiboカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=weibo)、[Yahoo Financeカタログ](https://api.everyinfra.com/api/v1/social/catalog?platform=yahoo_finance)）。フィールド一覧は[WeiboスクレイピングAPI](https://everyinfra.com/ja/weibo-api)と[Yahoo FinanceデータAPI](https://everyinfra.com/ja/yahoo-finance-api)のページにあります。機能ごとの個別ページもあります。[Weibo検索](https://everyinfra.com/ja/weibo-api/search)、[Weiboコメント](https://everyinfra.com/ja/weibo-api/comments)、[Weiboトピック検索](https://everyinfra.com/ja/weibo-api/topic_search)、[財務情報](https://everyinfra.com/ja/yahoo-finance-api/financials)、[株価履歴](https://everyinfra.com/ja/yahoo-finance-api/history)、[アナリストレーティング](https://everyinfra.com/ja/yahoo-finance-api/analyst)です。
 
 ## Kimi K3.1 Proとは：バージョン、料金、このタスクで重要な点
 
@@ -290,7 +290,7 @@ Kimi Workでは、組み込みのPlugin Builderを呼び出し、必要なもの
 
 ![実際のEveryInfraレスポンスのスクリーンショット。上部には、2026-11-02 00:17:51 SGTに送信されたリクエストが表示されています。POST /api/v1/socialへのリクエストで、platformはweibo、actionはcomments、Weiboの詳細URLに含まれる投稿IDは伏せられ、limitは50です。下部には、countが31のJSONレスポンスが表示されています。青緑色の枠は、posted_atが2026-11-01T14:57:41から14:57:59 UTCまでの11件のコメントを示しています。like_countはすべて0で、投稿者名は伏せられ、コメント本文はそのレポートを称賛する短い中国語の文です。2つ目の青緑色の枠は、billing内のchargedがtrue、charged_usdが0.000556であることを示しています。](https://everyinfra.com/articles/kimi-k3-1-pro-sentiment-earnings-research/img-api-comments.webp)
 
-*実際のweibo/commentsレスポンスの一部です。投稿ID、コメント投稿者の名前、アバター、ユーザーIDを伏せ、アカウント残高のフィールドを削除しています。2026年11月2日（SGT）に取得しました。* [EveryInfraの実際のAPIレスポンス（2026-11-02 00:17 SGT）](https://api.everyinfra.com/api/v1/social/catalog?platform=weibo)
+*実際のweibo/commentsレスポンスの一部です。投稿ID、コメント投稿者の名前、アバター、ユーザーIDを伏せ、アカウント残高のフィールドを削除しています。2026年11月2日（UTC+8）に取得しました。* [EveryInfraの実際のAPIレスポンス（2026-11-02 00:17 UTC+8）](https://api.everyinfra.com/api/v1/social/catalog?platform=weibo)
 
 同じ種類のリクエストはMCP経由でも実行できます。00:22:26 SGTに、MCPの`tools/call`で`everyinfra_call_api`を呼び出しました。引数は2つ目の投稿（投稿B）の数値IDです。HTTP 200で21,757バイトが返りました。`result.content[0].text`フィールドには、RESTレスポンスと同じ構造のJSONが入っていました。
 
@@ -318,7 +318,7 @@ Webページからコピーしたリンクは短縮形式であることがよ�
 
 これらの投稿のコメント数は合計589件です。r/TSLALoungeの決算スレッドや、FSDサブスクリプションに関するr/teslamotorsの投稿が含まれます（[Redditの検索機能](https://everyinfra.com/ja/reddit-api/search)）。同じ質問に対し、Redditの関連度検索は決算発表の時期までさかのぼれました。Weiboのキーワード検索では直近数日分しか表示されませんでした。
 
-| 検索（SGT） | 返された投稿数 | Tesla決算に関するもの | 10月21日・22日のもの | 投稿へのコメント数 |
+| 検索（UTC+8） | 返された投稿数 | Tesla決算に関するもの | 10月21日・22日のもの | 投稿へのコメント数 |
 | --- | --- | --- | --- | --- |
 | Weiboのキーワード検索（00:18） | 17 | 3 | 10月22日より前は1件 | 未使用 |
 | Redditの関連度順検索（00:23） | 8 | 8 | 7 | 589 |
@@ -354,9 +354,9 @@ SNSのテストとしては、BYDの方が内容の豊富な結果になりま�
 
 2件の投稿はBYDの名前にまったく触れていません。これらはHuaweiのスマートカー関連アカウントの投稿です。つまり、キーワード検索のノイズは広告ではなく、関連ブランドの人気投稿でした。モデルがデータを読む前に、企業名でフィルタリングしてください。
 
-13件中6件が同じハッシュタグを使っており、そのハッシュタグは、BYDの決算が力強い成長シグナルを発しているという内容です。投稿者のフォロワー数は1、3、9、80、198、507人です。6件の投稿のインタラクションは合計1件でした。これらは11月1日の20:49から22:26までの97分間（SGT）に投稿されました。
+13件中6件が同じハッシュタグを使っており、そのハッシュタグは、BYDの決算が力強い成長シグナルを発しているという内容です。投稿者のフォロワー数は1、3、9、80、198、507人です。6件の投稿のインタラクションは合計1件でした。これらは11月1日の20:49から22:26までの97分間（UTC+8）に投稿されました。
 
-ほとんどは、スローガン1つと短縮リンク1つだけの投稿です。00:21:26（SGT）に、BYDの決算について`weibo/topic_search`を呼び出しました。そのハッシュタグの閲覧数は約11,000、投稿数は66件でした。BYDの2026年Q3決算に関する別のトピックは、閲覧数約26,000、投稿数58件でした。
+ほとんどは、スローガン1つと短縮リンク1つだけの投稿です。00:21:26（UTC+8）に、BYDの決算について`weibo/topic_search`を呼び出しました。そのハッシュタグの閲覧数は約11,000、投稿数は66件でした。BYDの2026年Q3決算に関する別のトピックは、閲覧数約26,000、投稿数58件でした。
 
 | 検索結果13件 | 件数 | 判定方法 |
 | --- | --- | --- |
@@ -372,9 +372,9 @@ SNSのテストとしては、BYDの方が内容の豊富な結果になりま�
 
 ## テスト4：タイミングが大きく異なる2つのコメント欄
 
-検索結果の中で最も活発だった投稿は、認証済みのテック系ブロガーによる決算レポートの解説でした。この投稿のコメント数は49件と表示されていました。これを投稿Aと呼びます。00:17:51（SGT）に`weibo/comments`を呼び出したところ、そのうち31件が返されました。残りのコメントは折りたたまれている、削除された、または非公開になっている可能性があります。外部からはどれに該当するか判断できません。
+検索結果の中で最も活発だった投稿は、認証済みのテック系ブロガーによる決算レポートの解説でした。この投稿のコメント数は49件と表示されていました。これを投稿Aと呼びます。00:17:51（UTC+8）に`weibo/comments`を呼び出したところ、そのうち31件が返されました。残りのコメントは折りたたまれている、削除された、または非公開になっている可能性があります。外部からはどれに該当するか判断できません。
 
-比較対照として、00:22:26（SGT）にMCP経由で、BYDに関する別の長文投稿からコメント36件を取得しました。これを投稿Bと呼びます。別の認証済み投稿者が10月30日に投稿したもので、コメント数は39件と表示されていました。どちらの投稿もBYDの決算レポートと事業について論じていますが、コメントのタイミングといいね数は大きく異なります。投稿者名や投稿へのリンクは掲載しません。このセクションで示すのは測定方法であり、特定のアカウントに対する見解ではありません。
+比較対照として、00:22:26（UTC+8）にMCP経由で、BYDに関する別の長文投稿からコメント36件を取得しました。これを投稿Bと呼びます。別の認証済み投稿者が10月30日に投稿したもので、コメント数は39件と表示されていました。どちらの投稿もBYDの決算レポートと事業について論じていますが、コメントのタイミングといいね数は大きく異なります。投稿者名や投稿へのリンクは掲載しません。このセクションで示すのは測定方法であり、特定のアカウントに対する見解ではありません。
 
 | 指標 | 投稿A | 投稿B | 計算方法 |
 | --- | --- | --- | --- |
@@ -389,7 +389,7 @@ SNSのテストとしては、BYDの方が内容の豊富な結果になりま�
 
 ![Weiboの2つのコメント欄を比較するグループ化された横棒グラフ。コメント数：投稿A 31、投稿B 36。20秒間の最大件数：投稿A 11、投稿B 1。いいねの合計：投稿A 0、投稿B 43。「安定」または研究開発への言及：投稿A 20、投稿B 0。ネガティブな語を含む：投稿A 0、投稿B 5。投稿Aはティール、投稿Bはグレー。](https://everyinfra.com/articles/kimi-k3-1-pro-sentiment-earnings-research/fig-03-comment-pattern-bar.ja.light.svg)
 
-投稿Aの11件のコメントは、11月1日の22:57:41から22:57:59（SGT）の間に投稿されました。内容は「この決算はかなり強い、BYDはますます安定してきている」「利益の伸びが売上の伸びを上回っている、BYDには本物の実力がある」といったものです。文の構成は互いによく似ています。また、ブロガー自身の論点、つまり利益の伸びが売上の伸びを上回っていることに加え、研究開発、高級モデル、海外販売を繰り返しています。投稿Bのコメントはさまざまです。
+投稿Aの11件のコメントは、11月1日の22:57:41から22:57:59（UTC+8）の間に投稿されました。内容は「この決算はかなり強い、BYDはますます安定してきている」「利益の伸びが売上の伸びを上回っている、BYDには本物の実力がある」といったものです。文の構成は互いによく似ています。また、ブロガー自身の論点、つまり利益の伸びが売上の伸びを上回っていることに加え、研究開発、高級モデル、海外販売を繰り返しています。投稿Bのコメントはさまざまです。
 
 社員寮や給与を比較するコメントがあります。ほかには、車のエンブレムや消費習慣をめぐって議論するものもあります。投稿が長いのでAIによる要約を求めるコメントもあります。中には失礼なものもあります。いいね数は0から9までで、コメントは2日以上にわたって投稿されています。
 
@@ -407,7 +407,7 @@ SNSのテストとしては、BYDの方が内容の豊富な結果になりま�
 
 ## テスト5：BYDの数値を開示書類と照合
 
-00:18:38（SGT）に、BYDの香港市場のティッカーである`1211.HK`を指定して`yahoo_finance/financials`を呼び出しました。レスポンスは78,732バイトで、所要時間は35.6秒、費用は$0.001389でした。`income`、`balance_sheet`、`cash_flow`の3つの配列があり、それぞれ5件のレコードを含みます。レコードは2025年通期と、2025年Q4から2026年Q3までの4四半期をカバーしており、通貨はCNYです。
+00:18:38（UTC+8）に、BYDの香港市場のティッカーである`1211.HK`を指定して`yahoo_finance/financials`を呼び出しました。レスポンスは78,732バイトで、所要時間は35.6秒、費用は$0.001389でした。`income`、`balance_sheet`、`cash_flow`の3つの配列があり、それぞれ5件のレコードを含みます。レコードは2025年通期と、2025年Q4から2026年Q3までの4四半期をカバーしており、通貨はCNYです。
 
 3つの配列には同じレコードが入っています。各レコードは損益計算書、貸借対照表、キャッシュフローのフィールドを統合したもので、四半期あたり137〜149個のフィールドがあります。これは後述するコンテキストサイズに関係します。
 
@@ -503,9 +503,9 @@ Kimi側の費用は、Kimiを実際には実行していないため推定値で
 
 リクエストは合計21件送信しました。14件が成功して課金され、合計$0.014018でした。7件は課金されませんでした。この7件は、本番ジョブで遭遇するケースを網羅しています。どのケースも、Kimiに与えるルールに含めるべきものです。
 
-![EveryInfraの実際のレスポンス3件のスクリーンショット。1件目は00:20:10 SGT、1211.HKを指定したyahoo_finance/earningsがHTTP 422とコードmissing_paramを返し、AAPLやBRK.Bなどの米国ティッカーを求めるメッセージを表示。next_steps内の「Nothing was charged」という文言をティールの枠で強調。2件目は00:22:55、TSLAを指定したearningsが3回目のHTTP 503を返却。最初のnext_steps項目をティールの枠で強調しており、10分間に3回失敗し、いずれも課金されていないと記載。続く2つの項目では、例示されたリクエストを1回送信し、それも失敗した場合は、サポートチケットを作成する前にユーザーに確認するよう指示。3件目は00:22:00、スペイン語のキーワードを指定したgoogle_news/searchがHTTP 200で空の結果を返却。billing内のcharged false、charged_usd 0.0、reason empty_result_refundedをティールの枠で強調。](https://everyinfra.com/articles/kimi-k3-1-pro-sentiment-earnings-research/img-api-not-charged.webp)
+![EveryInfraの実際のレスポンス3件のスクリーンショット。1件目は00:20:10 UTC+8、1211.HKを指定したyahoo_finance/earningsがHTTP 422とコードmissing_paramを返し、AAPLやBRK.Bなどの米国ティッカーを求めるメッセージを表示。next_steps内の「Nothing was charged」という文言をティールの枠で強調。2件目は00:22:55、TSLAを指定したearningsが3回目のHTTP 503を返却。最初のnext_steps項目をティールの枠で強調しており、10分間に3回失敗し、いずれも課金されていないと記載。続く2つの項目では、例示されたリクエストを1回送信し、それも失敗した場合は、サポートチケットを作成する前にユーザーに確認するよう指示。3件目は00:22:00、スペイン語のキーワードを指定したgoogle_news/searchがHTTP 200で空の結果を返却。billing内のcharged false、charged_usd 0.0、reason empty_result_refundedをティールの枠で強調。](https://everyinfra.com/articles/kimi-k3-1-pro-sentiment-earnings-research/img-api-not-charged.webp)
 
-*データのない実際のレスポンス3件。いずれも課金されていません。request_idとアカウント関連のフィールドは削除しています。2026年11月2日（SGT）に取得。* [EveryInfraの実際のAPIレスポンス、2026-11-02 00:20〜00:22 SGT](https://api.everyinfra.com/api/v1/social/catalog?platform=yahoo_finance)
+*データのない実際のレスポンス3件。いずれも課金されていません。request_idとアカウント関連のフィールドは削除しています。2026年11月2日（UTC+8）に取得。* [EveryInfraの実際のAPIレスポンス、2026-11-02 00:20〜00:22 UTC+8](https://api.everyinfra.com/api/v1/social/catalog?platform=yahoo_finance)
 
 1つ目のケースは不正な引数です。カタログには、`yahoo_finance/earnings`が米国ティッカーのみに対応すると記載されています。00:20:10 SGTに、あえて香港のティッカー`1211.HK`を送信しました。0.2秒で、コードが`missing_param`のHTTP 422レスポンスが返りました。
 
@@ -519,7 +519,7 @@ Kimi側の費用は、Kimiを実際には実行していないため推定値で
 
 4つ目のケースはレート制限です。複数のジョブが1つのキーを共有して同時に実行されると、1分あたりの上限を超えることがあります。00:20:58 SGTに、トピック検索がHTTP 429になりました。メッセージには、課金は発生せず、2秒後に再試行するよう記載されていました。00:21:05 SGTに再送したところ、成功しました。
 
-| 時刻（SGT） | 機能 | 結果 | 課金額 | Kimi向けルール |
+| 時刻（UTC+8） | 機能 | 結果 | 課金額 | Kimi向けルール |
 | --- | --- | --- | --- | --- |
 | 00:20:10 | `yahoo_finance/earnings`（1211.HK） | 422、米国ティッカーのみ | $0 | `next_steps`を読み、ティッカーまたは機能を変更 |
 | 00:20:32 / 00:21:30 / 00:22:55 | `yahoo_finance/earnings`（TSLA） | 503、一時的な停止 | $0 | `retry_after`で指定された時間待つ。試行は最大2回、その後にリクエスト例を送信 |

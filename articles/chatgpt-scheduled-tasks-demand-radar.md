@@ -10,7 +10,7 @@ published: true
 この記事は [EveryInfra ブログ](https://everyinfra.com/ja/blog/chatgpt-scheduled-tasks-demand-radar) からの転載です（原文が正本です）。
 :::
 
-はい、構築できます。データも安価で、週1回の「需要レーダー」にかかるEveryInfraのAPI料金は$0.007226、52週分でも約$0.38です。計画すべきなのはお金ではなく承認です。2026年10月26日17:23（シンガポール時間、SGT）に、EveryInfraのリモートMCPサーバーのツール一覧を確認しました。
+はい、構築できます。データも安価で、週1回の「需要レーダー」にかかるEveryInfraのAPI料金は$0.007226、52週分でも約$0.38です。計画すべきなのはお金ではなく承認です。2026年10月26日17:23（UTC+8、UTC+8）に、EveryInfraのリモートMCPサーバーのツール一覧を確認しました。
 
 25個のツールのうち、データを取得する`everyinfra_call_api`と`everyinfra_search`の2つには、呼び出しのたびに料金が発生するため`readOnlyHint=false`と`destructiveHint=true`が設定されています。OpenAIの開発者ガイド「[Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server)」によると、ChatGPTは読み取りツールと書き込みツールの両方に対応しています。`readOnlyHint`のないツールは書き込みアクションとして扱われ、書き込みアクションにはデフォルトで承認が必要です。そのため、各チャットの最初の呼び出しでは確認画面が表示されます。許可を選択すると、そのチャットではその選択を記憶させることもできます。[スケジュールタスクに関する記事](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)には、アクションに承認が必要な場合はタスクが一時停止すると書かれています。
 
@@ -70,7 +70,7 @@ FreeアカウントでカスタムMCPサーバーを追加できるかどうか�
 
 認証を設定します。リスクに関する警告を承諾します。「Create as a plugin」を選択します。その後、ChatGPTが検出したツールを確認します。
 
-まず認証について考えます。[認証の章](https://developers.openai.com/plugins/build/auth)では、アカウントが必要なMCPサーバーに対し、OAuth 2.1を使用し、`/.well-known/oauth-protected-resource`でメタデータを公開するよう求めています。サードパーティのガイドである[AnythingMCPのChatGPTページ](https://anythingmcp.com/guides/clients/chatgpt)には、フォームの選択肢が3つ記録されています。順に「OAuth」「No authentication」「OAuth or no authentication」です。APIキーのヘッダーを入力するフィールドは表示されていません。2026年11月8日22:20（SGT）に、関連するアドレスを1つずつ確認しました。いずれも無料のリクエストです。
+まず認証について考えます。[認証の章](https://developers.openai.com/plugins/build/auth)では、アカウントが必要なMCPサーバーに対し、OAuth 2.1を使用し、`/.well-known/oauth-protected-resource`でメタデータを公開するよう求めています。サードパーティのガイドである[AnythingMCPのChatGPTページ](https://anythingmcp.com/guides/clients/chatgpt)には、フォームの選択肢が3つ記録されています。順に「OAuth」「No authentication」「OAuth or no authentication」です。APIキーのヘッダーを入力するフィールドは表示されていません。2026年11月8日22:20（UTC+8）に、関連するアドレスを1つずつ確認しました。いずれも無料のリクエストです。
 
 | アドレス | ステータス | ChatGPTにとっての意味 |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ FreeアカウントでカスタムMCPサーバーを追加できるかどうか�
 | `POST /mcp?key=…` | 401 | URLにキーを含める接続は2026-11-04に停止 |
 | User-Agentが`curl/8.5.0`の`POST /mcp`（10月26日に確認） | 200, 0.119 s | 当社はChatGPTの確認リクエストをブロックしない |
 
-そのためChatGPTでは、認証にOAuthを選び、接続URLに`https://api.everyinfra.com/mcp/all`を入力します。画面の案内に従ってEveryInfraにログインし、アクセスを許可してください。キーの入力は不要です。以前は「No authentication」を選び、キーをURLの`?key=`に含める方法でしたが、この方法は2026-11-04に停止しました。2026年11月8日22:20（SGT）にこの形式のURLで`initialize`を送信したところ、サーバーは401を返し、エラーメッセージには「The EveryInfra API key in this connector's URL (?key=) stopped working on 2026-11-04」とありました。新しいURLも2つ示されています。ヘッダーにキーを入れる`https://api.everyinfra.com/mcp`と、ログイン方式の`https://api.everyinfra.com/mcp/all`です。ChatGPTはキーをヘッダーに入れてくれないため、使えるのは後者だけです。旧方式で追加したコネクタは、削除してから追加し直してください。ログイン経由の接続は、上の表の設定を確認しただけで、ChatGPT上で動作を確認してはいません。つながらない場合は、ヘッダーを自分で書けるクライアント（CodexやClaude Code）で`/mcp`に接続してください。
+そのためChatGPTでは、認証にOAuthを選び、接続URLに`https://api.everyinfra.com/mcp/all`を入力します。画面の案内に従ってEveryInfraにログインし、アクセスを許可してください。キーの入力は不要です。以前は「No authentication」を選び、キーをURLの`?key=`に含める方法でしたが、この方法は2026-11-04に停止しました。2026年11月8日22:20（UTC+8）にこの形式のURLで`initialize`を送信したところ、サーバーは401を返し、エラーメッセージには「The EveryInfra API key in this connector's URL (?key=) stopped working on 2026-11-04」とありました。新しいURLも2つ示されています。ヘッダーにキーを入れる`https://api.everyinfra.com/mcp`と、ログイン方式の`https://api.everyinfra.com/mcp/all`です。ChatGPTはキーをヘッダーに入れてくれないため、使えるのは後者だけです。旧方式で追加したコネクタは、削除してから追加し直してください。ログイン経由の接続は、上の表の設定を確認しただけで、ChatGPT上で動作を確認してはいません。つながらない場合は、ヘッダーを自分で書けるクライアント（CodexやClaude Code）で`/mcp`に接続してください。
 
 最後の行は意図的に検証しました。2026年9月3日、[ある開発者が公式フォーラムで報告](https://community.openai.com/t/feature-request-use-an-identifiable-user-agent-for-custom-mcp-server-validation/1394731)したところによると、ChatGPTの確認リクエストはUser-Agentに`curl/8.5.0`を使っていました。その開発者のファイアウォールはこれをスクリプトとしてブロックし、ChatGPTには「does not implement OAuth.」とだけ表示されました。当社が同じUser-Agentでinitialize呼び出しを送ったところ、200が返りました。
 
@@ -90,7 +90,7 @@ FreeアカウントでカスタムMCPサーバーを追加できるかどうか�
 
 ![OpenAIヘルプセンターのページ「Connecting custom MCP servers in ChatGPT」にあるFAQのスクリーンショット。ティール色の枠が「Are apps and full MCP beta available to Pro users?」への回答を囲んでいます。回答の内容は、ProユーザーはApps SDKでアプリを構築できる、フルMCPはBusinessおよびEnterprise/Eduユーザーのみが利用できる、Proユーザーはread/fetch権限でカスタムMCPサーバーに接続できる、というものです。枠の上には別の回答があり、deep researchはカスタムアプリをread/fetchアクションにのみ使用でき、writeアクションには使用できないと書かれています。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/img-help-pro-readfetch.webp)
 
-*ヘルプセンターのFAQ：Proでは、カスタムMCPはread/fetch権限のみ。2026年10月26日17:48（SGT）に取得* [OpenAIヘルプセンター · Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+*ヘルプセンターのFAQ：Proでは、カスタムMCPはread/fetch権限のみ。2026年10月26日17:48（UTC+8）に取得* [OpenAIヘルプセンター · Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 この記述は、OpenAIの開発者ガイドと一致しません。[Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server)の冒頭には「ChatGPTは、サーバーの読み取りツールと書き込みツールの両方をサポートしています」とあります。「Reviewing and confirming tool calls」のセクションでは、ChatGPTは`readOnlyHint`を使って読み取り専用のツールを判別し、これがないツールは書き込みアクションとして扱うと説明しています。書き込みアクションはデフォルトで承認が必要です。1つのチャット内ではツールごとに承認を記憶させることができますが、新しいチャットを開くか再読み込みすると、再び確認されます。
 
@@ -98,7 +98,7 @@ FreeアカウントでカスタムMCPサーバーを追加できるかどうか�
 
 ## 実際の1回のラウンドトリップ：ChatGPTの送信内容と当社の返却内容
 
-ChatGPTはカスタムMCPサーバーのツールを呼び出す際、JSON-RPCの`tools/call`リクエストを1つ送信します。当社は17:34:47（SGT）に、同じリクエストをcurlで送信しました。変更点は1つだけで、キーを`Authorization`ヘッダーに入れたことです。
+ChatGPTはカスタムMCPサーバーのツールを呼び出す際、JSON-RPCの`tools/call`リクエストを1つ送信します。当社は17:34:47（UTC+8）に、同じリクエストをcurlで送信しました。変更点は1つだけで、キーを`Authorization`ヘッダーに入れたことです。
 
 ```bash
 curl -s https://api.everyinfra.com/mcp \
@@ -113,25 +113,25 @@ curl -s https://api.everyinfra.com/mcp \
 
 ![当社APIの実際のリクエストとレスポンスを1組示したスクリーンショット（ダークなコードカード）。リクエストはPOST https://api.everyinfra.com/mcpで、AuthorizationヘッダーにはBearerと環境変数名が入っています。リクエストボディはツールeveryinfra_call_apiに対するtools/callで、reddit search、keywordはrobot vacuum keeps getting stuck、sortはtop、limitは10です。レスポンスは5.9秒で200が返っています。最初のテキストブロックのidはreq_41e9cf6d378040b2です。結果の最初の3件のタイトルは出会い系の投稿、副業の投稿、試験の解答用紙の投稿で、残り7件は省略されています。countは10です。billingではchargedがtrueで、charged_usd 0.000556がティール色の枠で囲まれています。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/img-api-roundtrip.webp)
 
-*tools/callによる実際の1回のラウンドトリップ：費用は$0.000556で、10件の結果のうちロボット掃除機に関するものは1件もありません。2026年10月26日17:34:47（SGT）に呼び出し* [EveryInfra APIレスポンス](https://api.everyinfra.com/mcp)
+*tools/callによる実際の1回のラウンドトリップ：費用は$0.000556で、10件の結果のうちロボット掃除機に関するものは1件もありません。2026年10月26日17:34:47（UTC+8）に呼び出し* [EveryInfra APIレスポンス](https://api.everyinfra.com/mcp)
 
 呼び出しには5.9秒かかり、10件が返り、費用は$0.000556でした。これは[カタログ](https://api.everyinfra.com/api/v1/social/catalog)にある`reddit/search`の`price_usd`と一致します。返された10個のフィールド（`id`、`url`、`title`、`text`、`author_username`、`community`、`like_count`、`comment_count`、`posted_at`、`platform`）は、すべてカタログの`response_fields`に含まれています。カタログにないフィールドはありません。ただし、10件の結果のどれも「vacuum」に触れていません。1件目は63,584ポイントの出会い系の投稿でした。
 
 理由はカタログを見ればわかります。`reddit/search`の対象期間は直近1か月に固定されており、`sort=top`はスコア順に並べ替えます。5語のフレーズは、いずれか1語が一致すれば投稿にマッチします。その結果、Reddit全体でその月に最もスコアが高かった投稿のうち、たまたま「stuck」や「getting」を含むものが返されます。
 
-17:35:11（SGT）に、同じフレーズを`sort=relevance`で送信しました。10件すべてに「vacuum」が含まれ、そのうち2件は5語すべてを含んでいました。つまり、APIは正しく動作していました。問題はモデルが選んだパラメータです。
+17:35:11（UTC+8）に、同じフレーズを`sort=relevance`で送信しました。10件すべてに「vacuum」が含まれ、そのうち2件は5語すべてを含んでいました。つまり、APIは正しく動作していました。問題はモデルが選んだパラメータです。
 
 チャットであれば、おかしな結果を見て修正できます。スケジュールされたタスクでは誰も確認しないため、モデルが毎週的外れな投稿に料金を払い続けるおそれがあります。そのため、ステップ2では`sort`を固定し、2〜3語のキーワードフレーズを使う必要があります。また、レポートには呼び出しごとに返された行数と一致した行数を記載させる必要があります。そうすれば、その週のデータに問題があったかどうかが一目でわかります。
 
 ![横棒グラフ。7回の呼び出しについて、キーワードに一致した結果の件数を示しています。一致とは、キーワードのすべての語がタイトルまたは本文に含まれることを指します。robot vacuum（newest）：25件中22件。Roborock：25件中18件。robot vacuum mop：25件中6件。password manager：25件中12件。Dreame：25件中3件（ティール色）。robot vacuum keeps getting stuck（relevance）：10件中2件。同じフレーズをtopで検索したもの（MCPの呼び出し）：10件中0件（ティール色）。サブタイトルには、ブランド名Dreameは「dream」のように検索されること、長いフレーズをtopで検索するとサイト全体のその月のトップ投稿が返されることが書かれています。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/fig-05-relevance.ja.light.svg)
 
-もう1本のティール色のバーは、ロボット掃除機ブランドのDreameです。17:31:36（SGT）の時点で、25件の結果のうちDreameに関するものは3件だけでした。残りはr/Dreamsの夢に関する投稿や小説の広告でした。検索が「Dreame」をdreamという単語のように扱ったためです。一般的な単語に見えない名前のRoborockは、25件中18件とはるかに良い結果でした。ブランド名が一般的な英単語に似ている場合、キーワード検索の結果はノイズだらけになります。`reddit/subreddit_posts`でブランド独自のコミュニティを指定するか（Dreameにはr/Dreame_Techがあります）、キーワードにカテゴリーを表す語を加えてください。
+もう1本のティール色のバーは、ロボット掃除機ブランドのDreameです。17:31:36（UTC+8）の時点で、25件の結果のうちDreameに関するものは3件だけでした。残りはr/Dreamsの夢に関する投稿や小説の広告でした。検索が「Dreame」をdreamという単語のように扱ったためです。一般的な単語に見えない名前のRoborockは、25件中18件とはるかに良い結果でした。ブランド名が一般的な英単語に似ている場合、キーワード検索の結果はノイズだらけになります。`reddit/subreddit_posts`でブランド独自のコミュニティを指定するか（Dreameにはr/Dreame_Techがあります）、キーワードにカテゴリーを表す語を加えてください。
 
 ## データツールが承認を求める理由：25個のツールのアノテーション
 
 ![当社APIの実際のレスポンスのスクリーンショット（ダークなコードカード）。リクエストはメソッドtools/listを指定したPOST https://api.everyinfra.com/mcpです。レスポンスは200で、25個のツールのうち3個が表示されています。everyinfra_list_capabilitiesのannotationsはreadOnlyHint true、openWorldHint false、destructiveHint falseです。everyinfra_call_apiはreadOnlyHint false、openWorldHint true、destructiveHint trueで、ティール色の枠で囲まれています。everyinfra_searchも同じ値で、同じくティール色の枠で囲まれています。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/img-api-tools.webp)
 
-*実際のtools/listレスポンス：どちらのデータツールも読み取り専用とはマークされていません。2026年10月26日17:23（SGT）に取得、キー不要* [EveryInfra MCPレスポンス](https://api.everyinfra.com/mcp)
+*実際のtools/listレスポンス：どちらのデータツールも読み取り専用とはマークされていません。2026年10月26日17:23（UTC+8）に取得、キー不要* [EveryInfra MCPレスポンス](https://api.everyinfra.com/mcp)
 
 MCP仕様では、各ツールにいくつかのアノテーションを付けられます。[2025-11-25版仕様のToolAnnotations定義](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations)によると、`readOnlyHint`がtrueの場合はツールが環境を変更しないことを意味し、デフォルトはfalseです。`destructiveHint`はツールが読み取り専用でない場合にのみ意味を持ち、デフォルトはtrueです。`openWorldHint`は、ツールが外部の不特定のエンティティとやり取りすることを意味し、デフォルトはtrueです。[OpenAIのプラグインドキュメント](https://developers.openai.com/plugins/plan/tools)では、ツールが状態を変更できない場合にのみ`readOnlyHint`をtrueに設定するよう求めています。
 
@@ -264,13 +264,13 @@ Output:
 If a call fails or is blocked: do not retry with other parameters. List its platform, action, and params in the appendix, then continue.
 ```
 
-ステップ5は、レーダーの中で最も時間がかかる部分です。17:33から17:41（SGT）に実行した6回の`reddit/comments`呼び出しは、中央値が22.2秒、最も遅いもので43.4秒でした。ChatGPTは、1回のツール呼び出しのタイムアウトを公開していません。参考になるのは[CodexのMCP設定](https://learn.chatgpt.com/docs/extend/mcp)で、`tool_timeout_sec`のデフォルトは60秒です。当社のカタログでは、同期呼び出しに85秒の上限を設けています。それを超える場合は、リクエストボディに`"mode": "async"`を追加し、`everyinfra_get_job`で結果を取得してください。
+ステップ5は、レーダーの中で最も時間がかかる部分です。17:33から17:41（UTC+8）に実行した6回の`reddit/comments`呼び出しは、中央値が22.2秒、最も遅いもので43.4秒でした。ChatGPTは、1回のツール呼び出しのタイムアウトを公開していません。参考になるのは[CodexのMCP設定](https://learn.chatgpt.com/docs/extend/mcp)で、`tool_timeout_sec`のデフォルトは60秒です。当社のカタログでは、同期呼び出しに85秒の上限を設けています。それを超える場合は、リクエストボディに`"mode": "async"`を追加し、`everyinfra_get_job`で結果を取得してください。
 
 ![機能ごとに、1回の呼び出しにかかる秒数を示した範囲ドットチャート。点は中央値、線は最速から最遅までの範囲。quora/questions：7回、中央値9.7秒。reddit/comments：6回、中央値22.2秒（ティール）、最遅43.4秒。reddit/search：8回、中央値6.4秒。reddit/subreddit_posts：2回、中央値30.2秒。85秒の破線は、カタログにおける同期呼び出しの上限を示します。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/fig-07-latency.ja.light.svg)
 
 ## 今週の実データによるサンプルレポート
 
-良いレポートの形を示すため、サンプルを手作業で作成しました。17:31から17:41（SGT）の実行で取得した、r/PasswordManagersの週間トップ投稿20件、2つのコメントスレッド、Quoraから取得したデータを使っています。ChatGPTが書いたものではありません。週次レポートに含めるべき内容と、各行から実際の投稿をたどれる必要があることを示しています。
+良いレポートの形を示すため、サンプルを手作業で作成しました。17:31から17:41（UTC+8）の実行で取得した、r/PasswordManagersの週間トップ投稿20件、2つのコメントスレッド、Quoraから取得したデータを使っています。ChatGPTが書いたものではありません。週次レポートに含めるべき内容と、各行から実際の投稿をたどれる必要があることを示しています。
 
 | セクション | 項目（コメント数） | 根拠 |
 | --- | --- | --- |
@@ -313,7 +313,7 @@ ChatGPT自体の費用は別にかかり、週単位の金額に換算するこ�
 
 今回のテストでは、4種類の「データなし」に遭遇しました。4つとも費用は$0ですが、スケジュールタスクへの影響はそれぞれ異なります。
 
-![当社APIから返された実際のレスポンス2件のスクリーンショット（ダークテーマのコードカード）。上段：POST /api/v1/social、reddit/comments、2026年10月26日17:37:57 SGT。ステータスは429で、retry-afterヘッダーの値は3です。エラーコードはrate_limitedです。メッセージには、このAPIキー固有の上限である毎分10リクエストを超えたため、3秒後に再試行するよう記載されています。reasonはkey_limitで、retry_after 3はティール色の枠で囲まれています。limitは10、retryableはtrue、max_retriesは3で、next_stepsには課金されていないことが記載されています。下段：過去1週間のRoborockに関するquora/questions、17:32:51 SGT。ステータスは200で、countは0です。billingではchargedがfalseで、charged_usd 0.0とreason empty_result_refundedがティール色の枠で囲まれています。返金ステータスはsucceededで、100クレジットが返還されました。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/img-api-429-empty.webp)
+![当社APIから返された実際のレスポンス2件のスクリーンショット（ダークテーマのコードカード）。上段：POST /api/v1/social、reddit/comments、2026年10月26日17:37:57 UTC+8。ステータスは429で、retry-afterヘッダーの値は3です。エラーコードはrate_limitedです。メッセージには、このAPIキー固有の上限である毎分10リクエストを超えたため、3秒後に再試行するよう記載されています。reasonはkey_limitで、retry_after 3はティール色の枠で囲まれています。limitは10、retryableはtrue、max_retriesは3で、next_stepsには課金されていないことが記載されています。下段：過去1週間のRoborockに関するquora/questions、17:32:51 UTC+8。ステータスは200で、countは0です。billingではchargedがfalseで、charged_usd 0.0とreason empty_result_refundedがティール色の枠で囲まれています。返金ステータスはsucceededで、100クレジットが返還されました。](https://everyinfra.com/articles/chatgpt-scheduled-tasks-demand-radar/img-api-429-empty.webp)
 
 *課金されない2つのケース：レート制限（429）と空の結果（自動返金）。2026年10月26日の実際の呼び出し* [EveryInfra APIのレスポンス](https://api.everyinfra.com/openapi.json)
 
@@ -321,7 +321,7 @@ ChatGPT自体の費用は別にかかり、週単位の金額に換算するこ�
 | --- | --- | --- | --- |
 | 認証情報なし | RESTは401 `missing_key`、MCPは認証情報の渡し方を説明する読みやすいエラーを返す（10月26日に確認。11月4日以降は、URLの`?key=`も401） | $0 | 認証の期限切れや、コネクタが古い`?key=`付きURLのままの場合でも、モデルは黙って失敗せず、明確なエラーを読み取れます。コネクタを削除してログインし直してください |
 | 誤ったパラメータ | `sort: "latest"`は`allowed`リスト付きで422、`sort: "newst"`は`did_you_mean: ["newest"]`付きで422を返します | $0 | モデルは修正できますが、厳密なプロンプトならここに至ることはありません |
-| レート制限 | SGT 17:37:57以降に429レスポンスが4回、`retry_after`は3秒、`limit`は1分あたり10 | $0 | 同じ時間帯に、他のセッションが同じテストキーを使用していました。モデルに数秒待機させてから再試行させる |
+| レート制限 | UTC+8 17:37:57以降に429レスポンスが4回、`retry_after`は3秒、`limit`は1分あたり10 | $0 | 同じ時間帯に、他のセッションが同じテストキーを使用していました。モデルに数秒待機させてから再試行させる |
 | 空の結果 | `quora/questions`でRoborockを検索、1週間で0件、`empty_result_refunded` | $0 | 「今週は新しい質問なし」と記載する。失敗ではない |
 
 1点だけ補足があります。今回4回レート制限に達したのは、ほかのセッションが同じテスト用キーを同時に使っていたためです。1分あたり10回という制限はこのキー個別の設定で、本番用キーの制限ではありません。[OpenAPIドキュメント](https://api.everyinfra.com/openapi.json)では、アカウントのレート制限は1分あたり60リクエストとされています。
@@ -356,7 +356,7 @@ ChatGPT自体の費用は別にかかり、週単位の金額に換算するこ�
 
 テストログにもそのとおり記録しました。そこで、SGTで18:21:02から18:21:52に2回目の再実行を行いました。初回から46.1〜50.0分後で、基準を満たしています。追加の6回の呼び出しにかかった費用は$0.003336です。これを含めると、テスト全体は38リクエスト、うち課金対象28件で、合計$0.019733でした。
 
-| 呼び出し | 初回実行（SGT） | 件数：初回→再実行1→再実行2 | 再実行2で新規 | 再実行2で消失 |
+| 呼び出し | 初回実行（UTC+8） | 件数：初回→再実行1→再実行2 | 再実行2で新規 | 再実行2で消失 |
 | --- | --- | --- | --- | --- |
 | `reddit/search`「robot vacuum」、newest、25件 | 17:31:05 | 25 → 25 → 25 | 1（セール情報の投稿） | 1（最も古いもの） |
 | `reddit/subreddit_posts` r/RobotVacuums、top、past_week、100件 | 17:32:11 | 100 → 24 → 100 | 1（3.8 cmの敷居に関する新しい質問） | 1（その週のトップ投稿） |
@@ -437,9 +437,9 @@ SGTの17:35:46に、このリクエストはその週の投稿20件を30.2秒で
 
 **ChatGPTのスケジュールタスクの上限（chatgpt scheduled tasks limit）は？** プランによって異なります。アクティブなタスク数は、FreeとGoが3件、Plusが5件、BusinessとEduが10件、ProとEnterpriseが15件です。有料プランでは1時間ごとの繰り返しが可能で、Freeは最大1日1回です。イベントトリガー型のタスクは、すべて合わせて1時間あたり最大30回、1日あたり最大720回実行できます。出典：検索候補「chatgpt scheduled tasks limit」、[ヘルプセンター](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)。
 
-**読み取り専用と示されていないEveryInfraのデータツールを、ChatGPTから呼び出せますか？** はい。OpenAIの開発者ガイドによると、ChatGPTは読み取りツールと書き込みツールの両方に対応しています。`readOnlyHint`のないツールは書き込みアクションとして扱われ、書き込みアクションにはデフォルトで承認が必要です。各チャットで最初に呼び出すと確認が表示され、許可を選択すると、そのチャットではその選択を記憶させることができます。新しいチャットでは再度確認されます。スケジュールタスクでは承認する人がいないため、タスクは一時停止します。スケジュールを設定する前に、通常のチャットでタスクを一度手動で実行してください。出典：[Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server)、当社が2026年10月26日17:23および20:04（SGT）に取得した`tools/list`の結果。
+**読み取り専用と示されていないEveryInfraのデータツールを、ChatGPTから呼び出せますか？** はい。OpenAIの開発者ガイドによると、ChatGPTは読み取りツールと書き込みツールの両方に対応しています。`readOnlyHint`のないツールは書き込みアクションとして扱われ、書き込みアクションにはデフォルトで承認が必要です。各チャットで最初に呼び出すと確認が表示され、許可を選択すると、そのチャットではその選択を記憶させることができます。新しいチャットでは再度確認されます。スケジュールタスクでは承認する人がいないため、タスクは一時停止します。スケジュールを設定する前に、通常のチャットでタスクを一度手動で実行してください。出典：[Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server)、当社が2026年10月26日17:23および20:04（UTC+8）に取得した`tools/list`の結果。
 
-**ChatGPTでEveryInfraを使う場合、どの認証方式を選べばよいですか？** OAuthを選び、接続URLに`https://api.everyinfra.com/mcp/all`を入力して、画面の案内に従いEveryInfraにログインしてください。キーの入力は不要です。以前の「No authentication」でキーをURLの`?key=`に含める方法は2026-11-04に停止し、401を返します。旧方式で追加したコネクタは削除してから追加し直してください。ログイン経由の接続は設定内容を確認しただけで、ChatGPT上ではまだ動作確認が取れていません。出典：本記事の2026年11月8日22:20（SGT）の検証、[認証に関する開発者ページ](https://developers.openai.com/plugins/build/auth)。
+**ChatGPTでEveryInfraを使う場合、どの認証方式を選べばよいですか？** OAuthを選び、接続URLに`https://api.everyinfra.com/mcp/all`を入力して、画面の案内に従いEveryInfraにログインしてください。キーの入力は不要です。以前の「No authentication」でキーをURLの`?key=`に含める方法は2026-11-04に停止し、401を返します。旧方式で追加したコネクタは削除してから追加し直してください。ログイン経由の接続は設定内容を確認しただけで、ChatGPT上ではまだ動作確認が取れていません。出典：本記事の2026年11月8日22:20（UTC+8）の検証、[認証に関する開発者ページ](https://developers.openai.com/plugins/build/auth)。
 
 **週次の需要レーダーにかかる費用は？** 10回のAPI呼び出し料金は週あたり$0.007226で、年間では約$0.38です。結果が空の場合は返金されます。ChatGPTのプラン料金やWorkの利用量は、これとは別にかかります。出典：2026年10月26日時点の[機能カタログ](https://api.everyinfra.com/api/v1/social/catalog)の`price_usd`の値をもとにした当社の計算。実際の請求額もカタログと一致しました。
 
@@ -494,10 +494,10 @@ SGTの17:35:46に、このリクエストはその週の投稿20件を30.2秒で
 1. 「スケジュールタスクで作業を自動化する」、Claude Code Docs、<https://code.claude.com/docs/en/routines>
 1. 「ChatGPT Scheduled Tasks: What They Are and How to Use Them」、Zapier、2026年9月2日（二次情報）、<https://zapier.com/blog/chatgpt-scheduled-tasks/>
 1. 「ChatGPT MCP: Connect MCP Servers to ChatGPT」、AnythingMCP、2026年9月25日（二次情報）、<https://anythingmcp.com/guides/clients/chatgpt>
-1. EveryInfra機能カタログ、2026年10月26日17:22（SGT）閲覧、<https://api.everyinfra.com/api/v1/social/catalog>
-1. EveryInfra OpenAPIドキュメント、2026年10月26日17:42（SGT）閲覧、<https://api.everyinfra.com/openapi.json>
+1. EveryInfra機能カタログ、2026年10月26日17:22（UTC+8）閲覧、<https://api.everyinfra.com/api/v1/social/catalog>
+1. EveryInfra OpenAPIドキュメント、2026年10月26日17:42（UTC+8）閲覧、<https://api.everyinfra.com/openapi.json>
 1. r/PasswordManagersのコミュニティページ、<https://www.reddit.com/r/PasswordManagers/>
-1. 「カスタムMCPサーバーを追加する」（セクション「ツール呼び出しの確認と承認」）、OpenAI Developers、2026年10月26日20:05（SGT）閲覧、<https://developers.openai.com/api/docs/guides/custom-mcp-server>
+1. 「カスタムMCPサーバーを追加する」（セクション「ツール呼び出しの確認と承認」）、OpenAI Developers、2026年10月26日20:05（UTC+8）閲覧、<https://developers.openai.com/api/docs/guides/custom-mcp-server>
 
 ---
 

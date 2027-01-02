@@ -10,12 +10,12 @@ published: true
 
 Shopee Open Platformは、承認済みストアの商品、注文、在庫を管理するセラーやソフトウェアベンダー向けです。Affiliate APIは、アフィリエイトリンクを作成する承認済みパブリッシャー向けです。従量課金APIは、ストアの同意やログインCookieなしで、競合の公開価格、評価、ショップ指標、レビューを返します。全10エンドポイントは[ShopeeスクレイピングAPI](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)のページで確認できます。[ChatGPTによるShopeeと1688のリサーチ](https://everyinfra.com/ja/blog/chatgpt-agent-shopee-weekly-product-research?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)や[9か国の価格差テスト](https://everyinfra.com/ja/blog/cross-market-price-gap?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)もご覧ください。
 
-2026年12月14日00:20〜00:27（SGT）に、3つのルートすべてを次のとおり検証しました。
+2026年12月14日00:20〜00:27（UTC+8）に、3つのルートすべてを次のとおり検証しました。
 
 1. Shopee Open Platformのガイド6本、商品・注文のリファレンス、ポリシー通知、2026年9月30日の認可期限切れに関する通知を確認しました。
 1. ShopeeのGitHubリポジトリ4件について、コミット、READMEのルール、ライセンスを調査しました。スクレイパー3件のうち2件にはライセンスファイルがなく、1件はSMSログインのCookieが必要です。
-1. 00:20〜00:21（SGT）に、EveryInfraに対して有料のShopee呼び出しを6回と、HTTP 422のテストを1回実行しました。合計費用は$0.028376で、422エラーの課金は$0でした。
-1. 00:24〜00:26（SGT）に`youtube/search`を2回、`youtube/transcript`を6回呼び出しました（$0.002668）。対象は、Affiliate APIのチケットやCookieを扱った実際のチュートリアルです。
+1. 00:20〜00:21（UTC+8）に、EveryInfraに対して有料のShopee呼び出しを6回と、HTTP 422のテストを1回実行しました。合計費用は$0.028376で、422エラーの課金は$0でした。
+1. 00:24〜00:26（UTC+8）に`youtube/search`を2回、`youtube/transcript`を6回呼び出しました（$0.002668）。対象は、Affiliate APIのチケットやCookieを扱った実際のチュートリアルです。
 1. カタログ料金を用いて、東南アジアのセラーのワークフローを30日あたり$13.24でモデル化しました。従量課金APIでは実行できないタスクも挙げています。
 
 > **要点**
@@ -32,7 +32,7 @@ Shopee Open Platformは、承認済みストアの商品、注文、在庫を管
 
 ## あなたのプロジェクトに合うShopeeスクレイピングAPIのルートは？
 
-ShopeeスクレイピングAPI選びは、1つの問いから始まります。必要なのは自社ストアの非公開データか、それとも競合の公開データかです。2026年12月14日（00:14〜00:27 SGT）に、Shopeeの公式ガイド、GitHubリポジトリ4件、開発者向けチュートリアル、EveryInfraのライブ[`catalog?compact=1`](https://api.everyinfra.com/api/v1/social/catalog?compact=1)出力を確認しました。
+ShopeeスクレイピングAPI選びは、1つの問いから始まります。必要なのは自社ストアの非公開データか、それとも競合の公開データかです。2026年12月14日（00:14〜00:27 UTC+8）に、Shopeeの公式ガイド、GitHubリポジトリ4件、開発者向けチュートリアル、EveryInfraのライブ[`catalog?compact=1`](https://api.everyinfra.com/api/v1/social/catalog?compact=1)出力を確認しました。
 
 | 評価基準 | Shopee Open Platform（公式） | Shopee Affiliate Open API（公式） | GitHubのオープンソースプロジェクト | 他社の従量課金サービス | EveryInfra |
 | --- | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ GitHubには公開リポジトリがありますが、2026年12月14日に4つ�
 
 [プロジェクトA](https://github.com/charlie0227/crawler_shopee/commits)、[プロジェクトB](https://github.com/warifp/Shopee-Scrape/commits)、[プロジェクトC](https://github.com/paulodarosa/shopee-scraper/commits)、[プロジェクトD](https://github.com/bcat95/shopee-aff/commits)のコミットログからは、3つの隠れたコストが見えてきます。
 
-第1に、セッションの脆さです。プロジェクトAは2026年11月24日にプッシュがあったものの、mainブランチの履歴は2018年から2022年にかけてのSeleniumの修正に集中しています。READMEでは、初回実行時に対話式のパスワードログインとSMS認証が必要で、セッションは`cookie.pkl`に保存されます。30件の商品を一度だけ取得する用途なら問題ありません。しかし、無人で複数の国を対象に実行するcronジョブは、Cookieの期限切れ、ブラウザドライバーのバージョンのずれ、認証プロンプトの再表示によって停止します。シンガポール時間00:24に行ったYouTube検索でも、ヘッドレスサーバーではなく手動のブラウザツールに頼る[中国語のShopee解説動画](https://www.youtube.com/watch?v=2HbmbnsAVxo)が見つかりました。
+第1に、セッションの脆さです。プロジェクトAは2026年11月24日にプッシュがあったものの、mainブランチの履歴は2018年から2022年にかけてのSeleniumの修正に集中しています。READMEでは、初回実行時に対話式のパスワードログインとSMS認証が必要で、セッションは`cookie.pkl`に保存されます。30件の商品を一度だけ取得する用途なら問題ありません。しかし、無人で複数の国を対象に実行するcronジョブは、Cookieの期限切れ、ブラウザドライバーのバージョンのずれ、認証プロンプトの再表示によって停止します。UTC+800:24に行ったYouTube検索でも、ヘッドレスサーバーではなく手動のブラウザツールに頼る[中国語のShopee解説動画](https://www.youtube.com/watch?v=2HbmbnsAVxo)が見つかりました。
 
 第2に、コードの陳腐化です。プロジェクトBは2021年8月24日以降コードがプッシュされておらず、プロジェクトCも2023年10月15日で更新が止まっています。ShopeeのストアフロントのJSONエンドポイントやDOMセレクタは、地域ごとに繰り返し変更されます。今回、これらのリポジトリをデプロイしたり、リクエスト成功率を計測したりはしていません。オープンソースのスクリプトを検討するチームは、まず本番以外の商品1件で現在の互換性をテストすべきです。
 
@@ -122,7 +122,7 @@ GitHubには公開リポジトリがありますが、2026年12月14日に4つ�
 
 ### EveryInfra：呼び出しごとの料金を公開した利用可能なShopee機能10種
 
-シンガポール時間2026年12月14日に確認したEveryInfraの[完全カタログ](https://api.everyinfra.com/api/v1/social/catalog)と[簡易カタログ](https://api.everyinfra.com/api/v1/social/catalog?compact=1)では、Shopeeに`available=true`の機能が10種掲載されています。パラメータの詳細な仕様は、[Shopee Scraper API](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)のページに記載されています。
+UTC+82026年12月14日に確認したEveryInfraの[完全カタログ](https://api.everyinfra.com/api/v1/social/catalog)と[簡易カタログ](https://api.everyinfra.com/api/v1/social/catalog?compact=1)では、Shopeeに`available=true`の機能が10種掲載されています。パラメータの詳細な仕様は、[Shopee Scraper API](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)のページに記載されています。
 
 | 機能 | 用途 | 主なパラメータ | 呼び出しあたり（USD） | 1,000呼び出しあたり（USD） | 課金単位と備考 | 実地テスト結果（12月14日） |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ GitHubには公開リポジトリがありますが、2026年12月14日に4つ�
 
 ## Shopee APIを6回実際に呼び出したら何が返ってきたのか
 
-2026年12月14日00:20:07〜00:21:43（SGT）に、環境変数で渡したAPIキーを使い、`https://api.everyinfra.com/api/v1/social`へ7件の同期リクエストを送信しました。内訳は、有効なShopeeの呼び出し6件と、無効な国コードによる422エラーのテスト1件です。また00:24:16〜00:26:21（SGT）には、調査用に`youtube/search`を2件、`youtube/transcript`を6件呼び出しました。15件の呼び出し全体の費用は$0.031044（Shopeeが$0.028376、YouTubeが$0.002668で、字幕のない動画4件は$0）でした。
+2026年12月14日00:20:07〜00:21:43（UTC+8）に、環境変数で渡したAPIキーを使い、`https://api.everyinfra.com/api/v1/social`へ7件の同期リクエストを送信しました。内訳は、有効なShopeeの呼び出し6件と、無効な国コードによる422エラーのテスト1件です。また00:24:16〜00:26:21（UTC+8）には、調査用に`youtube/search`を2件、`youtube/transcript`を6件呼び出しました。15件の呼び出し全体の費用は$0.031044（Shopeeが$0.028376、YouTubeが$0.002668で、字幕のない動画4件は$0）でした。
 
 ```bash
 # Example 1: Search Singapore storefront (use limit=20 in production to fill the billing block)
@@ -167,9 +167,9 @@ curl -s https://api.everyinfra.com/api/v1/social \
   -d '{"platform":"shopee","action":"product_detail","params":{"url":"https://shopee.sg/product/1628256721/56357710696"}}'
 ```
 
-次の表は、Shopeeへのすべてのリクエストについて、正確なシンガポール時間（SGT）、パラメータ、HTTPステータス、ペイロードサイズ、課金額（USD）を記録したものです。
+次の表は、Shopeeへのすべてのリクエストについて、正確なUTC+8、パラメータ、HTTPステータス、ペイロードサイズ、課金額（USD）を記録したものです。
 
-| タイムスタンプ（SGT） | 機能 | 主なパラメータ | HTTP | 返却されたペイロード | charged_usd |
+| タイムスタンプ（UTC+8） | 機能 | 主なパラメータ | HTTP | 返却されたペイロード | charged_usd |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 00:20:07 | `shopee/search` | `keyword="phone case"`、`country="sg"`、`limit=5` | 200 | シンガポールの商品5件（SGD） | $0.006403 |
 | 2026-12-14 00:20:21 | `shopee/search` | `keyword="kemeja pria"`、`country="id"`、`limit=5` | 200 | インドネシアの商品5件（IDR） | $0.006403 |
@@ -183,20 +183,20 @@ curl -s https://api.everyinfra.com/api/v1/social \
 
 ### 発見1：マーケットによって通貨の桁数とlocationフィールドが異なる
 
-00:20:07（SGT）に[Shopee Singapore](https://shopee.sg/)（`country: "sg"`）で`"phone case"`を検索すると、小数点付きのシンガポールドル（SGD）建ての商品が5件返されました。価格はSGD 4.07、4.25、5.88から59.99、72.49までで、17.8倍の開きがあります。5件中3件には`location: "Overseas"`が含まれていましたが、2件（SGD 59.99のQuad Lockのケースと、SGD 4.25のケース）には`location`がありませんでした。
+00:20:07（UTC+8）に[Shopee Singapore](https://shopee.sg/)（`country: "sg"`）で`"phone case"`を検索すると、小数点付きのシンガポールドル（SGD）建ての商品が5件返されました。価格はSGD 4.07、4.25、5.88から59.99、72.49までで、17.8倍の開きがあります。5件中3件には`location: "Overseas"`が含まれていましたが、2件（SGD 59.99のQuad Lockのケースと、SGD 4.25のケース）には`location`がありませんでした。
 
-その14秒後の00:20:21（SGT）にShopee Indonesia（`country: "id"`）で`"kemeja pria"`（メンズシャツ）を検索すると、整数のルピア（IDR）建ての商品が5件返されました。価格はRp 39,500、Rp 57,620、Rp 145,000からRp 200,000、Rp 219,000までで、5.5倍の開きがあります。こちらでは5件中3件で`location`がインドネシアの具体的な都市名（`KOTA PEKALONGAN`、`KOTA SURAKARTA (SOLO)`、`KOTA JAKARTA PUSAT`）となり、2件では欠落していました。複数マーケットのデータを扱うデータウェアハウスでは、元の価格と併せて通貨コードを保存し、小数と整数の表記を区別したうえで、`location`列にnullを許容する必要があります。
+その14秒後の00:20:21（UTC+8）にShopee Indonesia（`country: "id"`）で`"kemeja pria"`（メンズシャツ）を検索すると、整数のルピア（IDR）建ての商品が5件返されました。価格はRp 39,500、Rp 57,620、Rp 145,000からRp 200,000、Rp 219,000までで、5.5倍の開きがあります。こちらでは5件中3件で`location`がインドネシアの具体的な都市名（`KOTA PEKALONGAN`、`KOTA SURAKARTA (SOLO)`、`KOTA JAKARTA PUSAT`）となり、2件では欠落していました。複数マーケットのデータを扱うデータウェアハウスでは、元の価格と併せて通貨コードを保存し、小数と整数の表記を区別したうえで、`location`列にnullを許容する必要があります。
 
-| 検索呼び出し（2026-12-14 SGT） | 市場 | 通貨 | 最低／最高価格 | 価格差 | `location`の有無 |
+| 検索呼び出し（2026-12-14 UTC+8） | 市場 | 通貨 | 最低／最高価格 | 価格差 | `location`の有無 |
 | --- | --- | --- | --- | --- | --- |
 | `phone case`（`00:20:07`） | `sg` | SGD（小数点以下2桁） | 4.07 / 72.49 | 17.8× | 3/5（`Overseas`） |
 | `kemeja pria`（`00:20:21`） | `id` | IDR（整数） | 39,500 / 219,000 | 5.5× | 3/5（都市名） |
 
-![2026年12月14日00:20（SGT）に実際にshopee/searchを呼び出して得た上位5件の価格を並べた横棒グラフ。左のパネルはシンガポールのphone caseの価格（SGD）：4.07、4.25、5.88、59.99（追跡対象のQuad Lock商品をティール色で強調）、72.49で、17.8倍の幅。右のパネルはインドネシアのkemeja priaの価格（IDR）：39,500、57,620、145,000、200,000、219,000で、5.5倍の幅。各パネルはそれぞれの通貨の軸を使用している。](https://everyinfra.com/articles/shopee-data-api-recommendation/fig-04-search-price-dist-bar.en.light.svg)
+![2026年12月14日00:20（UTC+8）に実際にshopee/searchを呼び出して得た上位5件の価格を並べた横棒グラフ。左のパネルはシンガポールのphone caseの価格（SGD）：4.07、4.25、5.88、59.99（追跡対象のQuad Lock商品をティール色で強調）、72.49で、17.8倍の幅。右のパネルはインドネシアのkemeja priaの価格（IDR）：39,500、57,620、145,000、200,000、219,000で、5.5倍の幅。各パネルはそれぞれの通貨の軸を使用している。](https://everyinfra.com/articles/shopee-data-api-recommendation/fig-04-search-price-dist-bar.en.light.svg)
 
 ### 発見2：エンドポイント間でSGD 0.10の価格差と表示されない販売数
 
-シンガポールの最初の商品（`https://shopee.sg/product/1628256721/56357710696`）を使い、`shopee/product_detail`、`shopee/reviews`、`shopee/shop_info`を53秒以内（00:20:34〜00:21:27 SGT）に連続して呼び出しました。4つのレスポンスを並べて比較すると、自動価格改定や商品スコアリングに直接影響する2つの癖が見えてきます。
+シンガポールの最初の商品（`https://shopee.sg/product/1628256721/56357710696`）を使い、`shopee/product_detail`、`shopee/reviews`、`shopee/shop_info`を53秒以内（00:20:34〜00:21:27 UTC+8）に連続して呼び出しました。4つのレスポンスを並べて比較すると、自動価格改定や商品スコアリングに直接影響する2つの癖が見えてきます。
 
 | フィールド／指標 | `shopee/search`（00:20:07） | `shopee/product_detail`（00:20:34） | `shopee/shop_info`の注目商品（00:21:27） | `shopee/reviews`（00:21:15） |
 | --- | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ curl -s https://api.everyinfra.com/api/v1/social \
 
 第2に、累計販売数は`shopee/search`にも`shopee/product_detail`にも含まれていませんでした。ショップ`1628256721`に対して`shopee/shop_info`（$0.000556）を呼び出すと、同じケースが`featured_product`として返され、`sold_count: 201`、`recent_sold_count: 58`、`liked_count: 62`が含まれていました。この$0.000556の呼び出しでは、ストアの開設日（`2025-09-09T06:31:45+00:00`）と最終アクティビティ（`2026-12-13T16:11:43+00:00`）も取得できました。さらに、高評価256件に対し低評価6件（好評率97.7%）、応答率82%（平均応答時間10,779秒、約3.0時間）、キャンセル率0%という情報も得られました。週1回の`shopee/shop_info`の取得を加えれば、競合ストアの健全性を最小限のコストで確認できます。
 
-![2026年12月14日00:20:34および00:21:27（SGT）に取得したEveryInfraのライブJSONレスポンスのスクリーンショット。shopee/product_detailとshopee/shop_infoを比較し、価格59.89 SGDと59.99 SGD、sold_count 201、recent_sold_count 58、billing.charged_usdをティール色の枠で強調し、アカウント残高フィールドはマスクしています。](https://everyinfra.com/articles/shopee-data-api-recommendation/img-api-response-screenshot.webp)
+![2026年12月14日00:20:34および00:21:27（UTC+8）に取得したEveryInfraのライブJSONレスポンスのスクリーンショット。shopee/product_detailとshopee/shop_infoを比較し、価格59.89 SGDと59.99 SGD、sold_count 201、recent_sold_count 58、billing.charged_usdをティール色の枠で強調し、アカウント残高フィールドはマスクしています。](https://everyinfra.com/articles/shopee-data-api-recommendation/img-api-response-screenshot.webp)
 
 *シンガポールの同一出品に対するshopee/product_detail（SGD 59.89）とshopee/shop_info（SGD 59.99、sold_count 201）のライブJSONの比較。* [EveryInfra APIレスポンスのスクリーンショット](https://api.everyinfra.com/api/v1/social/catalog)
 
@@ -239,7 +239,7 @@ curl -s https://api.everyinfra.com/api/v1/social \
 
 ### 検証結果3：レビュー本文は20件中1件と少ないが、SKUバリエーションから実需が見える
 
-00:21:15（SGT）に、`shopee/reviews`は1ページ目で20件のレビューを返しました（`has_more: true`、全56件のうち2ページ目を取得するための`next_page_token`付き）。この20件の全フィールドを確認すると、東南アジアのマーケットプレイスにおけるレビューの重要な構造上の特徴が見えてきます。
+00:21:15（UTC+8）に、`shopee/reviews`は1ページ目で20件のレビューを返しました（`has_more: true`、全56件のうち2ページ目を取得するための`next_page_token`付き）。この20件の全フィールドを確認すると、東南アジアのマーケットプレイスにおけるレビューの重要な構造上の特徴が見えてきます。
 
 | レビューサンプルの属性（20件、2026-10-28〜2026-12-13） | 件数 | 割合 | 分析における実務上のポイント |
 | --- | --- | --- | --- |
@@ -253,9 +253,9 @@ curl -s https://api.everyinfra.com/api/v1/social \
 
 20件のサンプルのうち、`text`フィールドを含むレビューは、2026-10-29に写真3枚と動画1本付きで投稿された1件だけでした。残る19件には本文がなかったため、テキスト分析には複数ページの取得が必要です。`variant`、`sku_id`、`posted_at`を追跡すると、2026-11-20から2026-12-13まで毎週新しいレビューが投稿されていることがわかります。2026-12-02から2026-12-13の間には10件のレビューが投稿され（2026-12-03に2件、2026-12-09に2件）、iPhone 18モデルが40%を占めました。
 
-これらの数値を、19秒後（00:21:34 SGT、$0.000556）に呼び出した`shopee/trending_searches`と照合しました。シンガポールの1位は`iPhone 18 Pro Max`で、`Apple Airpods Pro 3`（2位）、`Owala Water Bottle 24oz`（3位）、`Kodak Slidetag`（4位）が続きました。5位から10位は`iPhone Duo`、`Apple Flagship`、`Clothes For Women`、`Suede Shoes`、`16 Pro Max Phone`、`Baggy Pants`でした。上位10語のうち6語が電子機器とApple製品です。ランキングの順位とレビューの`variant`の比率を組み合わせれば仕入れの参考指標になりますが、このサンプルはレビュー20件のみが対象です。
+これらの数値を、19秒後（00:21:34 UTC+8、$0.000556）に呼び出した`shopee/trending_searches`と照合しました。シンガポールの1位は`iPhone 18 Pro Max`で、`Apple Airpods Pro 3`（2位）、`Owala Water Bottle 24oz`（3位）、`Kodak Slidetag`（4位）が続きました。5位から10位は`iPhone Duo`、`Apple Flagship`、`Clothes For Women`、`Suede Shoes`、`16 Pro Max Phone`、`Baggy Pants`でした。上位10語のうち6語が電子機器とApple製品です。ランキングの順位とレビューの`variant`の比率を組み合わせれば仕入れの参考指標になりますが、このサンプルはレビュー20件のみが対象です。
 
-| 順位 | トレンドキーワード（`sg`、00:21:34 SGT） | カテゴリ分類 |
+| 順位 | トレンドキーワード（`sg`、00:21:34 UTC+8） | カテゴリ分類 |
 | --- | --- | --- |
 | 1 | `iPhone 18 Pro Max` | 電子機器／Apple |
 | 2 | `Apple Airpods Pro 3` | 電子機器／Apple |
@@ -268,11 +268,11 @@ curl -s https://api.everyinfra.com/api/v1/social \
 | 9 | `16 Pro Max Phone` | 電子機器／Apple |
 | 10 | `Baggy Pants` | ファッション |
 
-![2026年12月14日00:21:15（SGT）に取得したshopee/reviewsのライブデータ20件における、SKUバリエーションのシリーズ別横棒グラフ。iPhone 18シリーズが8件（40%、ティールで強調：6 Pro Maxが6件、Proが2件）で最多、続いてiPhone 15シリーズが4件（20%）、iPhone 17シリーズが3件（15%）、iPhone 16シリーズが2件（10%）、iPhone 14シリーズが2件（10%）、iPhone 11シリーズが1件（5%）。サブタイトルには、レビュー本文を含むのは20件中1件のみと注記されています。](https://everyinfra.com/articles/shopee-data-api-recommendation/fig-05-reviews-variant-share-bar.en.light.svg)
+![2026年12月14日00:21:15（UTC+8）に取得したshopee/reviewsのライブデータ20件における、SKUバリエーションのシリーズ別横棒グラフ。iPhone 18シリーズが8件（40%、ティールで強調：6 Pro Maxが6件、Proが2件）で最多、続いてiPhone 15シリーズが4件（20%）、iPhone 17シリーズが3件（15%）、iPhone 16シリーズが2件（10%）、iPhone 14シリーズが2件（10%）、iPhone 11シリーズが1件（5%）。サブタイトルには、レビュー本文を含むのは20件中1件のみと注記されています。](https://everyinfra.com/articles/shopee-data-api-recommendation/fig-05-reviews-variant-share-bar.en.light.svg)
 
 ### 発見4：無効なcountryの入力はHTTP 422で停止し、課金は$0
 
-00:21:43（SGT）に`shopee/search`へ`"country": "xx"`を送信したところ、[IETF RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110)に従ってHTTP 422が返されました。レスポンスは`invalid_value`で、課金は$0、さらに`allowed`配列が含まれていました。メッセージは`` `country` must be one of: br, cl, co, id, mx, my, ph, sg, th, tw, vn (got 'xx') ``です。この11コードは、東南アジアの6市場（`id`、`my`、`ph`、`sg`、`th`、`vn`）、台湾（`tw`）、中南米の4市場（`br`、`cl`、`co`、`mx`）をカバーしています。本番環境のワーカーはHTTP 422をリトライ不可のクライアント側バグとして扱い、バックオフ付きリトライはHTTP 429のレート制限に限定してください。
+00:21:43（UTC+8）に`shopee/search`へ`"country": "xx"`を送信したところ、[IETF RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110)に従ってHTTP 422が返されました。レスポンスは`invalid_value`で、課金は$0、さらに`allowed`配列が含まれていました。メッセージは`` `country` must be one of: br, cl, co, id, mx, my, ph, sg, th, tw, vn (got 'xx') ``です。この11コードは、東南アジアの6市場（`id`、`my`、`ph`、`sg`、`th`、`vn`）、台湾（`tw`）、中南米の4市場（`br`、`cl`、`co`、`mx`）をカバーしています。本番環境のワーカーはHTTP 422をリトライ不可のクライアント側バグとして扱い、バックオフ付きリトライはHTTP 429のレート制限に限定してください。
 
 | HTTPステータス | トリガー | 課金結果 | 推奨されるクライアント側の対応 |
 | --- | --- | --- | --- |
@@ -451,7 +451,7 @@ Shopee Open Platformの場合は、`open.shopee.com`でアカウントを作成�
 
 完全なスキーマは[ShopeeスクレイピングAPI](https://everyinfra.com/ja/shopee-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で確認でき、料金は[料金](https://everyinfra.com/app?ref=c1-zenn-legacy-b3&utm_source=zenn&utm_medium=syndication)で比較できます。[APIマーケット](https://everyinfra.com/ja/market?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)では126のプラットフォームを一覧でき、AIでの構成は[MCPサーバー](https://everyinfra.com/ja/mcp-server?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)で確認できます。越境ECの販売者は[1688スクレイピングAPI](https://everyinfra.com/ja/alibaba1688-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)、[TaobaoスクレイピングAPI](https://everyinfra.com/ja/taobao-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)、[JDスクレイピングAPI](https://everyinfra.com/ja/jd-api?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)もあわせてご覧ください。エンドツーエンドのワークフローについては、[ChatGPTによるShopeeの週次商品リサーチ](https://everyinfra.com/ja/blog/chatgpt-agent-shopee-weekly-product-research?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)と[マーケット間の価格差検証](https://everyinfra.com/ja/blog/cross-market-price-gap?utm_source=zenn&utm_medium=syndication&utm_campaign=os1-ab)をご覧ください。
 
-検証について：Shopee Open Platformのガイド（4、12、16、20、229、718）、APIドキュメント、ポリシーに関するお知らせ、Seller Education Hub、Affiliateポータルを確認しました。あわせて、Seaの2026年第3四半期の開示資料、4つのGitHubリポジトリ、GitHubのライセンス関連ドキュメント、MCPおよびIETFの仕様、シンガポールのPDPA、中国の法令、EveryInfraのカタログも確認しています。Shopeeへの実際の呼び出し7件とYouTubeの調査用呼び出し8件は、すべて2026年12月14日（00:20〜00:26 SGT）に実行しました。本記事はAIの支援を受けて執筆し、一次情報と生のペイロードをもとに当社チームがファクトチェックを行っています。
+検証について：Shopee Open Platformのガイド（4、12、16、20、229、718）、APIドキュメント、ポリシーに関するお知らせ、Seller Education Hub、Affiliateポータルを確認しました。あわせて、Seaの2026年第3四半期の開示資料、4つのGitHubリポジトリ、GitHubのライセンス関連ドキュメント、MCPおよびIETFの仕様、シンガポールのPDPA、中国の法令、EveryInfraのカタログも確認しています。Shopeeへの実際の呼び出し7件とYouTubeの調査用呼び出し8件は、すべて2026年12月14日（00:20〜00:26 UTC+8）に実行しました。本記事はAIの支援を受けて執筆し、一次情報と生のペイロードをもとに当社チームがファクトチェックを行っています。
 
 ## 参考文献
 

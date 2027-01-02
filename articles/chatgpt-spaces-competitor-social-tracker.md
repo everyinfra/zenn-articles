@@ -10,7 +10,7 @@ published: true
 この記事は [EveryInfra ブログ](https://everyinfra.com/ja/blog/chatgpt-spaces-competitor-social-tracker) からの転載です（原文が正本です）。
 :::
 
-OpenAIはChatGPT Spaceのページを「常に最新に保たれる」ページとして打ち出しています。しかし自社のドキュメントには、Keep Updatedは「リリース時点では利用できない」とあり、毎週更新するにはスケジュールタスクかチームタスクが必要です（[Work with agents in Space](https://learn.chatgpt.com/codex/space/agents)）。2026-11-04のシンガポール時間00:16から00:33にかけて、EveryInfra経由でDuolingo、Babbel、BusuuのTikTok、X、Redditのデータを取得しました。週1回の取得は12回の呼び出しで、API料金は$0.006672、月あたり約$0.0289です。ページの内容が正しいかどうかを左右するのは、1回の呼び出しでどこまで過去にさかのぼれるかです。TikTokの動画50件では55〜272日前までさかのぼれますが、DuolingoのReddit検索1回では4.0時間前までしか届きません。
+OpenAIはChatGPT Spaceのページを「常に最新に保たれる」ページとして打ち出しています。しかし自社のドキュメントには、Keep Updatedは「リリース時点では利用できない」とあり、毎週更新するにはスケジュールタスクかチームタスクが必要です（[Work with agents in Space](https://learn.chatgpt.com/codex/space/agents)）。2026-11-04のUTC+800:16から00:33にかけて、EveryInfra経由でDuolingo、Babbel、BusuuのTikTok、X、Redditのデータを取得しました。週1回の取得は12回の呼び出しで、API料金は$0.006672、月あたり約$0.0289です。ページの内容が正しいかどうかを左右するのは、1回の呼び出しでどこまで過去にさかのぼれるかです。TikTokの動画50件では55〜272日前までさかのぼれますが、DuolingoのReddit検索1回では4.0時間前までしか届きません。
 
 > **要点**
 >
@@ -90,7 +90,7 @@ learn.chatgpt.comのガイド[Work with pages](https://learn.chatgpt.com/docs/sp
 
 ![learn.chatgpt.comにあるOpenAIのドキュメントページ「Work with agents in Space」の「Verify recurring work separately」セクションのスクリーンショット。青緑色の枠で2つの箇所を囲んでいます。1つ目の箇所には、Keep Updatedはリリース時点では利用できないこと、定期的な作業を設定するにはチャットでChatGPTにスケジュールの作成を依頼し、保存されたスケジュールを確認すること、ページや指示に書かれた実行間隔はタスクが存在する証拠にはならないことが書かれています。続く段落には、設定後にタスク、時刻、有効状態を確認し、その後、実際の実行1回分とページ上の結果を確認するよう書かれています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/img-doc-keep-updated.webp)
 
-*OpenAIドキュメントのスクリーンショット（シンガポール時間2026-11-04 00:30に取得）。青緑色の枠は当社が追加したものです* [learn.chatgpt.com、Work with agents in Space](https://learn.chatgpt.com/codex/space/agents)
+*OpenAIドキュメントのスクリーンショット（UTC+82026-11-04 00:30に取得）。青緑色の枠は当社が追加したものです* [learn.chatgpt.com、Work with agents in Space](https://learn.chatgpt.com/codex/space/agents)
 
 「ページは常に最新の状態に保たれる」という説明は慎重に受け止めてください。製品ページには「接続したツールからページを常に最新の状態に保てる」とあります（[Space product page](https://chatgpt.com/features/space/)）。一方、同じドキュメント群にあるエージェントのガイドははっきりと書いています。Keep Updatedはリリース時点では利用できません。
 
@@ -119,7 +119,7 @@ TikTokで固定動画を除外する理由は何でしょうか。私たちの�
 
 ## データ：4つの機能、パラメータ、料金
 
-トラッカーは4つの機能に加え、Redditのコミュニティ用にもう1つの機能を使います。シンガポール時間の2026-11-04 00:16にカタログを確認したところ、5つすべてが`available: true`で、料金は1回の呼び出しあたり$0.000556でした（[カタログ](https://api.everyinfra.com/api/v1/social/catalog)は無料で閲覧できます）。課金は呼び出しごとで、1回の呼び出しで最大`max_limit`行が返ります。行数によって料金は変わりません。失敗した呼び出しや結果が空の呼び出しには料金がかかりません。
+トラッカーは4つの機能に加え、Redditのコミュニティ用にもう1つの機能を使います。UTC+8の2026-11-04 00:16にカタログを確認したところ、5つすべてが`available: true`で、料金は1回の呼び出しあたり$0.000556でした（[カタログ](https://api.everyinfra.com/api/v1/social/catalog)は無料で閲覧できます）。課金は呼び出しごとで、1回の呼び出しで最大`max_limit`行が返ります。行数によって料金は変わりません。失敗した呼び出しや結果が空の呼び出しには料金がかかりません。
 
 | 機能 | 必須 | 便利なオプション | 1回あたりの上限 | 料金 | 用途 |
 | --- | --- | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ TikTokで固定動画を除外する理由は何でしょうか。私たちの�
 ChatGPTを使わずにテストするには、curlでAPIを呼び出します。APIキーはリクエストヘッダーに入れ、コードリポジトリには絶対にコミットしないでください。
 
 ```bash
-# Example: Babbel's newest 50 TikTok videos (real call at 00:18 Singapore time, 2026-11-04, charged_usd 0.000556)
+# Example: Babbel's newest 50 TikTok videos (real call at 00:18 UTC+8, 2026-11-04, charged_usd 0.000556)
 curl -s https://api.everyinfra.com/api/v1/social \
   -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
   -H "Content-Type: application/json" \
@@ -164,7 +164,7 @@ curl -s https://api.everyinfra.com/api/v1/social \
 
 Proに関する記述は、ヘルプセンターの記事12584461にあるFAQ「Are apps and full MCP beta available to Pro users?」に基づいています。ProユーザーはApps SDKでアプリを構築できます。フルMCPは現時点でBusinessとEnterprise/Eduのみで利用できます。Proユーザーは、読み取り（read）と取得（fetch）の権限でカスタムMCPサーバーに接続できます。これは、データツールに設定されたアノテーションと矛盾します。
 
-シンガポール時間00:16に、`https://api.everyinfra.com/mcp`へ無料の`tools/list`リクエストを1回送信しました。現行エンドポイントの10個のツールのうち、データツール`everyinfra_call_api`は`readOnlyHint: false`、`destructiveHint: true`、`openWorldHint: true`となっています。MCP仕様では、`readOnlyHint`はツールが環境を変更しないことを意味します（[MCP spec, ToolAnnotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations)）。データを取得しても、TikTok上では何も変わりません。
+UTC+800:16に、`https://api.everyinfra.com/mcp`へ無料の`tools/list`リクエストを1回送信しました。現行エンドポイントの10個のツールのうち、データツール`everyinfra_call_api`は`readOnlyHint: false`、`destructiveHint: true`、`openWorldHint: true`となっています。MCP仕様では、`readOnlyHint`はツールが環境を変更しないことを意味します（[MCP spec, ToolAnnotations](https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations)）。データを取得しても、TikTok上では何も変わりません。
 
 ただし、呼び出すたびに残高から料金が差し引かれるため、当社のサーバーはこのツールを読み取り専用として指定していません。OpenAIの記述から、Proではデータを呼び出すたびに承認を求められる可能性が高いと推測しています。スケジュールされたタスクがこの確認で止まるかどうかはドキュメントに記載がなく、ChatGPT上でも検証していません。
 
@@ -172,11 +172,11 @@ Proに関する記述は、ヘルプセンターの記事12584461にあるFAQ「
 
 OAuthはバージョン2.1を使用します。ChatGPTはClient ID Metadata Document（CIMD）で自身を識別でき、サーバーは所定のURLでOAuth設定を公開します。そのため、ChatGPTには「APIキーをヘッダーに貼り付ける」ための欄がありません。従来の回避策は、「認証なし」を選び、キーを`?key=`付きのURLに含める方法でした。
 
-この方法は現在使えません。2026-11-04のシンガポール時間00:28に、URLにキーを含めて`tools/call`を送信したところ、サーバーは401を返しました。メッセージは「The EveryInfra API key in this connector's URL (?key=) stopped working on 2026-11-04」でした。
+この方法は現在使えません。2026-11-04のUTC+800:28に、URLにキーを含めて`tools/call`を送信したところ、サーバーは401を返しました。メッセージは「The EveryInfra API key in this connector's URL (?key=) stopped working on 2026-11-04」でした。
 
 メッセージには新しいURLが2つ示されていました。キーをヘッダーで渡す`https://api.everyinfra.com/mcp`と、サインインを使う`https://api.everyinfra.com/mcp/all`です。この401では料金は発生しませんでした。ChatGPTはキーをヘッダーに入れてくれないため、ChatGPTで使えるのは2つ目のURLだけです。
 
-シンガポール時間00:28から00:29にかけて、`/mcp/all`のサインイン設定を確認しました。3回のリクエストはいずれも無料でした。まず、認証情報なしで送った`initialize`は401を返しました。`WWW-Authenticate`ヘッダーには`resource_metadata`のURLが含まれていました。これは、MCPの認可仕様が求める検出方法です（[MCP authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)）。
+UTC+800:28から00:29にかけて、`/mcp/all`のサインイン設定を確認しました。3回のリクエストはいずれも無料でした。まず、認証情報なしで送った`initialize`は401を返しました。`WWW-Authenticate`ヘッダーには`resource_metadata`のURLが含まれていました。これは、MCPの認可仕様が求める検出方法です（[MCP authorization](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)）。
 
 次に、そのURLは[RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)で定義された保護リソースメタデータを返します。このメタデータは、認可サーバーとして`https://auth.everyinfra.com/oidc`を指定し、`data:call`、`search:call`、`account:read`、`offline_access`などのスコープを列挙しています（[メタデータ](https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all)）。最後に、OpenIDの構成情報には`client_id_metadata_document_supported: true`とあり、`offline_access`も記載されています。PKCEでは`S256`のみを受け付けます。
 
@@ -205,7 +205,7 @@ Authentication: OAuth (ChatGPT identifies itself with CIMD; sign in to EveryInfr
 
 ## 実際の1往復：ChatGPTが送るリクエストと返ってくるレスポンス
 
-ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標準的なMCPの`tools/call`リクエストが送信されます。2026-11-04のシンガポール時間00:29に、同じリクエストを`https://api.everyinfra.com/mcp/all`に送信しました。今回は当社側のキーを使いましたが、OAuthで接続した場合もツールとレスポンスは同じです。リクエストの内容は、DuolingoのTikTok最新動画10件の取得です。レスポンスは16.78秒で返り、`charged_usd`は0.000556でした。
+ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標準的なMCPの`tools/call`リクエストが送信されます。2026-11-04のUTC+800:29に、同じリクエストを`https://api.everyinfra.com/mcp/all`に送信しました。今回は当社側のキーを使いましたが、OAuthで接続した場合もツールとレスポンスは同じです。リクエストの内容は、DuolingoのTikTok最新動画10件の取得です。レスポンスは16.78秒で返り、`charged_usd`は0.000556でした。
 
 ```text
 {"jsonrpc":"2.0","id":7,"method":"tools/call",
@@ -214,7 +214,7 @@ ChatGPTがプラグイン経由で当社のサーバーを呼び出すと、標�
                         "params":{"username":"duolingo","sort":"newest","limit":10}}}}
 ```
 
-![EveryInfraのAPIから返された実際のレスポンスのスクリーンショットで、ダークテーマのコードカードとして表示されています。最上段には、POST https://api.everyinfra.com/mcp/all、tools/call、00:29:28 SGT、16.78秒、24,746バイトと表示されています。リクエスト部分には、everyinfra_call_apiがplatform tiktok、action user_videos、username duolingo、sort newest、limit 10で呼び出されている様子が示されています。レスポンスの抜粋にはcount 10と表示されています。1件目は2025-06-10に投稿された固定表示の動画で、is_pinnedがtrue、再生回数は390万回です。2件目は2026-11-02の投稿で、再生回数は116,800、いいね数は8,274です。注記には残り8件（各35フィールド）とあり、課金欄にはcharged_usd 0.000556と表示されています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/img-api-response.webp)
+![EveryInfraのAPIから返された実際のレスポンスのスクリーンショットで、ダークテーマのコードカードとして表示されています。最上段には、POST https://api.everyinfra.com/mcp/all、tools/call、00:29:28 UTC+8、16.78秒、24,746バイトと表示されています。リクエスト部分には、everyinfra_call_apiがplatform tiktok、action user_videos、username duolingo、sort newest、limit 10で呼び出されている様子が示されています。レスポンスの抜粋にはcount 10と表示されています。1件目は2025-06-10に投稿された固定表示の動画で、is_pinnedがtrue、再生回数は390万回です。2件目は2026-11-02の投稿で、再生回数は116,800、いいね数は8,274です。注記には残り8件（各35フィールド）とあり、課金欄にはcharged_usd 0.000556と表示されています。](https://everyinfra.com/articles/chatgpt-spaces-competitor-social-tracker/img-api-response.webp)
 
 *実際のMCPレスポンスのスクリーンショット：「newest」の1件目は1年以上前のピン留め動画* [EveryInfra MCPレスポンス](https://api.everyinfra.com/mcp/all)
 
@@ -260,7 +260,7 @@ Counting rules:
 Output: update only the "This week" table and the three-line weekly summary; put the raw rows in a subpage named after this week's date
 ```
 
-なぜ「1回ずつ呼び出す」のでしょうか。このテストで使ったキーは1分あたり10回まで呼び出せます。1ラウンド目では、シンガポール時間の00:17:48と00:17:55に429が返されました。どちらのレスポンスにも`retry_after: 12`と「Nothing was charged」が含まれていました。ChatGPTは1つのタスク内で複数のツール呼び出しを同時に送ることがあります。同じ1分間に12回呼び出すと、レート制限に達します。
+なぜ「1回ずつ呼び出す」のでしょうか。このテストで使ったキーは1分あたり10回まで呼び出せます。1ラウンド目では、UTC+8の00:17:48と00:17:55に429が返されました。どちらのレスポンスにも`retry_after: 12`と「Nothing was charged」が含まれていました。ChatGPTは1つのタスク内で複数のツール呼び出しを同時に送ることがあります。同じ1分間に12回呼び出すと、レート制限に達します。
 
 ## テスト1：1回の呼び出しでどこまで遡れるか
 
@@ -286,13 +286,13 @@ Output: update only the "This week" table and the three-line weekly summary; put
 
 この結果には限界があります。サンプルは11月3日から4日にかけての1回分の取得で、週末やローンチの週は異なるはずです。23件は、キーワードに一致しない投稿を除いた残りで、カタログにも件数は`limit`を下回ることがあると書かれています。それでも傾向は変わりません。同じ機能でも、小さなブランドでは大きなブランドの50倍の期間をカバーできます。ブランドごとに呼び出し回数を設定し、すべてのブランドに同じ手順を当てはめないでください。
 
-Duolingoについては、ブランドのコミュニティに切り替えました。シンガポール時間の00:28に、`reddit/subreddit_posts`でr/duolingoの今週のトップ25投稿を取得しました（`sort: top`、`date_range: past_week`）。1回の呼び出しで、2026-10-27から2026-11-02（UTC）までの6.1日間をカバーしました。25件の投稿のコメント数は合計1,528件で、トップ投稿は2026-10-29のもので、1,615件のアップボートを獲得していました。ここから、ブランド自身のコミュニティで今週何が議論されているかがわかります。ブランド名を挙げた人の数よりも有用で、呼び出しも1回で済みます。
+Duolingoについては、ブランドのコミュニティに切り替えました。UTC+8の00:28に、`reddit/subreddit_posts`でr/duolingoの今週のトップ25投稿を取得しました（`sort: top`、`date_range: past_week`）。1回の呼び出しで、2026-10-27から2026-11-02（UTC）までの6.1日間をカバーしました。25件の投稿のコメント数は合計1,528件で、トップ投稿は2026-10-29のもので、1,615件のアップボートを獲得していました。ここから、ブランド自身のコミュニティで今週何が議論されているかがわかります。ブランド名を挙げた人の数よりも有用で、呼び出しも1回で済みます。
 
 BabbelとBusuuではこの変更は不要です。1回の検索で、Babbelは9.1日、Busuuは15.6日をカバーします。最も古い行はそれぞれ2026-10-25と2026-10-19（UTC）のものです。1週間を超えているため、`reddit/search`を1回呼び出すだけで直近7日間の言及をすべて数えられます。Babbelは17件、Busuuは9件でした。
 
 そのため、週次のレシピではブランドごとにRedditの機能を使い分けます。Duolingoにはコミュニティのトップ一覧、BabbelとBusuuには検索を使います。各ブランドのReddit呼び出しは1回のままなので、合計は12回に収まります。2つの機能は数えている対象が異なります。これらのRedditの行を直接比較しないでください。各行がどちらの種類かをメモに記載してください。
 
-英語圏のチームであれば、1回の呼び出しを割く価値のあるコミュニティがもう1つあります。シンガポール時間の00:33に、このカテゴリの総合フォーラムであるr/languagelearningで今週のトップ25投稿を取得しました。1回の呼び出しで2026-10-27から2026-11-03（UTC）までの6.6日間をカバーし、コメント数は合計732件、トップ投稿のアップボート数は481件でした。カテゴリのスレッドからは、特定のブランドに直接向けた話題でないときに、ユーザーがどのアプリを比較しているかがわかります。トラッカーにこのコミュニティ用の行を1つ追加し、トップ投稿のタイトルに登場するブランドをChatGPTに列挙させてください。
+英語圏のチームであれば、1回の呼び出しを割く価値のあるコミュニティがもう1つあります。UTC+8の00:33に、このカテゴリの総合フォーラムであるr/languagelearningで今週のトップ25投稿を取得しました。1回の呼び出しで2026-10-27から2026-11-03（UTC）までの6.6日間をカバーし、コメント数は合計732件、トップ投稿のアップボート数は481件でした。カテゴリのスレッドからは、特定のブランドに直接向けた話題でないときに、ユーザーがどのアプリを比較しているかがわかります。トラッカーにこのコミュニティ用の行を1つ追加し、トップ投稿のタイトルに登場するブランドをChatGPTに列挙させてください。
 
 ## テスト2：TikTokのピン留め動画、丸められた数値、is_ad
 
@@ -308,7 +308,7 @@ BabbelとBusuuではこの変更は不要です。1回の検索で、Babbelは9.
 
 私たちは何も丸めていません。TikTokはWeb上で「3.9M」と表示しており、再生数もその形で届きます。その結果、数百万回再生の動画は100,000単位でしか変化しません。
 
-シンガポール時間の00:16と00:29に、同じ動画のデータを取得しました。13分間で再生回数は2.4Mから2.5Mに増えました。これでは50,000回増えたのか140,000回増えたのか判別できません。別の動画は116,100から116,800に増えており、こちらは明確に700回増えています。そのため、タスクの指示では「1%未満の変化は横ばいとみなす」としています。
+UTC+8の00:16と00:29に、同じ動画のデータを取得しました。13分間で再生回数は2.4Mから2.5Mに増えました。これでは50,000回増えたのか140,000回増えたのか判別できません。別の動画は116,100から116,800に増えており、こちらは明確に700回増えています。そのため、タスクの指示では「1%未満の変化は横ばいとみなす」としています。
 
 3つ目の発見は`is_ad`です。Duolingoは50本中42本が`is_ad: true`で、Babbelは0本、Busuuは1本でした。カタログではこのフィールドを「動画が広告かどうか」と説明しています。ブランド自身の動画にこのフラグが付いている場合、よくある理由は、同じ動画が有料広告としても配信されたことです。動画ごとの理由は確認していません。そのため、トラッカーではこれを備考列として表示し、再生数の調整には使っていません。
 
@@ -368,7 +368,7 @@ Babbelの23件は19のコミュニティからのもので、ブランド自身�
 
 ## 1週目のトラッカー
 
-以下は、上記のルールに基づいて2026-11-04に実施したラウンドのメイン表です。すべての数値は、このラウンドで実際に行った呼び出しから得たものです。「直近7日間」は、各呼び出し時点のシンガポール時間を基準にさかのぼって数えています。
+以下は、上記のルールに基づいて2026-11-04に実施したラウンドのメイン表です。すべての数値は、このラウンドで実際に行った呼び出しから得たものです。「直近7日間」は、各呼び出し時点のUTC+8を基準にさかのぼって数えています。
 
 | ブランド | プラットフォーム | フォロワー数 | 新規投稿（7日間） | 表示回数の中央値（7日間） | 直近50件の中央値 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -411,7 +411,7 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 
 ## エラーと課金：429、422、401は課金されません
 
-今回の21リクエストのうち、4件は課金されませんでした。いずれもシンガポール時間の00:17〜00:29に発生したもので、生のレスポンスはすべて保存してあります。00:17:48と00:17:55の429の2件は、テスト用キーに設定された1分あたり10回のレート制限によるものです。どちらも`retry_after: 12`を返しました。約4分後の00:21:57と00:22:11に再試行したところ、2件とも成功し、通常どおり課金されました。
+今回の21リクエストのうち、4件は課金されませんでした。いずれもUTC+8の00:17〜00:29に発生したもので、生のレスポンスはすべて保存してあります。00:17:48と00:17:55の429の2件は、テスト用キーに設定された1分あたり10回のレート制限によるものです。どちらも`retry_after: 12`を返しました。約4分後の00:21:57と00:22:11に再試行したところ、2件とも成功し、通常どおり課金されました。
 
 00:28:29の422の1件は意図的なもので、`sort`に`latest`を指定しました。レスポンスには許可された値`newest`、`oldest`、`popular`が示され、`did_you_mean`として`newest`が提示され、「Nothing was charged」と記載されていました。00:28の401の1件は、前述したURLにキーを含めたMCP呼び出しです。
 
@@ -519,8 +519,8 @@ Proにはティアに応じて月$100〜$500が付与されます。Businessに�
 1. MCP仕様、Authorization、バージョン2025-11-25、https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization
 1. RFC 9728、OAuth 2.0 Protected Resource Metadata、IETF、2025-04、https://datatracker.ietf.org/doc/html/rfc9728
 1. OAuth Client ID Metadata Document (draft-03)、IETF、2026-11-02、https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/
-1. EveryInfraデータカタログ、シンガポール時間2026-11-04 00:16閲覧、https://api.everyinfra.com/api/v1/social/catalog
-1. EveryInfra /mcp/allの保護リソースメタデータ、シンガポール時間2026-11-04 00:28閲覧、https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all
+1. EveryInfraデータカタログ、UTC+82026-11-04 00:16閲覧、https://api.everyinfra.com/api/v1/social/catalog
+1. EveryInfra /mcp/allの保護リソースメタデータ、UTC+82026-11-04 00:28閲覧、https://api.everyinfra.com/.well-known/oauth-protected-resource/mcp/all
 1. EveryInfra OpenAPI仕様、2026-11-04閲覧、https://api.everyinfra.com/openapi.json
 1. DevDay 2026 Recap、OpenAI、2026-09-29、https://openai.com/index/devday-2026-recap/
 1. ChatGPT Space製品ページ、OpenAI、2026-11-04閲覧、https://chatgpt.com/features/space/

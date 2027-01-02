@@ -10,7 +10,7 @@ published: true
 この記事は [EveryInfra ブログ](https://everyinfra.com/ja/blog/gpt-6-1-sol-structured-outputs-review-tagging) からの転載です（原文が正本です）。
 :::
 
-私たちの試算では、GPT-6.1 Solを使うと、1,000件のレビューに1ドル未満でタグを付けられます。前提は、strictモードのJSON Schema出力とBatch APIを使い、レビュー1件あたりの推論トークン数を約50とすることです。モデルは実際には実行していないため、この数値は試算です。費用を左右するのはデータではなく、リクエストのまとめ方です。2026-11-06の00:16から00:25（SGT）にかけて、EveryInfraのデータAPIを実際に7回呼び出しました。
+私たちの試算では、GPT-6.1 Solを使うと、1,000件のレビューに1ドル未満でタグを付けられます。前提は、strictモードのJSON Schema出力とBatch APIを使い、レビュー1件あたりの推論トークン数を約50とすることです。モデルは実際には実行していないため、この数値は試算です。費用を左右するのはデータではなく、リクエストのまとめ方です。2026-11-06の00:16から00:25（UTC+8）にかけて、EveryInfraのデータAPIを実際に7回呼び出しました。
 
 ロボット掃除機のアプリ2つ（RoborockとiRobot）のGoogle Playレビューを400件、さらにレビュー動画1本についたTikTokコメントを12件取得しました。支払った金額は合計$0.003334です。各呼び出しで実際に返された件数から計算すると、レビュー1,000件あたりのデータ料金はGoogle Playが$0.006945、TikTokが$0.046704です。
 
@@ -77,7 +77,7 @@ Batchの行を詳しく見ます。[料金ページ](https://developers.openai.c
 
 ![OpenAI開発者ドキュメントのStructured Outputsガイドのスクリーンショット。ティール色の枠が「Objects have limitations on nesting depth and size」から「additionalProperties: false must always be set in objects」までの部分を囲んでいます。本文には、スキーマのオブジェクトプロパティは最大5000個、ネストは最大10階層と書かれています。すべてのプロパティ名、定義名、enum値、const値の文字列長の合計は120,000文字を超えられません。enum値はスキーマ全体で最大1000個です。値が250個を超える単一の文字列enumでは、enum値の文字数の合計を15,000文字以下にする必要があります。すべてのオブジェクトでadditionalPropertiesをfalseに設定する必要があり、その後に天気のサンプルスキーマが続きます。](https://everyinfra.com/articles/gpt-6-1-sol-structured-outputs-review-tagging/img-doc-limits.webp)
 
-*スクリーンショット：OpenAI Structured Outputsガイド、2026-11-06（SGT）に取得。ティール色の枠は当社が追加しました。* [OpenAI開発者ドキュメント「Structured model outputs」](https://developers.openai.com/api/docs/guides/structured-outputs)
+*スクリーンショット：OpenAI Structured Outputsガイド、2026-11-06（UTC+8）に取得。ティール色の枠は当社が追加しました。* [OpenAI開発者ドキュメント「Structured model outputs」](https://developers.openai.com/api/docs/guides/structured-outputs)
 
 ティール色の枠内の4項目はサイズの制限です。枠の外にも、スキーマの書き方に関する厳格なルールがガイドに書かれています。
 
@@ -178,7 +178,7 @@ strictモードはこれをサポートしていません。スキーマでは�
 
 ## EveryInfraでレビューを取得する：実際に1回リクエストしてレスポンスを受け取るまで
 
-レビューの取得には、EveryInfraのデータエンドポイント`POST /api/v1/social`を使いました。リクエストボディでプラットフォーム、アクション、パラメータを指定します。最初の呼び出しの前に、2026-11-06 00:15（SGT）に無料の[機能カタログ](https://api.everyinfra.com/api/v1/social/catalog)を読み、各レビュー機能の料金、パラメータ、レスポンスフィールドを確認しました。
+レビューの取得には、EveryInfraのデータエンドポイント`POST /api/v1/social`を使いました。リクエストボディでプラットフォーム、アクション、パラメータを指定します。最初の呼び出しの前に、2026-11-06 00:15（UTC+8）に無料の[機能カタログ](https://api.everyinfra.com/api/v1/social/catalog)を読み、各レビュー機能の料金、パラメータ、レスポンスフィールドを確認しました。
 
 - `google_play/reviews`は1回の呼び出しあたり$0.001389です。同期呼び出しで最大200件を返します。`language`と`sort`を指定できます。
 - `tiktok/comments`は1回の呼び出しあたり$0.000556です。動画URLを指定します。
@@ -195,19 +195,19 @@ curl -s https://api.everyinfra.com/api/v1/social \
        "params":{"app_id":"com.roborock.smart","language":"en","sort":"newest","limit":200}}'
 ```
 
-このリクエストは2026-11-06 00:20:08（SGT）に送信し、9.45秒でHTTP 200が返りました。`count`は200、`pagination.stop_reason`は`depth_limit`、`has_more`はfalseでした。課金額は$0.001389です。
+このリクエストは2026-11-06 00:20:08（UTC+8）に送信し、9.45秒でHTTP 200が返りました。`count`は200、`pagination.stop_reason`は`depth_limit`、`has_more`はfalseでした。課金額は$0.001389です。
 
 各レビューには`id`、`text`、`score`、`thumbs_up`、`reply_text`、`reply_at`、`app_version`、`posted_at`などのフィールドがあり、カタログの`response_fields`リストと一致します。レスポンスには投稿者名とアバターのフィールドも含まれますが、タグ付けには不要なため、モデルへのリクエストを作成する前に削除しました。
 
-![実際のAPIレスポンスのスクリーンショットです。ダークカードの上部にPOST https://api.everyinfra.com/api/v1/socialが表示され、00:20:08 SGT、HTTP 200、9.45秒と記されています。その下はリクエストボディで、platformがgoogle_play、actionがreviews、paramsはapp_idがcom.roborock.smart、languageがen、sortがnewest、limitが200です。さらにその下にレスポンスの一部があり、countが200、paginationはpageが1、has_moreがfalse、stop_reasonがdepth_limitです。レビューが2件、短縮表示されています。星2のレビューは、前回のアップデート以降マップがめちゃくちゃになったという内容です。星3のレビューは、アプリがSamsungの折りたたみスマートフォンの画面比率に対応していないという内容です。残りの198件は表示されていないという注記があります。下部のティール色のボックスには課金情報としてcharged true、charged_usd 0.001389が表示されています。](https://everyinfra.com/articles/gpt-6-1-sol-structured-outputs-review-tagging/img-api-response.webp)
+![実際のAPIレスポンスのスクリーンショットです。ダークカードの上部にPOST https://api.everyinfra.com/api/v1/socialが表示され、00:20:08 UTC+8、HTTP 200、9.45秒と記されています。その下はリクエストボディで、platformがgoogle_play、actionがreviews、paramsはapp_idがcom.roborock.smart、languageがen、sortがnewest、limitが200です。さらにその下にレスポンスの一部があり、countが200、paginationはpageが1、has_moreがfalse、stop_reasonがdepth_limitです。レビューが2件、短縮表示されています。星2のレビューは、前回のアップデート以降マップがめちゃくちゃになったという内容です。星3のレビューは、アプリがSamsungの折りたたみスマートフォンの画面比率に対応していないという内容です。残りの198件は表示されていないという注記があります。下部のティール色のボックスには課金情報としてcharged true、charged_usd 0.001389が表示されています。](https://everyinfra.com/articles/gpt-6-1-sol-structured-outputs-review-tagging/img-api-response.webp)
 
-*スクリーンショット：2026-11-06 00:20:08（SGT）の実際のgoogle_play/reviewsレスポンス。レビュー本文は省略し、投稿者フィールドは削除しています。ティール色のボックスは編集部で追加しました。* [EveryInfraの実際のAPIレスポンス](https://api.everyinfra.com/api/v1/social/catalog)
+*スクリーンショット：2026-11-06 00:20:08（UTC+8）の実際のgoogle_play/reviewsレスポンス。レビュー本文は省略し、投稿者フィールドは削除しています。ティール色のボックスは編集部で追加しました。* [EveryInfraの実際のAPIレスポンス](https://api.everyinfra.com/api/v1/social/catalog)
 
-呼び出しは00:16:42から00:24:27（SGT）までに合計7回行いました。各呼び出しを下の表にまとめています。同期の`tiktok/comments`呼び出しは90.21秒かかり、HTTP 200で12件を返しました。limit 200で行った`amazon/reviews`と`trustpilot/reviews`への同期呼び出し2回は85秒を超え、503タイムアウトとなり、課金はされませんでした。エラーメッセージには、`"mode":"async"`を使うか`limit`を小さくするよう書かれていました。Roborockの2製品に対する非同期の`amazon/reviews`ジョブ2件は成功したものの0件で、課金は返金されました。
+呼び出しは00:16:42から00:24:27（UTC+8）までに合計7回行いました。各呼び出しを下の表にまとめています。同期の`tiktok/comments`呼び出しは90.21秒かかり、HTTP 200で12件を返しました。limit 200で行った`amazon/reviews`と`trustpilot/reviews`への同期呼び出し2回は85秒を超え、503タイムアウトとなり、課金はされませんでした。エラーメッセージには、`"mode":"async"`を使うか`limit`を小さくするよう書かれていました。Roborockの2製品に対する非同期の`amazon/reviews`ジョブ2件は成功したものの0件で、課金は返金されました。
 
 ![ライブ呼び出しごとの取得件数を示す横棒グラフ。google_play/reviews Roborock：200件、$0.001389。google_play/reviews iRobot：200件、$0.001389。tiktok/comments（動画1本）：12件、$0.000556。amazon/reviews（非同期、2ジョブ）：0件、課金なし。503タイムアウト（2回）：0件、課金なし。Google Playの2本のバーはティール色。要点：412件のレビューの費用は$0.003334で、大半はGoogle Playから取得。](https://everyinfra.com/articles/gpt-6-1-sol-structured-outputs-review-tagging/fig-03-rows-per-call-bar.ja.light.svg)
 
-| 時刻（SGT） | 機能 | 結果 | クライアント側の計測時間 | 件数 | 課金額 |
+| 時刻（UTC+8） | 機能 | 結果 | クライアント側の計測時間 | 件数 | 課金額 |
 | --- | --- | --- | --- | --- | --- |
 | 00:16:42 | `amazon/reviews`（同期） | 503タイムアウト | 89.91 s | 0 | $0 |
 | 00:18:21 → 00:19:57 | `amazon/reviews`（非同期） | 成功、0件、返金済み | 送信2.08秒、約96秒で完了 | 0 | $0（課金後に返金） |
