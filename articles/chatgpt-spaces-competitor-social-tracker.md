@@ -170,7 +170,7 @@ UTC+800:16に、`https://api.everyinfra.com/mcp`へ無料の`tools/list`リク�
 
 このセクションで最も大きな変更点は認証です。開発者ガイド[ChatGPT Developer mode](https://developers.openai.com/api/docs/guides/developer-mode)には、MCPの認証方式としてOAuth、認証なし、混合の3つが挙げられています。混合とは、サインイン不要のツールとOAuthを使うツールが併存する方式です。詳細はApps SDKの[Authentication](https://developers.openai.com/apps-sdk/build/auth)ガイドに記載されています。
 
-OAuthはバージョン2.1を使用します。ChatGPTはClient ID Metadata Document（CIMD）で自身を識別でき、サーバーは所定のURLでOAuth設定を公開します。そのため、ChatGPTには「APIキーをヘッダーに貼り付ける」ための欄がありません。従来の回避策は、「認証なし」を選び、キーを`?key=`付きのURLに含める方法でした。
+OAuthはバージョン2.1（Dynamic Client Registration / RFC 7591）を使用します。サーバーは所定の`.well-known` URLでOAuthメタデータを公開します。そのため、ChatGPTには「APIキーをヘッダーに貼り付ける」ための欄がありません。従来の回避策は、「認証なし」を選び、キーを`?key=`付きのURLに含める方法でした。
 
 この方法は現在使えません。2026-11-04のUTC+800:28に、URLにキーを含めて`tools/call`を送信したところ、サーバーは401を返しました。メッセージは「The EveryInfra API key in this connector's URL (?key=) stopped working on 2026-11-04」でした。
 
@@ -182,14 +182,14 @@ UTC+800:28から00:29にかけて、`/mcp`のサインイン設定を確認し�
 
 `offline_access`スコープは、ChatGPTの要件に対応しています。ヘルプセンターによると、OAuthを使う場合、IDプロバイダーはリフレッシュトークンを発行する必要があります。OpenID Connectでは、`offline_access`をリクエストし、`scopes_supported`に記載します。リフレッシュトークンがないと、最初の認可の有効期限が切れた時点でChatGPTの接続が切れ、ユーザーが再度サインインしなければならない場合があります。
 
-CIMDはIETFのドラフトに由来し、2026-11-02にバージョン-03が公開されました（[IETF draft](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/)）。以下は、これらのドキュメントに基づく設定例です。ChatGPT上で実際に操作して確認したものではありません。
+OAuth 2.1のメタデータ発見と動的クライアント登録はIETF RFC 9728 / RFC 7591に基づきます。以下は、これらのドキュメントに基づく設定例です。ChatGPT上で実際に操作して確認したものではありません。
 
 ```text
 # Configuration example: ChatGPT web → Plugins → + → Add custom MCP server
 Name:           EveryInfra social data
 Description:    Public TikTok, X and Reddit data; each call billed at catalog price, failures free
 Connection:     https://api.everyinfra.com/mcp
-Authentication: OAuth (ChatGPT identifies itself with CIMD; sign in to EveryInfra and approve)
+Authentication: OAuth 2.1 (Dynamic Client Registration via /mcp/all; sign in to EveryInfra and approve)
 [x] I understand and want to continue
 → Create as a plugin → check the tools it finds (everyinfra_call_api, everyinfra_list_capabilities, everyinfra_get_job ...)
 
