@@ -141,7 +141,7 @@ cronの列は、Appleの開発者向けドキュメントに基づいていま�
 | America/Los_Angeles | 13:07 | 13:07 | 14:07 |
 | America/New_York | 10:07 | 10:07 | 11:07 |
 | Europe/London | 05:07 | 06:07 | 06:07 |
-| Asia/Singapore | 前日22:07 | 前日22:07 | 前日22:07 |
+| Asia/Tokyo | 前日21:07 | 前日21:07 | 前日21:07 |
 
 3つ目に、`/fire`エンドポイントには冪等キーがありません（[APIでルーティンをトリガーする](https://platform.claude.com/docs/en/api/claude-code/routines-fire)）。呼び出し側がリトライすると、エンドポイントはセッションをもう1つ作成します。各タスクが受け付けるfireは1時間あたり最大30回です。この上限を超えると、エンドポイントは`Retry-After`ヘッダー付きで`429 rate_limit_error`を返します。429というコード自体は[RFC 6585](https://www.rfc-editor.org/rfc/rfc6585)に由来します。エラーには標準のAnthropicエラーエンベロープが使われます（[Claude APIのエラー](https://platform.claude.com/docs/en/api/errors)）。
 

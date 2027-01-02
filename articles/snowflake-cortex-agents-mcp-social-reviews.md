@@ -199,18 +199,18 @@ $$;
 
 回収側も同じ構成です。`voc.raw.jobs`から未回収のジョブIDを読み取り、それぞれのステータスを問い合わせます。`running`または`finalizing`のジョブはスキップします。完了した結果は`voc.raw.api_responses`に書き込み、回収済みとしてマークします。私たちのテストでは、当初`running`だけを未完了として扱っていました。その結果、まだfinalizing中のジョブを1件、早すぎるタイミングで読み取ってしまいました。チェックには両方の状態を含めてください。
 
-送信タスクは毎日UTC+8の02:00に実行するようスケジュールします。回収タスクは02:20と03:20に実行し、1回目で取りこぼしたものを2回目で拾います。回収タスクを数分おきに実行するのは避けてください。ウェアハウスは再開のたびに最低60秒分が課金されるため、頻繁に実行しても大半はアイドル時間への支払いになります。自動サスペンドも、デフォルトの10分ではなく60秒にすることをおすすめします。
+送信タスクは毎日UTC 18:00（UTC+8の翌日02:00）に実行するようスケジュールします。回収タスクはUTC 18:20と19:20（UTC+8の02:20と03:20）に実行し、1回目で取りこぼしたものを2回目で拾います。回収タスクを数分おきに実行するのは避けてください。ウェアハウスは再開のたびに最低60秒分が課金されるため、頻繁に実行しても大半はアイドル時間への支払いになります。自動サスペンドも、デフォルトの10分ではなく60秒にすることをおすすめします。
 
 ```text
 CREATE OR REPLACE TASK voc.raw.t_submit
   WAREHOUSE = voc_xs_wh
-  SCHEDULE = 'USING CRON 0 2 * * * Asia/Singapore'
+  SCHEDULE = 'USING CRON 0 18 * * * UTC'
 AS
   CALL voc.raw.submit_pulls();
 
 CREATE OR REPLACE TASK voc.raw.t_collect
   WAREHOUSE = voc_xs_wh
-  SCHEDULE = 'USING CRON 20 2,3 * * * Asia/Singapore'
+  SCHEDULE = 'USING CRON 20 18,19 * * * UTC'
 AS
   CALL voc.raw.collect_results();
 
