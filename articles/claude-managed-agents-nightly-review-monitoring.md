@@ -10,7 +10,7 @@ published: true
 この記事は [EveryInfra ブログ](https://everyinfra.com/ja/blog/claude-managed-agents-nightly-review-monitoring) からの転載です（原文が正本です）。
 :::
 
-2026年11月4日（シンガポール時間）、EveryInfra APIを使ってニューヨークのKatz's Delicatessenの新着レビューを読み取りました。対象はGoogle Maps、Yelp、Tripadvisorです。主な発見は「新着」の扱いに関するものです。最新N件のレビューがカバーする期間は、サイトごとに大きく異なります。Googleでは4日未満、Tripadvisorでは約4か月です。Yelpの1ページ目は日付順ではありません。
+2026年11月4日（UTC+8）、EveryInfra APIを使ってニューヨークのKatz's Delicatessenの新着レビューを読み取りました。対象はGoogle Maps、Yelp、Tripadvisorです。主な発見は「新着」の扱いに関するものです。最新N件のレビューがカバーする期間は、サイトごとに大きく異なります。Googleでは4日未満、Tripadvisorでは約4か月です。Yelpの1ページ目は日付順ではありません。
 
 1時間後に2回目の読み取りを行うと、Googleで新しいレビューが1件見つかりました。投稿時刻は1回目の呼び出しより前でしたが、1回目の呼び出しでは返されていませんでした。そのため夜間ジョブでは「新着」をレビューIDで判定し、どこまで読んだかを記録しておく必要があります。最新N件を取得するだけ、あるいは投稿時刻を信頼するだけでは不十分です。
 
@@ -53,7 +53,7 @@ EveryInfra側では実際に26回の呼び出しを行い、そのうち20回が
 | Tripadvisor | [`tripadvisor/reviews`](https://everyinfra.com/ja/tripadvisor-api/reviews) | 最大50件 | ソートオプションなし。テストでは新しい順 | $0.001389 |
 | 店舗の検索 | [`google_maps_reviews/search`](https://everyinfra.com/ja/google-maps-reviews-api/search)、`yelp/search`、`tripadvisor/search` | セットアップ時に各サイト1回 | — | $0.001389 |
 
-料金は無料のカタログ`https://api.everyinfra.com/api/v1/social/catalog`から取得したもので、11月4日00:13（シンガポール時間）に確認しました。3つのレビュー機能はいずれも`available`でした。1回の呼び出しは100クレジット、つまり$0.001389です。3つの検索呼び出しは1店舗につき1回だけ必要です。店舗名を各サイトの店舗URLに変換するためのもので、以降の夜間ジョブはURLでレビューを読み取ります。
+料金は無料のカタログ`https://api.everyinfra.com/api/v1/social/catalog`から取得したもので、11月4日00:13（UTC+8）に確認しました。3つのレビュー機能はいずれも`available`でした。1回の呼び出しは100クレジット、つまり$0.001389です。3つの検索呼び出しは1店舗につき1回だけ必要です。店舗名を各サイトの店舗URLに変換するためのもので、以降の夜間ジョブはURLでレビューを読み取ります。
 
 ![左から右へのフローチャート。スケジュールデプロイメントがAmerica/New_Yorkのcron 30 6 * * *に従い、最大9分のジッターを伴って起動します。エージェント、環境、api.everyinfra.com専用のVault、前回のレビューIDを保持するメモリストアを使って新しいセッションを開始します。エージェントは1店舗あたり4回呼び出し、レビューIDを前回の実行と比較して星1〜2のレビューを抽出・ラベル付けし、その後session.status_idled Webhookが発火します。下部の注記には1店舗1晩あたり$0.005556と記載されています。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-02-nightly-flow.ja.light.svg)
 
@@ -119,7 +119,7 @@ EveryInfraのキーは、MCP接続か、サンドボックス内の`curl`のい�
 
 3つ目に、HTTP経由の場合、生のレスポンスはまずサンドボックス内のファイルに保存されます。その後`jq`フィルターで必要な行だけをモデルに渡します。これでどれだけトークンを節約できるかは、コストのセクションで示します。環境変数の認証情報にも制限があります。セルフホスト型のサンドボックスにはまだ対応していません。1つのVaultに保存できる認証情報は最大20件です。また、プラットフォームは作成時に認証情報を検証しないため、キーが誤っていることは実行時に初めてわかります。
 
-この最後の点をEveryInfra側で検証しました。シンガポール時間の00:22に、キーなしでリモートMCPの`tools/call`を呼び出しました。HTTPステータスは200でした。ボディでは`isError`がtrueになっており、呼び出しが認可されていないことと「Nothing was charged」という旨のテキストが含まれていました。
+この最後の点をEveryInfra側で検証しました。UTC+8の00:22に、キーなしでリモートMCPの`tools/call`を呼び出しました。HTTPステータスは200でした。ボディでは`isError`がtrueになっており、呼び出しが認可されていないことと「Nothing was charged」という旨のテキストが含まれていました。
 
 つまり、Vault内のキーが誤っていたり期限切れだったりしても、セッションがMCPに接続した時点では失敗しません。最初のツール呼び出しで、エラー結果として失敗します。エージェントのプロンプトには、認可エラーが出たら処理を止め、レポートの冒頭に「キーが無効」と書くよう明記する必要があります。別のパラメータで再試行させてはいけません。
 
@@ -157,7 +157,7 @@ Claude-Userは名指しされていないため、一般ルールが適用され
 
 2回目の検証では、最新50件を取得する実際のMCP呼び出しが53,364文字を返しました。Tripadvisorの50件は54,739文字、Yelpの1ページ10件は約10,000文字でした。グラフでは、実際の各レスポンスを上限ラインと並べて示しています。
 
-![実際の6件の呼び出しにおけるレスポンスサイズ（文字数）を示す横棒グラフ。Katz'sのGoogleレビュー100件：105,266で、100,000の縦線を超えています。Katz'sのTripadvisorレビュー50件：54,739。ContramarのTripadvisorレビュー50件：49,142。HaidilaoのGoogleレビュー50件：48,644。Katz'sのYelpの1ページ目：11,825。MCP経由のKatz'sのYelpの2ページ目：9,675。縦線は、Managed Agentsがツール出力をサンドボックスのファイルに書き出すサイズを示します。データは2026年11月4日00:19〜00:35（シンガポール時間）に行った実際の呼び出しによるものです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-04-size-bar.ja.light.svg)
+![実際の6件の呼び出しにおけるレスポンスサイズ（文字数）を示す横棒グラフ。Katz'sのGoogleレビュー100件：105,266で、100,000の縦線を超えています。Katz'sのTripadvisorレビュー50件：54,739。ContramarのTripadvisorレビュー50件：49,142。HaidilaoのGoogleレビュー50件：48,644。Katz'sのYelpの1ページ目：11,825。MCP経由のKatz'sのYelpの2ページ目：9,675。縦線は、Managed Agentsがツール出力をサンドボックスのファイルに書き出すサイズを示します。データは2026年11月4日00:19〜00:35（UTC+8）に行った実際の呼び出しによるものです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-04-size-bar.ja.light.svg)
 
 2つ目は、環境変数の認証情報を使うHTTP経由の方法です。エージェントは組み込みの`bash`ツールで、ヘッダー`Authorization: Bearer $EVERYINFRA_API_KEY`を付けて`curl`を実行します。サンドボックス内ではこの変数にプレースホルダーしか入っておらず、送信時に実際のキーに置き換えられます。JSONレスポンスはそのままサンドボックス内のファイルに保存されます。続いて`jq`フィルターで、前回のIDリストにない星1〜2のレビューだけを抽出します。
 
@@ -265,7 +265,7 @@ curl --fail-with-body -sS "https://api.anthropic.com/v1/vaults/$VAULT_ID/credent
 
 ## 実際の1往復：モデルが送るものと返ってくるもの
 
-Anthropic側でのデプロイは行っていません。ただし、エージェントがMCP経由でEveryInfraに送るリクエストは、こちら側から見るとcurlで送るリクエストと変わりません。以下は、シンガポール時間00:21:42にリモートMCPの`tools/call`で実際に送信したリクエストです。YelpにあるKatz'sのレビューの2ページ目を読み込みます。`page_token`は1ページ目のレスポンスの`next_page_token`から取得したもので、ここでは短縮しています。
+Anthropic側でのデプロイは行っていません。ただし、エージェントがMCP経由でEveryInfraに送るリクエストは、こちら側から見るとcurlで送るリクエストと変わりません。以下は、UTC+800:21:42にリモートMCPの`tools/call`で実際に送信したリクエストです。YelpにあるKatz'sのレビューの2ページ目を読み込みます。`page_token`は1ページ目のレスポンスの`next_page_token`から取得したもので、ここでは短縮しています。
 
 ```text
 {"jsonrpc": "2.0", "id": 7, "method": "tools/call",
@@ -277,7 +277,7 @@ Anthropic側でのデプロイは行っていません。ただし、エージ�
 
 レスポンスは24.9秒後にHTTP 200で返ってきました。`content[0].text`には10件のレビューを含む9,675文字のJSONが入っており、この呼び出しの課金額は$0.001389でした。各レビューには`id`、`rating`、`posted_at`、`text`などのフィールドがあります。最も重要なのは`id`で、「新着」の判定はこれに依存します。表には、Katz'sについて行った1回目（T1）の呼び出しをすべて示します。
 
-| シンガポール時間 | 機能 | 方法 | 件数 | 時刻 | 文字数 | 課金額 |
+| UTC+8 | 機能 | 方法 | 件数 | 時刻 | 文字数 | 課金額 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 00:18:04 | `google_maps_reviews/search` | REST | 3 | 72.5 s | 3,915 | $0.001389 |
 | 00:19:21 | `google_maps_reviews/reviews`、新しい順、100件 | REST | 100 | 9.2 s | 105,266 | $0.001389 |
@@ -293,7 +293,7 @@ Anthropic側でのデプロイは行っていません。ただし、エージ�
 
 ![実際のEveryInfraのレスポンス2件を1枚のカードにまとめたスクリーンショット。上部は00:19:21のgoogle_maps_reviews/reviewsへのREST呼び出しです。最初のレビューのposted_atは2026-11-03T15:52で、100件のレビューが返り、has_moreはtrueです。下部は00:21:42のyelp/reviews 2ページ目へのMCP呼び出しで、星1のレビュー1件のposted_atは2026-09-04です。ティール色の枠でレビューのidとposted_atを示しています。各呼び出しの課金額は0.001389 USDです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/img-api-card.webp)
 
-*「新着」の判定にはレビューIDを使います。posted_atは補助にすぎません。* [実際のEveryInfra APIレスポンスのスクリーンショット（2026-11-04、シンガポール時間）](https://api.everyinfra.com/api/v1/social/catalog)
+*「新着」の判定にはレビューIDを使います。posted_atは補助にすぎません。* [実際のEveryInfra APIレスポンスのスクリーンショット（2026-11-04、UTC+8）](https://api.everyinfra.com/api/v1/social/catalog)
 
 ## テスト1：各サイトの「最新N件」が何日分をカバーするか
 
@@ -305,7 +305,7 @@ Anthropic側でのデプロイは行っていません。ただし、エージ�
 | Yelpの1・2ページ目 | 20 | 68.84日 | 1 | 0 | 不要 |
 | Tripadvisor | 50 | 119日 | 10 | 0 | 可能 |
 
-![1回のレスポンスがカバーする日数を対数スケールで示した横棒グラフ。Katz'sのGoogle最新100件：3.97日。HaidilaoのGoogle最新50件：11.24日。ContramarのGoogle最新50件：22.86日。Katz'sのTripadvisorレビュー50件：119日。ContramarのTripadvisorレビュー50件：414日。Yelpの1ページ目は日付順ではないため表示していません。データは2026年11月4日00:17〜00:35（シンガポール時間）の実際の呼び出しによるものです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-03-coverage-bar.ja.light.svg)
+![1回のレスポンスがカバーする日数を対数スケールで示した横棒グラフ。Katz'sのGoogle最新100件：3.97日。HaidilaoのGoogle最新50件：11.24日。ContramarのGoogle最新50件：22.86日。Katz'sのTripadvisorレビュー50件：119日。ContramarのTripadvisorレビュー50件：414日。Yelpの1ページ目は日付順ではないため表示していません。データは2026年11月4日00:17〜00:35（UTC+8）の実際の呼び出しによるものです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-03-coverage-bar.ja.light.svg)
 
 「最新50件」がカバーする期間は、GoogleのKatz'sでは2日未満、TripadvisorのContramarでは1年以上です。この差を生む要因は、店舗のレビュー数とレビューの言語の2つです。Tripadvisorのレスポンスは2件ともすべて英語でした。Katz'sの50件はすべて英語でした。Contramarではメキシコのサイトであるtripadvisor.com.mxのURLを使いましたが、50件はやはりすべて英語で、期間は2025-09-02から2026-10-21でした。
 
@@ -321,13 +321,13 @@ URLに`sort_by=date_desc`を追加して再度呼び出しました。10件の�
 
 Haidilaoでは、Googleレビュー50件のうち49件が星5、1件が星3で、低評価レビューはありませんでした。HaidilaoのYelpの1ページ目の10件はすべて星4または星5でした。ContramarのGoogleレビュー50件には、星1と星2のレビューが1件ずつ含まれていました。
 
-![6本の棒からなる100%積み上げ棒グラフ。Katz'sのGoogleレビュー100件：星1が6件、星2が4件、星3が10件、星4が13件、星5が67件。Katz'sのTripadvisorレビュー50件：7、3、7、7、26。Katz'sのYelpレビュー2ページ分（20件）：1、0、3、5、11。HaidilaoのGoogleレビュー50件：0、0、1、0、49。ContramarのGoogleレビュー50件：1、1、4、4、40。ContramarのTripadvisorレビュー50件：3、2、4、5、36。星1〜2はティールで表示しています。データは2026年11月4日（シンガポール時間）の実際の呼び出しによるものです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-05-stars-dist-bar.ja.light.svg)
+![6本の棒からなる100%積み上げ棒グラフ。Katz'sのGoogleレビュー100件：星1が6件、星2が4件、星3が10件、星4が13件、星5が67件。Katz'sのTripadvisorレビュー50件：7、3、7、7、26。Katz'sのYelpレビュー2ページ分（20件）：1、0、3、5、11。HaidilaoのGoogleレビュー50件：0、0、1、0、49。ContramarのGoogleレビュー50件：1、1、4、4、40。ContramarのTripadvisorレビュー50件：3、2、4、5、36。星1〜2はティールで表示しています。データは2026年11月4日（UTC+8）の実際の呼び出しによるものです。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-05-stars-dist-bar.ja.light.svg)
 
 Katz'sの低評価レビューについて、Googleの10件とTripadvisorの10件の全文を読みました。各レビューには手作業でラベルを付けており、1件に複数のラベルが付く場合もあります。Googleの10件のうち、6件は料理（パサついた肉、崩れるパン）に関するもので、7件は評判倒れ・割高だという内容でした。スタッフに関するものが3件、混雑した席や店内に関するものが2件、行列に関するものが1件です。
 
 Tripadvisorの10件のうち、料理が7件、価格や過大評価に関するものが6件、サービスが5件、行列・席が3件でした。ほかの2件は来店についてではなく、オンライン注文と配送に関するものでした。この分類はレポートに役立ちます。オンライン注文への苦情はEC担当チームに回し、店舗スタッフの評価には含めないようにします。
 
-![Katz'sの星1〜2レビューの原因別グループ棒グラフ。ティールはGoogleレビュー10件、グレーはTripadvisorレビュー10件。料理は6件と7件。価格・過大評価は7件と6件。サービスは3件と5件。行列・席は1件と3件。店内環境は2件と0件。オンライン注文は0件と2件。1件のレビューに複数の原因が含まれる場合があります。データは2026年11月4日（シンガポール時間）の実際の呼び出しによるものです。各レビューは読んだうえで手作業でラベルを付けました。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-06-low-reasons-bar.ja.light.svg)
+![Katz'sの星1〜2レビューの原因別グループ棒グラフ。ティールはGoogleレビュー10件、グレーはTripadvisorレビュー10件。料理は6件と7件。価格・過大評価は7件と6件。サービスは3件と5件。行列・席は1件と3件。店内環境は2件と0件。オンライン注文は0件と2件。1件のレビューに複数の原因が含まれる場合があります。データは2026年11月4日（UTC+8）の実際の呼び出しによるものです。各レビューは読んだうえで手作業でラベルを付けました。](https://everyinfra.com/articles/claude-managed-agents-nightly-review-monitoring/fig-06-low-reasons-bar.ja.light.svg)
 
 プロンプトを見直す必要がある点が、さらに2つ見つかりました。第1に、Googleの低評価レビュー10件のうち6件は英語以外で、内訳はイタリア語2件、ドイツ語2件、トルコ語1件、スペイン語1件でした。`lang`パラメータはインターフェースの言語を設定するもので、レビュー自体は翻訳しません。そのため、エージェントはラベル付けの前にレビューを翻訳する必要があります。第2に、Googleの最新レビュー100件のうち10件にオーナーからの返信がありました。10件の返信はすべて、11月2日の21:10から21:32（UTC）までの22分間に投稿されました。
 
@@ -335,7 +335,7 @@ Tripadvisorの10件のうち、料理が7件、価格や過大評価に関する
 
 ## テスト3：2つのスナップショット間で「新規」をどう判定するか
 
-1回目（T1）はシンガポール時間00:19〜00:21、2回目（T2）は01:20に実行しました。約1時間の間隔は「昨夜」と「今夜」に見立てたものです。T2では、リモートMCP経由でKatz'sのGoogle最新レビュー50件を読み込みました。さらにREST経由で`since=2026-11-03`を指定してGoogleを再度読み込み、Yelpの1ページ目とTripadvisorもそれぞれ1回ずつ読み込みました。
+1回目（T1）はUTC+800:19〜00:21、2回目（T2）は01:20に実行しました。約1時間の間隔は「昨夜」と「今夜」に見立てたものです。T2では、リモートMCP経由でKatz'sのGoogle最新レビュー50件を読み込みました。さらにREST経由で`since=2026-11-03`を指定してGoogleを再度読み込み、Yelpの1ページ目とTripadvisorもそれぞれ1回ずつ読み込みました。
 
 合計4回の呼び出しで$0.005556です。さらに`yelp/search`を1回呼び出し、スペイン語版のためにContramarのYelpページを見つけました。「新規」のルールは1行だけです。前回の実行時のIDセットに含まれていないIDのレビューを新規とします。
 
@@ -559,7 +559,7 @@ Claude Codeのドキュメントによると、ルーティンの実行は最大
 1. [Standard Webhooks](https://www.standardwebhooks.com/)、Standard Webhooks、2026-11-04閲覧。
 1. [偽レビューを禁止するFTCの最終規則](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials)、米国連邦取引委員会、2024-08-14公開、2026-11-04閲覧。
 1. [What is the point of Managed Agents?](https://www.reddit.com/r/ClaudeAI/comments/1sgdriz/what_is_the_point_of_managed_agents/)、Reddit r/ClaudeAI、2026-11-04閲覧。
-1. [EveryInfra APIカタログ](https://api.everyinfra.com/api/v1/social/catalog)、EveryInfra、2026-11-04 00:13（シンガポール時間）閲覧。
+1. [EveryInfra APIカタログ](https://api.everyinfra.com/api/v1/social/catalog)、EveryInfra、2026-11-04 00:13（UTC+8）閲覧。
 
 ---
 
